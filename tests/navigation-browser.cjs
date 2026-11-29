@@ -94,6 +94,22 @@ async function menuFocusVisible(page) {
           await click(page.locator('#asf-language-control button[data-asf-lang="pt-BR"]'));
           await waitFor(()=>card.getAttribute('href').then(x=>x===pt),'Restored Portuguese forecast URL');
           assert.equal(await card.locator('b').innerText(),'Previsão de Ondas');
+          await page.goto(origin+'/apps/#inclusao-no-surfe');
+          const access=page.getByRole('region',{name:'Acesso à praia e ao surfe adaptado',exact:true});
+          const citySource='https://www.caraguatatuba.sp.gov.br/pmc/2025/06/praia-acessivel/';
+          const ptCaragua=access.getByRole('link',{name:'Praia Acessível de Caraguatatuba',exact:true});
+          assert.equal(await ptCaragua.getAttribute('href'),citySource);
+          assert.match(await ptCaragua.locator('..').innerText(),/banho de mar assistido gratuito.*sábados e domingos.*agendamento prévio para grupos.*não uma aula de surfe nem uma parceria da ASF/);
+          assert.match(await access.getByText(/ainda trazia um aviso de suspensão/).innerText(),/Confirme a retomada/);
+          const enAccess=access.locator('details[lang="en"]');
+          await enAccess.locator('summary').press('Enter');
+          const enCaragua=enAccess.getByRole('link',{name:'Caraguatatuba’s Praia Acessível programme',exact:true});
+          await enCaragua.waitFor({state:'visible'});
+          assert.equal(await enCaragua.getAttribute('href'),citySource);
+          assert.equal(await enCaragua.getAttribute('hreflang'),'pt-BR');
+          assert.match(await enCaragua.locator('..').innerText(),/free assisted sea bathing.*Saturdays and Sundays.*groups must book ahead.*not a surf lesson or an ASF partnership/);
+          assert.equal(await access.locator('a[href="'+citySource+'"]').count(),2);
+          await home();
           // Return links can override the stored language for this visit without persisting.
           const preference=()=>page.evaluate(()=>localStorage.getItem('asf-language'));
           const cardHash='#forecast-home-card';
