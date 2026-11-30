@@ -6,7 +6,17 @@ const root=path.resolve(__dirname,'..');
 const output=path.join(root,'test-results/navigation');
 fs.mkdirSync(output,{recursive:true});
 const server=http.createServer((req,res)=>{let u=new URL(req.url,'http://local');let name=decodeURIComponent(u.pathname).replace(/^\/asf-app\//,'/');let p=path.join(root,name);if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');if(!fs.existsSync(p)){res.writeHead(404).end();return;}res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml'})[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(res);});
+async function checkGuideCanonicalLinks(page,base){
+  const expected={'novidades.html':2,'apps/':2,'privacidade.html':1,'cookies.html':1,'termos-de-uso.html':1};
+  assert.equal(await page.locator('a[href^="https://acarolmourad-commits.github.io/asf-app/"]').count(),0,'the guide no longer uses legacy GitHub Pages links');
+  for(const [relative,count] of Object.entries(expected)){
+    const links=page.locator('.guia-nav a[href="'+relative+'"], main > p a[href="'+relative+'"], footer a[href="'+relative+'"]');
+    assert.equal(await links.count(),count,relative);
+    assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(a=>a.href)),Array(count).fill(base+'/'+relative));
+  }
+}
 async function checkNetworkHighlights(page,base,language){
+  await checkGuideCanonicalLinks(page,base);
   const label=language==='en'?'Network highlights (in Portuguese)':'Destaques da rede';
   const nav=page.locator('.guia-nav');
   const link=nav.getByRole('link',{name:label,exact:true});
