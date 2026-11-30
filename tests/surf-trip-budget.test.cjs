@@ -154,3 +154,22 @@ test('blocked storage access keeps the checklist available in the current tab', 
   assert.equal(get('bar').value, 1);
   assert.match(get('salvamento').textContent, /nesta aba/);
 });
+
+test('trip checklist offers the separate equipment return tool in Portuguese and English', t => {
+  const { document, window, get } = loadPlanner(t);
+  const note = get('devolucao-apos-viagem');
+  assert.equal(note.parentElement.id, 'checklist');
+  assert(note.hasAttribute('data-i18n-skip'));
+  assert.equal(note.nextElementSibling.id, 'checks');
+  const pt = note.querySelector('[lang="pt-BR"]');
+  const en = note.querySelector('[lang="en"]');
+  assert.equal(pt.querySelector('a').href, 'https://asf.surf/devolucao-equipamento/');
+  assert.equal(en.querySelector('a').href, 'https://asf.surf/devolucao-equipamento/#english');
+  assert.notEqual(window.getComputedStyle(pt).display, 'none');
+  assert.equal(window.getComputedStyle(en).display, 'none');
+  document.documentElement.lang = 'en';
+  assert.notEqual(window.getComputedStyle(en).display, 'none');
+  assert.equal(window.getComputedStyle(pt).display, 'none');
+  assert.equal(document.querySelectorAll('#checks input').length, 11);
+  assert.match(readFileSync(join(__dirname, '../devolucao-equipamento/index.html'), 'utf8'), /<details id="english" lang="en">/);
+});
