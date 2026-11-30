@@ -1,19 +1,19 @@
 {
   "date": "2026-11-30",
-  "issues_found": 4,
+  "issues_found": 1,
   "improvements_available": 4,
-  "score": 85,
+  "score": 79,
   "suggested": [
-    {
-      "type": "css",
-      "change": "Hover animation on cards",
-      "impact": "high"
-    },
     {
       "type": "seo",
       "change": "Meta tags optimization",
       "impact": "medium"
+    },
+    {
+      "type": "css",
+      "change": "Hover animation on cards",
+      "impact": "high"
     }
   ],
-  "timestamp": "2026-11-30T04:48:36.626349"
+  "timestamp": "2026-11-30T17:36:28.899497"
 }

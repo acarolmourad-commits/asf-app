@@ -10,21 +10,21 @@
     ]
   },
   "new_utility": {
-    "name": "Previsão de Ondas",
-    "description": "7 dias de previsão",
-    "icon": "🌊"
+    "name": "Calculadora de Prancha",
+    "description": "Volume ideal",
+    "icon": "🧮"
   },
   "improvements": [
-    {
-      "type": "feature",
-      "title": "Medidor de condições do mar",
-      "priority": "high"
-    },
     {
       "type": "layout",
       "title": "Modo escuro",
       "priority": "medium"
+    },
+    {
+      "type": "feature",
+      "title": "Medidor de condições do mar",
+      "priority": "high"
     }
   ],
-  "generated_at": "2026-11-30T04:48:36.551671"
+  "generated_at": "2026-11-30T17:36:28.808945"
 }
