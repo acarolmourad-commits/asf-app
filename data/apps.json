@@ -58,10 +58,10 @@
       "icon": "🚨",
       "title": "ASF Alerta",
       "category": "🌊 Mar & Condições",
-      "desc": "Alertas de condições da comunidade",
+      "desc": "Estimativas de ondas e vento e diário pessoal",
       "icon_apps": "🚨",
       "name_apps": "ASF Alerta",
-      "desc_apps": "Alertas de condições do mar e avisos da comunidade"
+      "desc_apps": "Estimativas de ondas e vento, diário neste navegador e orientações de segurança"
     },
     {
       "slug": "asf-ponto",
