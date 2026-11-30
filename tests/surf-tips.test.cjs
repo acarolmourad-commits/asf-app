@@ -50,3 +50,11 @@ test('home offers useful fallback, accessible controls and scoped styling', () =
     assert.ok(css.includes('#dicas ' + selector));
   }
 });
+
+test('Portuguese tips are identified and English visitors get the official forecast shortcut', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '../assets/css/surf-tips.css'), 'utf8');
+  assert.match(html, /id="dicas" lang="pt-BR" aria-labelledby="surf-tips-title">\s*<p class="tips-language-note tips-note" lang="en">The surf tips below are in Portuguese\. <a href="https:\/\/previsao\.asf\.surf\/\?lang=en">Open the surf forecast in English →<\/a><\/p>/);
+  assert.match(css, /\.surf-tips \.tips-language-note \{ display: none;/);
+  assert.match(css, /html\[lang="en"\] \.surf-tips \.tips-language-note \{ display: block; \}/);
+});

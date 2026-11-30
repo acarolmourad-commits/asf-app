@@ -40,6 +40,8 @@
 .surf-tips .tips-card .tips-next-step { margin-top: 2px; padding-top: 12px; border-top: 1px solid #e2ebee; }
 .surf-tips .tips-card a { align-self: start; display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; color: #12616f; font-size: 13px; font-weight: 750; }
 .surf-tips .tips-note { margin: 18px 0 26px; padding: 16px 18px; background: #eaf3f4; border-radius: 12px; color: #405d69; font-size: 12px; line-height: 1.8; }
+.surf-tips .tips-language-note { display: none; margin: 0 20px 16px; }
+html[lang="en"] .surf-tips .tips-language-note { display: block; }
 .surf-tips [hidden] { display: none !important; }
 .surf-tips .tips-glossary { margin: 0 20px; }
 .surf-tips :focus-visible { outline: 3px solid #a64666 !important; outline-offset: 4px; }
@@ -52,4 +54,5 @@
   .surf-tips .tips-grid { grid-template-columns: minmax(0, 1fr); }
   .surf-tips .tips-card { padding: 20px; }
   .surf-tips .tips-meta { margin-inline: 18px; }
+  .surf-tips .tips-language-note { margin-inline: 16px; }
 }
