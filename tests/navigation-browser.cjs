@@ -48,6 +48,9 @@ async function menuFocusVisible(page) {
     await fallbackPage.goto(origin+'/');
     assert.equal(await fallbackPage.locator('.asf-bottom-nav a[href]').count(),5,'Five native links without JavaScript');
     assert.ok((await hitCheck(fallbackPage.locator('.asf-bottom-nav a'))).every(x=>x.reachable),'No-script bottom navigation remains tappable');
+    const forecastPt='https://previsao.asf.surf/';
+    const forecastEn=forecastPt+'?lang=en';
+    assert.equal(await fallbackPage.locator('#surf-tips-grid a[data-en-href]').getAttribute('href'),forecastPt,'No-script tip opens the official PT forecast');
     await noJS.close();
     for (const [width,height] of [[360,800],[390,844],[768,1024],[844,390],[1365,936]]) {
       const context=await browser.newContext({viewport:{width,height},isMobile:width<900,hasTouch:width<900,reducedMotion:'reduce',serviceWorkers:'block'});
@@ -163,6 +166,53 @@ async function menuFocusVisible(page) {
           await waitFor(()=>card.getAttribute('href').then(x=>x===en),'No language query uses saved preference');
           await click(page.locator('#asf-language-control button[data-asf-lang="pt-BR"]'));
           await waitFor(()=>card.getAttribute('href').then(x=>x===pt),'End test in Portuguese');
+        }
+        if (width===390) {
+          const tips=await context.newPage();
+          const feed=JSON.parse(fs.readFileSync(path.join(root,'docs/generated/surf-tips.json'),'utf8'));
+          feed.featured_id='previsao-e-observacao';
+          const tipSpec=feed.tips.find(item=>item.id===feed.featured_id);
+          assert.equal(tipSpec.href,'/previsao-surf/','Exercise the real legacy value in the feed');
+          const fallback=tips.locator('#surf-tips-grid a[data-en-href]');
+          const featured=tips.locator('#surf-tip-link');
+          let fetchMode='offline', requests=0;
+          await tips.route('**/docs/generated/surf-tips.json',route=>{
+            requests++;
+            return fetchMode==='offline'
+              ? route.fulfill({status:503,body:'offline'})
+              : route.fulfill({json:fetchMode==='forecast'?feed:{...feed,featured_id:feed.tips.find(t=>t.id!==tipSpec.id).id}});
+          });
+          try {
+            await tips.goto(origin+'/?lang=en#dicas');
+            await tips.locator('#asf-language-control').waitFor();
+            await waitFor(()=>fallback.getAttribute('href').then(v=>v===forecastEn),'English offline forecast');
+            await waitFor(()=>tips.locator('#surf-tips-retry').evaluate(el=>!el.hidden && !el.disabled),'Retry is ready');
+            assert.equal(await tips.locator('#surf-tips-grid article').count(),3);
+            fetchMode='forecast';
+            await tips.locator('#surf-tips-retry').evaluate(el=>el.click());
+            await waitFor(()=>featured.getAttribute('href').then(v=>v===forecastEn),'English generated feature');
+            const generated=tips.locator('#surf-tips-grid a[data-en-href]');
+            assert.equal(await generated.count(),1,'Only the forecast card gets language routing');
+            assert.equal(await generated.getAttribute('href'),forecastEn);
+            const unrelated=tips.locator('#surf-tips-grid a[href="/diario/"]');
+            assert.equal(await unrelated.count(),1);
+            await tips.locator('#asf-language-control button[data-asf-lang="pt-BR"]').click();
+            assert.equal(await featured.getAttribute('href'),forecastPt);
+            assert.equal(await generated.getAttribute('href'),forecastPt);
+            assert.equal(await unrelated.getAttribute('href'),'/diario/');
+            fetchMode='other';
+            const before=requests;
+            await tips.locator('#surf-tips-retry').evaluate(el=>el.click());
+            await waitFor(()=>featured.getAttribute('data-en-href').then(v=>v===null),'New selection removes stale language routing');
+            assert.equal(requests,before+1);
+            const next=feed.tips.find(t=>t.id!==tipSpec.id);
+            assert.equal(await featured.getAttribute('href'),next.href);
+            assert.equal(await featured.getAttribute('data-pt-href'),null);
+            await tips.locator('#asf-language-control button[data-asf-lang="en"]').click();
+            assert.equal(await featured.getAttribute('href'),next.href,'Other tip retains its own destination in EN');
+            assert.equal(await generated.getAttribute('href'),forecastEn);
+            await tips.locator('#asf-language-control button[data-asf-lang="pt-BR"]').click();
+          } finally { await tips.close(); }
         }
         // Opening the network panel previously starved the browser event loop:
         // a MutationObserver kept rewriting the gallery's aria-hidden attribute.

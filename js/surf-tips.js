@@ -1,8 +1,12 @@
 /* ASF tips: read-only, text-only rendering from the generated editorial catalog. */
 (function (global) {
   'use strict';
+  // Keep the legacy value in the editorial feed; only this published route maps to the app.
+  var FORECAST_ROUTE = '/previsao-surf/';
+  var FORECAST_PT = 'https://previsao.asf.surf/';
+  var FORECAST_EN = FORECAST_PT + '?lang=en';
   var CATEGORIES = ['Começar', 'Segurança', 'Equipamento', 'Treino'];
-  var LINKS = ['/aprender/', '/previsao-surf/', '/diario/', '/guias/previsao-de-ondas/', '/guias/pos-surf-e-aprendizado/', 'https://treino.asf.surf/#plano-30-dias'];
+  var LINKS = ['/aprender/', FORECAST_ROUTE, '/diario/', '/guias/previsao-de-ondas/', '/guias/pos-surf-e-aprendizado/', 'https://treino.asf.surf/#plano-30-dias'];
   function validDate(value) {
     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
     var date = new Date(value + 'T12:00:00Z');
@@ -69,6 +73,18 @@
       if (value) el.textContent = value;
       return el;
     }
+    function setTipDestination(link, href) {
+      if (href === FORECAST_ROUTE) {
+        link.dataset.ptHref = FORECAST_PT;
+        link.dataset.enHref = FORECAST_EN;
+        link.href = doc.documentElement.lang === 'en' ? FORECAST_EN : FORECAST_PT;
+      } else {
+        // The featured anchor is reused when a retry refreshes the selection.
+        delete link.dataset.ptHref;
+        delete link.dataset.enHref;
+        link.href = href;
+      }
+    }
     function renderLibrary() {
       var tips = currentFeed.tips.filter(function (tip) { return currentCategory === 'Todas' || tip.category === currentCategory; });
       var fragment = doc.createDocumentFragment();
@@ -79,7 +95,7 @@
         article.appendChild(element('p', '', tip.summary));
         article.appendChild(element('p', 'tips-next-step', tip.action));
         var link = element('a', '', tip.label + ' →');
-        link.href = tip.href;
+        setTipDestination(link, tip.href);
         article.appendChild(link);
         fragment.appendChild(article);
       });
@@ -95,7 +111,7 @@
       doc.getElementById('surf-tip-action').textContent = featured.action;
       var link = doc.getElementById('surf-tip-link');
       link.textContent = featured.label + ' →';
-      link.href = featured.href;
+      setTipDestination(link, featured.href);
       status.textContent = (feed.selection_date === saoPauloDate() ? 'Seleção de ' : 'Última seleção disponível: ') + dateLabel(feed.selection_date) + ' · Edição do catálogo: ' + dateLabel(feed.catalog_version) + '.';
       renderLibrary();
       syncSearchIndex();
