@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Calendário do Surf | ASF</title>
-  <meta name="description" content="Agenda da ASF para acompanhar campeonatos de surf: datas confirmadas, programação anunciada e links oficiais.">
+  <meta name="description" content="Agenda da ASF para acompanhar campeonatos e vivências de surfe: datas confirmadas, programação e links oficiais.">
   <link rel="canonical" href="https://asf.surf/calendario/">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#0e2439">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Calendário do Surf | ASF">
-  <meta property="og:description" content="Veja datas, locais e fontes oficiais de campeonatos de surf.">
+  <meta property="og:description" content="Veja datas, locais e fontes oficiais de campeonatos e vivências de surfe.">
   <meta property="og:url" content="https://asf.surf/calendario/">
   <style>
     *{box-sizing:border-box}
@@ -39,6 +39,7 @@
     .badge{display:inline-block;border-radius:.45rem;padding:.18rem .52rem;color:#18433e;background:#e1f4ed;font-size:.82rem;font-weight:760}
     .planned{color:#544018;background:#fff0cf}
     .past{color:#374654;background:#e8edf0}
+    .experience{color:#21346b;background:#e9efff}
     .date{font-weight:750}
     .meta{color:#3c5360}
     footer{padding:.6rem 0 1.25rem;border-top:1px solid #cadddf}
@@ -55,12 +56,13 @@
       <div class="hero">
         <p class="kicker">Associação de Surf Feminino</p>
         <h1>Calendário do Surf</h1>
-        <p>Veja campeonatos de surf, confira o que já foi confirmado e acompanhe a programação anunciada pelas organizações.</p>
+        <p>Veja campeonatos e vivências de surfe, confira o que já foi confirmado e acompanhe a programação anunciada pelas organizações.</p>
       </div>
     </div>
   </header>
   <main class="wrap" id="conteudo" tabindex="-1">
     <p class="meta">Agenda verificada em <time datetime="2026-11-25">25 de novembro de 2026</time>. O calendário é atualizado por curadoria, não em tempo real. Confira as fontes oficiais antes de sair.</p>
+    <noscript><p class="meta">Sem JavaScript, os eventos passados permanecem na lista. Confira as datas e os prazos em cada cartão.</p></noscript>
     <section aria-labelledby="confirmados">
       <h2 id="confirmados">Datas confirmadas pela organização</h2>
       <div class="cards" id="confirmed-events">
@@ -80,6 +82,15 @@
           <p>Guarda do Embaú · Palhoça, SC</p>
           <p>A CBSurf informou início de baterias em 22 de novembro. A janela não determina o horário de cada bateria.</p>
           <p><a href="https://www.surfbrasil.org.br/evento/56/surf-brasil-pro-2026/4-etapa">Janela oficial na CBSurf</a> · <a href="https://www.surfbrasil.org.br/noticia/4115/lucas-haag-se-destaca-na-abertura-do-mini-kalzone-surf-brasil-pro-guarda-do-embau">Boletim de abertura</a></p>
+        </article>
+        <article data-end="2026-12-06" id="surf-wellness-experience" aria-labelledby="surf-wellness-title">
+          <p class="badge experience" data-status>Vivência</p>
+          <h3 id="surf-wellness-title">Surf &amp; Wellness Experience</h3>
+          <p class="date"><time datetime="2026-12-06">Domingo, 6 de dezembro de 2026</time>, das 7h às 12h (horário de Brasília)</p>
+          <p>Praia do Gonzaga · Santos, SP. Ponto de encontro: tenda azul à beira da água, entre a Praça das Bandeiras e o Posto 3.</p>
+          <p>Vivência organizada por Surfnelas e Longboard Bellas, com yoga, surfe, caminhada meditativa, café da manhã e roda de conversa.</p>
+          <p>Prazo de inscrição divulgado pela organização: <time datetime="2026-12-04">4 de dezembro de 2026</time>.</p>
+          <p><a href="https://longboardbellas.app/surf-wellness">Consultar programação e orientações da organização</a></p>
         </article>
       </div>
       <p id="confirmed-empty" hidden>Nenhuma data confirmada futura consta nesta edição.</p>
@@ -111,7 +122,7 @@
     </section>
     <section id="historico" aria-labelledby="datas-passadas" hidden>
       <h2 id="datas-passadas">Datas já passadas</h2>
-      <p>Registro da programação divulgada. Estar aqui não confirma que a competição ocorreu nem informa seus resultados.</p>
+      <p>Registro da programação divulgada. Estar aqui não confirma que o evento ocorreu nem informa seus resultados.</p>
       <div class="cards" id="history-events"></div>
     </section>
   </main>
