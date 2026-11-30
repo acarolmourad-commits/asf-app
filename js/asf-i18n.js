@@ -60,6 +60,7 @@
     "Para usar benefícios, apresente a carteirinha com registro ASF válido. Se já tem cadastro, recupere a sua pelo e-mail usado na emissão.": "To use partner benefits, show a valid registered ASF card. If you are already registered, recover your card with the email used to sign up.",
     "Cadastre-se com seu e-mail para usar os benefícios da ASF.": "Register with your email to access ASF partner benefits.",
     "Explorar o guia completo de aplicativos →": "Browse the full app guide →",
+    "Conhecer os destaques da rede": "Network highlights (in Portuguese)",
     "Rede em números": "Network in numbers",
     "Início": "Home",
     "Previsão": "Forecast",
