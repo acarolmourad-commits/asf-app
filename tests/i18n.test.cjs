@@ -17,11 +17,21 @@ test('home choices and forecast destination follow the selected language', () =>
     w.eval(runtime);
     w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
     const nav = w.document.querySelector('#comecar');
+    const highlights = w.document.querySelectorAll('.asf-journeys a[href="destaques-rede.html"]');
+    assert.equal(highlights.length, 1);
+    const [highlight] = highlights;
+    assert.equal(highlight.textContent, 'Conhecer os destaques da rede');
+    assert.equal(highlight.hreflang, 'pt-BR');
     w.setLanguage('en');
+    assert.equal(highlight.textContent, 'Network highlights (in Portuguese)');
+    assert.equal(highlight.href, 'https://asf.surf/destaques-rede.html');
+    assert.equal(highlight.hreflang, 'pt-BR');
     assert.deepEqual([...nav.querySelectorAll('b')].map(el => el.textContent), ['Go surfing','Build my skills','Meet other surfers','Plan a surf trip']);
     assert.equal(nav.querySelector('a').href, 'https://previsao.asf.surf/?lang=en');
     w.setLanguage('pt-BR');
     assert.equal(nav.querySelector('a').getAttribute('href'), 'previsao-surf/');
+    assert.equal(highlight.textContent, 'Conhecer os destaques da rede');
+    assert.equal(highlight.href, 'https://asf.surf/destaques-rede.html');
   } finally {dom.window.close();}
 });
 
