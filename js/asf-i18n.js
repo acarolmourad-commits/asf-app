@@ -2,6 +2,21 @@
 (function () {
   'use strict';
   if (window.ASF_I18N) return;
+  // Long-form copy here is scoped to the homepage forecast journey, not shared UI.
+  var FORECAST_JOURNEY_EN = {
+    "Antes de sair, consulte a": "Before heading out, check the",
+    "previsão de ondas": "surf forecast",
+    "como referência, não como garantia de segurança. Use a": "as a planning aid, not a guarantee that it is safe to enter the water. Use the",
+    "ficha do boletim": "forecast worksheet",
+    "para comparar o que estava previsto para a aula com o que você viu na praia. Se for viajar,": "to compare the forecast for your lesson with what you saw at the beach. If you’re travelling,",
+    "compare um bate-volta com uma noite na praia": "compare a day trip with an overnight stay",
+    ". Abra o": ". Open the",
+    "planejador de surf trip": "surf trip planner",
+    ". Confira o total por pessoa e abra a": ". Check the total per person and open the",
+    "lista de viagem": "packing checklist",
+    "para marcar o que já está na mala. Na volta, leve as notas da ficha para o": "to mark what you have packed. After your session, bring your worksheet notes into the",
+    ", acrescente um movimento que quer repetir e salve a sessão neste navegador.": ", add a move you want to practise again, and save the session in this browser.",
+  };
   var EN = {
     "Aprenda, evolua, encontre manas e descubra praias para surfar — do primeiro banho de mar ao free surf.": "Learn to surf, meet other women who surf and discover beaches, from your first dip to your next session.",
     "O surf é ainda melhor": "Surfing is even better",
@@ -72,21 +87,27 @@
     return requested === 'en' || requested === 'pt-BR' ? requested : null;
   }
   var lang = languageFromUrl() || (saved() === 'en' ? 'en' : 'pt-BR');
-  function split(value) {
+  function split(value, dictionary) {
     var match = value.match(/^(\s*)([\s\S]*?)(\s*)$/), core = match[2];
-    if (Object.prototype.hasOwnProperty.call(EN, core)) return {before:match[1], key:core, after:match[3]};
+    if (Object.prototype.hasOwnProperty.call(dictionary, core)) return {before:match[1], key:core, after:match[3]};
     // Preserve leading emoji while translating only an exact reviewed phrase.
     var emoji = core.match(/^([^\p{L}\p{N}]+)([\s\S]+)$/u);
-    if (emoji && Object.prototype.hasOwnProperty.call(EN, emoji[2])) return {before:match[1]+emoji[1], key:emoji[2], after:match[3]};
+    if (emoji && Object.prototype.hasOwnProperty.call(dictionary, emoji[2])) return {before:match[1]+emoji[1], key:emoji[2], after:match[3]};
     return null;
   }
-  function translated(value) { var part=split(value); return part ? part.before+EN[part.key]+part.after : value; }
+  function translated(value, scopedDictionary) {
+    var scoped = scopedDictionary && split(value, scopedDictionary);
+    if (scoped) return scoped.before+scopedDictionary[scoped.key]+scoped.after;
+    var part = split(value, EN);
+    return part ? part.before+EN[part.key]+part.after : value;
+  }
   function excluded(el) { return !el || !!el.closest(SKIP); }
   function textNode(node) {
     if (excluded(node.parentElement)) return;
     var record=originals.get(node);
     if (!record || (node.nodeValue!==record.last && node.nodeValue!==record.pt)) record={pt:node.nodeValue,last:node.nodeValue};
-    var value=lang==='en' ? translated(record.pt) : record.pt;
+    var dictionary = node.parentElement.closest('#forecast-journey-home') ? FORECAST_JOURNEY_EN : null;
+    var value=lang==='en' ? translated(record.pt, dictionary) : record.pt;
     if (value!==node.nodeValue) node.nodeValue=value;
     record.last=value; originals.set(node,record);
   }
