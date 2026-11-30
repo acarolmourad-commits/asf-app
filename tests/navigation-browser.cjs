@@ -289,6 +289,20 @@ async function menuFocusVisible(page) {
           await click(page.locator('.asf-bottom-nav').getByRole('link',{name:label,exact:true}));
           await page.waitForURL(target.startsWith('https:')?target:origin+target);
         }
+        if (width === 390 || width >= 1200) {
+          await page.goto(origin+'/guia-apps.html?lang=pt-BR');
+          const guideForecast = page.locator('main a[data-en-href="'+forecastEn+'"]');
+          assert.equal(await guideForecast.count(),4,'Four in-content forecast shortcuts in the Guide');
+          const hrefs=()=>guideForecast.evaluateAll(links=>links.map(link=>link.href));
+          await waitFor(async()=> (await hrefs()).every(href=>href===forecastPt),'All Guide forecast links start in Portuguese');
+          await page.locator('#asf-language-control button[data-asf-lang="en"]').press('Enter');
+          await waitFor(async()=> (await hrefs()).every(href=>href===forecastEn),'English keeps all four Guide Forecast links in English');
+          await guideForecast.filter({hasText:'check the local forecast'}).press('Enter');
+          await page.waitForURL(forecastEn);
+          await page.goto(origin+'/guia-apps.html?lang=en');
+          await page.locator('#asf-language-control button[data-asf-lang="pt-BR"]').press('Enter');
+          await waitFor(async()=> (await hrefs()).every(href=>href===forecastPt),'Switching back restores all four Portuguese destinations');
+        }
         if (width === 390 || width >= 1200) await verifyGearReturn(browser, origin, {width,height});
         assert.deepEqual(errors.filter(e=>/lq is not defined|asf-ux:/.test(e)),[]);
         summary.push({width,height,menuItems:23,internalActions:menuTargets.length,pageActions:pageTargets.length,bottomDestinations:5,networkPanel:'open/close button, Escape, backdrop',hitTargets:'top and bottom',status:'passed'});
