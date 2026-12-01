@@ -42,6 +42,7 @@
     #ubatuba h4{margin:1rem 0 .4rem}
     #tamar-ubatuba p+p{margin-top:.65rem}
     html:not([lang="en"]) #tamar-ubatuba .tamar-link-en,html[lang="en"] #tamar-ubatuba .tamar-link-pt{display:none}
+    #espaco-oceano{scroll-margin-top:1rem}
     #espaco-oceano ul{padding-inline-start:1.35rem;margin:.65rem 0}
     #espaco-oceano [hidden],html[lang="en"] #espaco-oceano [lang="pt-BR"],html:not([lang="en"]) #espaco-oceano [lang="en"]{display:none}
     #bate-volta p+p{margin-top:.65rem}
@@ -171,6 +172,17 @@
       }
       update();
       window.addEventListener('pageshow', update);
+      window.addEventListener('load', function () {
+        // The language picker can change the height of the preceding sections.
+        const alignAnchor = function () {
+          if (location.hash !== '#espaco-oceano' ||
+              (document.activeElement !== section && document.activeElement !== document.body)) return;
+          const heading = section.querySelector('h3');
+          const top = heading.getBoundingClientRect().top;
+          if (top < 0 || top >= window.innerHeight) section.scrollIntoView({ block: 'start' });
+        };
+        requestAnimationFrame(alignAnchor);
+      }, { once: true });
     }());
     </script>
     <div class="dest"><b>Ilhabela</b> — consulte os horários da travessia e combine como chegar a Castelhanos ou ao Bonete antes de fechar o trajeto.</div>
