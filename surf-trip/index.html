@@ -42,6 +42,8 @@
     #ubatuba h4{margin:1rem 0 .4rem}
     #tamar-ubatuba p+p{margin-top:.65rem}
     html:not([lang="en"]) #tamar-ubatuba .tamar-link-en,html[lang="en"] #tamar-ubatuba .tamar-link-pt{display:none}
+    #espaco-oceano ul{padding-inline-start:1.35rem;margin:.65rem 0}
+    #espaco-oceano [hidden],html[lang="en"] #espaco-oceano [lang="pt-BR"],html:not([lang="en"]) #espaco-oceano [lang="en"]{display:none}
     #bate-volta p+p{margin-top:.65rem}
     #orcamento,#bate-volta{scroll-margin-top:1rem}
   </style>
@@ -142,6 +144,35 @@
       <p class="planner-note">O exemplo da <a href="#orcamento">calculadora</a> usa um dia e 220 km de ida e volta. Para usar o trajeto da sua família, escolha “Distância personalizada”. Ingressos e estacionamento ficam fora da estimativa.</p>
       <button type="button" id="simular-ubatuba" hidden>Usar o exemplo de Ubatuba na calculadora</button>
     </section>
+    <section class="dest" id="espaco-oceano" aria-labelledby="titulo-espaco-oceano" tabindex="-1" data-i18n-skip>
+      <h3 id="titulo-espaco-oceano"><span lang="pt-BR">Praia Grande · Vida marinha no Espaço Oceano</span><span lang="en">Praia Grande · Discover local marine life at Espaço Oceano</span></h3>
+      <div lang="pt-BR">
+        <p>Entre uma sessão de surfe e outra, o Espaço Oceano é uma opção para quem quer conhecer melhor a vida marinha de Praia Grande. Na Boutique dos Peixes, no Canto do Forte, surfistas e famílias podem explorar a fauna da região em atividades interativas e conversar com os monitores ambientais do Instituto Biopesca. Para continuar a descoberta em casa, o Instituto tem vídeos sobre as espécies marinhas e as questões ambientais do litoral no <a href="https://www.youtube.com/@Biopesca">YouTube @Biopesca</a>.</p>
+        <ul><li><strong>Horário regular</strong> — de quarta-feira a sábado, das 9h às 13h.</li><li data-espaco-oceano-holiday hidden><strong>Horário especial de férias</strong> — de 15 de dezembro de 2026 a 31 de janeiro de 2027, de terça-feira a sábado, das 8h30 às 16h30.</li></ul>
+        <p>Antes de sair, consulte os avisos do Instituto no <a href="https://www.instagram.com/institutobiopesca/">Instagram @institutobiopesca</a>.</p>
+      </div>
+      <div lang="en">
+        <p>Between surf sessions, Espaço Oceano is a place to get to know the marine life of Praia Grande. At the Boutique dos Peixes in Canto do Forte, women surfers and visiting families can explore local marine wildlife through hands-on activities and ask Instituto Biopesca’s environmental educators about the animals that live along this coast. To keep exploring at home, watch the Institute’s videos about marine species and local environmental issues on <a href="https://www.youtube.com/@Biopesca">YouTube @Biopesca</a>.</p>
+        <ul><li><strong>Regular hours</strong> — Wednesday to Saturday, 9 am to 1 pm.</li><li data-espaco-oceano-holiday hidden><strong>School holiday hours</strong> — 15 December 2026 through 31 January 2027, Tuesday to Saturday, 8:30 am to 4:30 pm.</li></ul>
+        <p>Before your visit, check the Institute’s updates on <a href="https://www.instagram.com/institutobiopesca/">Instagram @institutobiopesca</a>.</p>
+      </div>
+    </section>
+    <script>
+    (function () {
+      const section = document.getElementById('espaco-oceano');
+      const notices = section.querySelectorAll('[data-espaco-oceano-holiday]');
+      const expires = Date.parse('2027-02-01T00:00:00-03:00'); // Meia-noite de 1/2 em São Paulo.
+      let timeout;
+      function update() {
+        clearTimeout(timeout);
+        const remaining = expires - Date.now();
+        notices.forEach(function (notice) { notice.hidden = remaining <= 0; });
+        if (remaining > 0) timeout = setTimeout(update, Math.min(remaining, 2147483647));
+      }
+      update();
+      window.addEventListener('pageshow', update);
+    }());
+    </script>
     <div class="dest"><b>Ilhabela</b> — consulte os horários da travessia e combine como chegar a Castelhanos ou ao Bonete antes de fechar o trajeto.</div>
     <div class="dest"><b>Floripa (Joaquina)</b> — trip grande. Ondas de excelência, campeonatos, berçário do surf BR.</div>
   </div>
