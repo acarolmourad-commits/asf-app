@@ -1,10 +1,10 @@
 # 📈 Revisao SEO Semanal — rede ASF
 
-_Gerado em 23/11/2026 23:12 UTC pelo workflow gsc-seo-review_
+_Gerado em 01/12/2026 00:48 UTC pelo workflow gsc-seo-review_
 
 ## Sitemaps (13 propriedades-chave)
 
-_Modo HTTP (sem credenciais OAuth — configure os secrets para dados de indexacao reais; ver docs/GSC-SETUP.md)_
+_Modo HTTP (sem acesso OAuth confirmado nesta execução; impressões e cliques indisponíveis; ver docs/GSC-SETUP.md)_
 
 | Sitemap | HTTP | Conteudo valido |
 |---------|------|-----------------|
