@@ -1,30 +1,23 @@
 {
   "date": "2026-12-02",
+  "generated_at": "2026-12-02T23:32:08+00:00",
+  "timezone": "America/Sao_Paulo",
+  "catalog_version": "2026-11-05",
   "new_tip": {
-    "category": "Saúde",
-    "title": "Treino de força",
-    "content": "Foque em exercícios compostos: remada com elástico, agachamentos, plank. 2-3x/semana.",
-    "tags": [
-      "Saúde",
-      "Treino"
-    ]
+    "id": "mar-calmo-nao-basta",
+    "category": "Segurança",
+    "title": "Aparência tranquila não garante segurança",
+    "summary": "Uma faixa sem ondas quebrando pode ter corrente de retorno. Não escolha a entrada apenas porque a água parece calma.",
+    "action": "Respeite a sinalização e peça orientação local sobre riscos, entrada e saída. Se não houver condições adequadas, adie a sessão.",
+    "label": "Entender a leitura da previsão",
+    "href": "/guias/previsao-de-ondas/"
   },
   "new_utility": {
-    "name": "Previsão de Ondas",
-    "description": "7 dias de previsão",
-    "icon": "🌊"
+    "name": "Entender a leitura da previsão",
+    "description": "Conteúdo educativo da ASF",
+    "href": "/guias/previsao-de-ondas/",
+    "status": "existing_editorial_content"
   },
-  "improvements": [
-    {
-      "type": "content",
-      "title": "Mais dicas técnicas avançadas",
-      "priority": "high"
-    },
-    {
-      "type": "layout",
-      "title": "Modo escuro",
-      "priority": "medium"
-    }
-  ],
-  "generated_at": "2026-12-02T09:36:45.469108"
+  "improvements": [],
+  "kind": "editorial_navigation"
 }

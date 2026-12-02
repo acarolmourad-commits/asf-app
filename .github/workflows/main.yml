@@ -201,6 +201,8 @@ jobs:
               exit 1
             fi
           done
+      - name: Validate generated editorial evidence
+        run: python3 -B -m unittest discover -s tests -p 'test_generated_editorial.py' -v
       - name: 💾 Commit All Changes
         run: |
           git config user.name "${{ env.GIT_AUTHOR_NAME }}"
@@ -224,6 +226,21 @@ jobs:
                 if ! git diff --quiet -- docs/generated/surf-tips.json; then
                   git add -- docs/generated/surf-tips.json
                   git commit -m "🏄 Refresh surf tip selection after synchronization"
+                fi
+                # Rebuild the legacy fragments from the rebased curated catalog too.
+                for generator in daily_tip generate_content eco_board_agent smart_generator layout_optimizer; do
+                  if ! python3 "scripts/${generator}.py"; then
+                    echo "::error::Editorial generation failed after synchronization; nothing was pushed."
+                    exit 1
+                  fi
+                done
+                if ! python3 -B -m unittest discover -s tests -p 'test_generated_editorial.py' -v; then
+                  echo "::error::Generated editorial checks failed; nothing was pushed."
+                  exit 1
+                fi
+                git add -- docs/daily-tip.html docs/generated/tip.html docs/generated/quote.html docs/generated/post.html docs/generated/eco-board.html docs/generated/eco-board.json docs/generated/smart.html docs/generated/smart.json docs/generated/layout.html docs/generated/layout-report.json
+                if ! git diff --cached --quiet; then
+                  git commit -m "Refresh verified editorial fragments after synchronization"
                 fi
                 if git push origin HEAD:main; then
                   pushed=true

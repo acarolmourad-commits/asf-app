@@ -10,6 +10,22 @@ on:
       - 'docs/generated/mobility.*'
       - 'tests/test_alongamento.py'
       - 'tests/test_health_generators.py'
+      - 'scripts/generated_editorial.py'
+      - 'scripts/generate_surf_tips.py'
+      - 'data/surf-tips-catalog.json'
+      - 'scripts/generate_content.py'
+      - 'scripts/daily_tip.py'
+      - 'scripts/eco_board_agent.py'
+      - 'scripts/smart_generator.py'
+      - 'scripts/layout_optimizer.py'
+      - 'tests/test_generated_editorial.py'
+      - 'docs/daily-tip.html'
+      - 'docs/generated/tip.html'
+      - 'docs/generated/quote.html'
+      - 'docs/generated/post.html'
+      - 'docs/generated/eco-board.*'
+      - 'docs/generated/smart.*'
+      - 'docs/generated/layout*'
       - '.github/workflows/health-content-check.yml'
   pull_request:
     paths:
@@ -21,6 +37,22 @@ on:
       - 'docs/generated/mobility.*'
       - 'tests/test_alongamento.py'
       - 'tests/test_health_generators.py'
+      - 'scripts/generated_editorial.py'
+      - 'scripts/generate_surf_tips.py'
+      - 'data/surf-tips-catalog.json'
+      - 'scripts/generate_content.py'
+      - 'scripts/daily_tip.py'
+      - 'scripts/eco_board_agent.py'
+      - 'scripts/smart_generator.py'
+      - 'scripts/layout_optimizer.py'
+      - 'tests/test_generated_editorial.py'
+      - 'docs/daily-tip.html'
+      - 'docs/generated/tip.html'
+      - 'docs/generated/quote.html'
+      - 'docs/generated/post.html'
+      - 'docs/generated/eco-board.*'
+      - 'docs/generated/smart.*'
+      - 'docs/generated/layout*'
       - '.github/workflows/health-content-check.yml'
 permissions:
   contents: read
@@ -34,3 +66,4 @@ jobs:
           python-version: '3.11'
       - run: python -B -m unittest discover -s tests -p 'test_alongamento.py' -v
       - run: python -B -m unittest discover -s tests -p 'test_health_generators.py' -v
+      - run: python -B -m unittest discover -s tests -p 'test_generated_editorial.py' -v
