@@ -31,3 +31,20 @@ test('daily job regenerates and checks rebased catalog before pushing',()=>{
   const result=spawnSync('bash',['-e','-c',stub+block],{encoding:'utf8'});
   assert.equal(result.status,1);assert.doesNotMatch(result.stdout,/UNEXPECTED_PUSH|✅/);assert.match(result.stdout,/nothing was pushed/);
 });
+
+for (const failedGenerator of ['daily_tip', 'generate_content', 'eco_board_agent', 'smart_generator', 'layout_optimizer']) {
+  test(`daily job never pushes when rebased ${failedGenerator} fails`, () => {
+    const stub = `git() { if [ "$1" = push ]; then echo UNEXPECTED_PUSH; fi; return 0; }\npython3() { if [ "$1" = "scripts/${failedGenerator}.py" ]; then return 1; fi; return 0; }\nsleep() { :; }\n`;
+    const result = spawnSync('bash', ['-e', '-c', stub + blocks[1]], {encoding:'utf8'});
+    assert.equal(result.status, 1);
+    assert.doesNotMatch(result.stdout, /UNEXPECTED_PUSH|✅/);
+    assert.match(result.stdout, /Editorial generation failed/);
+  });
+}
+test('daily job never pushes when generated evidence regression fails after rebase', () => {
+  const stub = 'git() { if [ "$1" = push ]; then echo UNEXPECTED_PUSH; fi; return 0; }\npython3() { if [ "$1" = -B ]; then return 1; fi; return 0; }\nsleep() { :; }\n';
+  const result = spawnSync('bash', ['-e', '-c', stub + blocks[1]], {encoding:'utf8'});
+  assert.equal(result.status, 1);
+  assert.doesNotMatch(result.stdout, /UNEXPECTED_PUSH|✅/);
+  assert.match(result.stdout, /Generated editorial checks failed/);
+});
