@@ -5,3 +5,4 @@ Disallow: /scripts/
 Disallow: /meta-integration/
 
 Sitemap: https://asf.surf/sitemap.xml
+Sitemap: https://asf.surf/sitemap-rede.xml
