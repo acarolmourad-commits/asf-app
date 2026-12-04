@@ -188,6 +188,24 @@ def validate(reg):
             print("ERRO: consumidor nao encontrado:", path)
             ok = False
             continue
+        if path == "guia-apps.html":
+            required_copy = [
+                "49 aplicativos gratuitos e um atalho para a Carteirinha ASF",
+                "Contatos de emergência e compartilhamento voluntário de localização",
+                "Informação de segurança sobre apneia e apagamento em águas rasas; sem exercícios de retenção de ar",
+            ]
+            forbidden_copy = [
+                "Botão de emergência com geolocalização",
+                "Treinador de apneia para segurança em wipeouts",
+            ]
+            for phrase in required_copy:
+                if phrase not in content:
+                    print("ERRO: copy de segurança/contagem ausente em guia-apps.html:", phrase)
+                    ok = False
+            for phrase in forbidden_copy:
+                if phrase in content:
+                    print("ERRO: copy desatualizada ou insegura em guia-apps.html:", phrase)
+                    ok = False
         if path == NETWORK_JS:
             missing = [a["url"] for a in apps if a["url"] not in content]
             if "https://asf.surf/emitir.html" not in content:
