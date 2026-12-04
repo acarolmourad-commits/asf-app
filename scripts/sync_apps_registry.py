@@ -10,7 +10,7 @@ Modos:
   python3 scripts/sync_apps_registry.py --write   # regenera consumidores a partir do registry
 
 Consumidores regenerados com --write:
-  - asf-network.js        (array APPS)
+  - asf-network.js        (arrays APPS e APP_GROUPS; grupos derivados de related_group)
   - satellites.html       (cards por categoria, preservando extras)
   - apps/index.html       (lista alfabetica, na ordem registrada)
 
@@ -28,6 +28,19 @@ SATELLITES_HTML = "satellites.html"
 APPS_INDEX_HTML = "apps/index.html"
 VALIDATE_ONLY = ["index.html", "guia-apps.html", "rede.html", "novidades.html"]
 BASE = "https://acarolmourad-commits.github.io"
+
+VALID_RELATED_GROUPS = ["mar","performance","bem-estar","comunidade","aprendizado","viagens"]
+
+
+def expected_app_groups(apps):
+    groups = {}
+    for app in apps:
+        group = app.get("related_group")
+        if group not in VALID_RELATED_GROUPS:
+            raise ValueError("related_group ausente ou inválido para %s: %r" % (app.get("slug"), group))
+        groups[app["slug"]] = group
+    groups["asf-clube"] = "comunidade"
+    return groups
 
 
 def load_registry():
@@ -48,9 +61,19 @@ def gen_network_js(apps):
     if n != 1:
         print("ERRO: array APPS nao encontrado em", NETWORK_JS)
         sys.exit(2)
+    try:
+        groups = expected_app_groups(apps)
+    except ValueError as exc:
+        print("ERRO:", exc)
+        sys.exit(2)
+    group_json = json.dumps(groups, ensure_ascii=False, separators=(",", ":"))
+    new, n = re.subn(r"var APP_GROUPS=\{.*?\};", "var APP_GROUPS=%s;" % group_json, new, flags=re.S)
+    if n != 1:
+        print("ERRO: mapa APP_GROUPS nao encontrado em", NETWORK_JS)
+        sys.exit(2)
     with open(NETWORK_JS, "w", encoding="utf-8") as f:
         f.write(new)
-    print("OK:", NETWORK_JS, "regenerado (%d satélites + Carteirinha)" % len(apps))
+    print("OK:", NETWORK_JS, "regenerado (APPS + APP_GROUPS; %d satélites + Carteirinha)" % len(apps))
 
 
 def _sat_card(a):
@@ -140,6 +163,12 @@ def validate(reg):
     slugs = [a["slug"] for a in apps]
     urls = [a["url"] for a in apps]
     ok = True
+    try:
+        expected_groups = expected_app_groups(apps)
+    except ValueError as exc:
+        print("ERRO:", exc)
+        expected_groups = {}
+        ok = False
     if len(slugs) != len(set(slugs)) or len(urls) != len(set(urls)):
         print("ERRO: slugs ou URLs duplicados em", REGISTRY)
         ok = False
@@ -164,6 +193,19 @@ def validate(reg):
             if "https://asf.surf/emitir.html" not in content:
                 print("ERRO: experiencia Carteirinha ausente em", NETWORK_JS)
                 ok = False
+            match = re.search(r"var APP_GROUPS=(\{.*?\});", content, flags=re.S)
+            if not match:
+                print("ERRO: mapa APP_GROUPS ausente em", NETWORK_JS)
+                ok = False
+            else:
+                try:
+                    actual_groups = json.loads(match.group(1))
+                    if actual_groups != expected_groups:
+                        print("ERRO: APP_GROUPS divergente; execute scripts/sync_apps_registry.py --write")
+                        ok = False
+                except json.JSONDecodeError:
+                    print("ERRO: APP_GROUPS não é JSON válido em", NETWORK_JS)
+                    ok = False
         else:
             if path == APPS_INDEX_HTML:
                 try:

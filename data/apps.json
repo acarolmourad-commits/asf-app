@@ -1,7 +1,7 @@
 {
   "hub": "https://asf.surf/",
   "version": 2,
-  "updated": "2026-11-25",
+  "updated": "2026-12-03",
   "apps": [
     {
       "slug": "asf-previsao",
@@ -10,10 +10,11 @@
       "icon": "🌊",
       "title": "ASF Previsão",
       "category": "🌊 Mar & Condições",
-      "desc": "Ondas, vento e maré em tempo real",
+      "desc": "Consulte previsões de ondas, vento e marés para planejar sua sessão.",
       "icon_apps": "🌊",
       "name_apps": "ASF Previsão",
-      "desc_apps": "Previsão de ondas, vento e maré para surfistas"
+      "desc_apps": "Previsões de ondas, vento e marés para planejar a sessão.",
+      "related_group": "mar"
     },
     {
       "slug": "asf-praias",
@@ -25,7 +26,8 @@
       "desc": "Guia de praias do litoral norte de SP",
       "icon_apps": "🏖️",
       "name_apps": "ASF Praias",
-      "desc_apps": "Guia interativo de praias para surfistas no litoral norte de SP"
+      "desc_apps": "Guia interativo de praias para surfistas no litoral norte de SP",
+      "related_group": "mar"
     },
     {
       "slug": "asf-mapa",
@@ -37,7 +39,8 @@
       "desc": "Mapa interativo dos picos de surf",
       "icon_apps": "🗺️",
       "name_apps": "ASF Mapa",
-      "desc_apps": "Mapa interativo dos picos de surf do litoral norte de SP"
+      "desc_apps": "Mapa interativo dos picos de surf do litoral norte de SP",
+      "related_group": "mar"
     },
     {
       "slug": "asf-atlas",
@@ -49,7 +52,8 @@
       "desc": "Atlas dos picos do litoral norte de SP",
       "icon_apps": "🗺️",
       "name_apps": "ASF Atlas",
-      "desc_apps": "Mapa interativo dos picos de surf do litoral norte de SP"
+      "desc_apps": "Mapa interativo dos picos de surf do litoral norte de SP",
+      "related_group": "mar"
     },
     {
       "slug": "asf-alerta",
@@ -61,7 +65,8 @@
       "desc": "Estimativas de ondas e vento e diário pessoal",
       "icon_apps": "🚨",
       "name_apps": "ASF Alerta",
-      "desc_apps": "Estimativas de ondas e vento, diário neste navegador e orientações de segurança"
+      "desc_apps": "Estimativas de ondas e vento, diário neste navegador e orientações de segurança",
+      "related_group": "mar"
     },
     {
       "slug": "asf-ponto",
@@ -73,7 +78,8 @@
       "desc": "Check-in ao vivo: quem está em qual pico",
       "icon_apps": "📍",
       "name_apps": "ASF Ponto",
-      "desc_apps": "Check-in ao vivo: quem está em qual pico agora"
+      "desc_apps": "Check-in ao vivo: quem está em qual pico agora",
+      "related_group": "mar"
     },
     {
       "slug": "asf-leitura",
@@ -82,10 +88,11 @@
       "icon": "👁️",
       "title": "ASF Leitura de Mar",
       "category": "🌊 Mar & Condições",
-      "desc": "Identifique correntes e canais olhando a praia",
+      "desc": "Guia educativo para observar possíveis sinais de correntes e canais; confirme as condições com os guarda-vidas.",
       "icon_apps": "👁️",
       "name_apps": "ASF Leitura de Mar",
-      "desc_apps": "Treinador interativo para identificar correntes e canais olhando a praia"
+      "desc_apps": "Guia educativo para observar o mar; não substitui orientação local ou de guarda-vidas.",
+      "related_group": "mar"
     },
     {
       "slug": "asf-goldenhour",
@@ -97,7 +104,8 @@
       "desc": "Nascer/pôr do sol para a sessão perfeita",
       "icon_apps": "🌅",
       "name_apps": "ASF Golden Hour",
-      "desc_apps": "Nascer/pôr do sol ao vivo e contagem regressiva para fotos de surf"
+      "desc_apps": "Nascer/pôr do sol ao vivo e contagem regressiva para fotos de surf",
+      "related_group": "mar"
     },
     {
       "slug": "asf-treino",
@@ -109,7 +117,8 @@
       "desc": "Treinos e progressão no surf",
       "icon_apps": "💪",
       "name_apps": "ASF Treino",
-      "desc_apps": "Treinos e progressão de surf para mulheres"
+      "desc_apps": "Treinos e progressão de surf para mulheres",
+      "related_group": "performance"
     },
     {
       "slug": "asf-manobras",
@@ -121,7 +130,8 @@
       "desc": "Trilha de manobras com XP",
       "icon_apps": "🤙",
       "name_apps": "ASF Manobras",
-      "desc_apps": "Trilha de progressão de manobras do surf com checklist e XP"
+      "desc_apps": "Trilha de progressão de manobras do surf com checklist e XP",
+      "related_group": "performance"
     },
     {
       "slug": "asf-popup",
@@ -133,7 +143,8 @@
       "desc": "Cronômetro de treino de pop-up com voz",
       "icon_apps": "⏱️",
       "name_apps": "ASF Pop-up",
-      "desc_apps": "Cronômetro de treino de pop-up com séries guiadas e contagem por voz"
+      "desc_apps": "Cronômetro de treino de pop-up com séries guiadas e contagem por voz",
+      "related_group": "performance"
     },
     {
       "slug": "asf-apnea",
@@ -142,10 +153,11 @@
       "icon": "🫁",
       "title": "ASF Apneia",
       "category": "🏄‍♀️ Performance & Treino",
-      "desc": "Treinador de apneia para wipeouts",
+      "desc": "Segurança respiratória no surf: riscos da apneia e do apagamento em águas rasas, sem exercícios de retenção de ar.",
       "icon_apps": "🫁",
       "name_apps": "ASF Apneia",
-      "desc_apps": "Treinador de apneia e respiração para segurança em wipeouts"
+      "desc_apps": "Informação de segurança sobre apneia e apagamento em águas rasas; sem exercícios de retenção de ar.",
+      "related_group": "mar"
     },
     {
       "slug": "asf-respira",
@@ -157,7 +169,8 @@
       "desc": "Treinador de respiração 4-4-4",
       "icon_apps": "😮‍💨",
       "name_apps": "ASF Respira",
-      "desc_apps": "Treinador interativo de respiração 4-4-4 e apneia para surfistas"
+      "desc_apps": "Treinador interativo de respiração 4-4-4 e apneia para surfistas",
+      "related_group": "bem-estar"
     },
     {
       "slug": "asf-yoga",
@@ -169,7 +182,8 @@
       "desc": "Yoga guiado com timer",
       "icon_apps": "🧘‍♀️",
       "name_apps": "ASF Yoga",
-      "desc_apps": "Aquecimento e yoga guiado para surfistas com timer"
+      "desc_apps": "Aquecimento e yoga guiado para surfistas com timer",
+      "related_group": "bem-estar"
     },
     {
       "slug": "asf-volume",
@@ -181,7 +195,8 @@
       "desc": "Calculadora de volume de prancha",
       "icon_apps": "📐",
       "name_apps": "ASF Volume",
-      "desc_apps": "Calculadora interativa de volume ideal de prancha por peso e nível"
+      "desc_apps": "Calculadora interativa de volume ideal de prancha por peso e nível",
+      "related_group": "performance"
     },
     {
       "slug": "asf-comunidade",
@@ -193,7 +208,8 @@
       "desc": "Histórias, mentorias e rede de apoio",
       "icon_apps": "🤝",
       "name_apps": "ASF Comunidade",
-      "desc_apps": "Histórias, mentorias e rede de apoio do surf feminino"
+      "desc_apps": "Histórias, mentorias e rede de apoio do surf feminino",
+      "related_group": "comunidade"
     },
     {
       "slug": "asf-parceiras",
@@ -205,7 +221,8 @@
       "desc": "Encontre sua dupla de surf",
       "icon_apps": "👭",
       "name_apps": "ASF Parceiras",
-      "desc_apps": "Encontre parceiras de surf por nível, praia e horário"
+      "desc_apps": "Encontre parceiras de surf por nível, praia e horário",
+      "related_group": "comunidade"
     },
     {
       "slug": "asf-mentorias",
@@ -217,7 +234,8 @@
       "desc": "Mentorias entre experientes e iniciantes",
       "icon_apps": "🎓",
       "name_apps": "ASF Mentorias",
-      "desc_apps": "Quadro de mentorias entre surfistas experientes e iniciantes"
+      "desc_apps": "Quadro de mentorias entre surfistas experientes e iniciantes",
+      "related_group": "comunidade"
     },
     {
       "slug": "asf-carona",
@@ -229,7 +247,8 @@
       "desc": "Carona solidária para praias e eventos",
       "icon_apps": "🚗",
       "name_apps": "ASF Carona",
-      "desc_apps": "Carona solidária para praias e eventos de surf"
+      "desc_apps": "Carona solidária para praias e eventos de surf",
+      "related_group": "comunidade"
     },
     {
       "slug": "asf-galeria",
@@ -241,7 +260,8 @@
       "desc": "Mural de momentos do surf feminino",
       "icon_apps": "📸",
       "name_apps": "ASF Galeria",
-      "desc_apps": "Mural colaborativo de fotos de surf feminino"
+      "desc_apps": "Mural colaborativo de fotos de surf feminino",
+      "related_group": "comunidade"
     },
     {
       "slug": "asf-mercado",
@@ -253,7 +273,8 @@
       "desc": "Troca de equipamentos usados",
       "icon_apps": "♻️",
       "name_apps": "ASF Mercado",
-      "desc_apps": "Troca e venda de equipamentos usados entre surfistas"
+      "desc_apps": "Troca e venda de equipamentos usados entre surfistas",
+      "related_group": "comunidade"
     },
     {
       "slug": "asf-eco",
@@ -265,7 +286,8 @@
       "desc": "Sustentabilidade e limpeza de praias",
       "icon_apps": "🌱",
       "name_apps": "ASF Eco",
-      "desc_apps": "Sustentabilidade, limpeza de praias e surf ecológico"
+      "desc_apps": "Sustentabilidade, limpeza de praias e surf ecológico",
+      "related_group": "mar"
     },
     {
       "slug": "asf-viagens",
@@ -277,7 +299,8 @@
       "desc": "Roteiros de surf trips e expedições",
       "icon_apps": "✈️",
       "name_apps": "ASF Viagens",
-      "desc_apps": "Roteiros de surf trips e expedições para mulheres"
+      "desc_apps": "Roteiros de surf trips e expedições para mulheres",
+      "related_group": "viagens"
     },
     {
       "slug": "asf-patrocinio",
@@ -289,7 +312,8 @@
       "desc": "Cotas de patrocínio e parcerias de marcas",
       "icon_apps": "💜",
       "name_apps": "ASF Patrocínio",
-      "desc_apps": "Apoie o surf feminino: cotas de patrocínio e parcerias de marcas"
+      "desc_apps": "Apoie o surf feminino: cotas de patrocínio e parcerias de marcas",
+      "related_group": "comunidade"
     },
     {
       "slug": "asf-glossario",
@@ -301,7 +325,8 @@
       "desc": "Dicionário de termos do surf",
       "icon_apps": "📖",
       "name_apps": "ASF Glossário",
-      "desc_apps": "Dicionário de termos do surf para iniciantes"
+      "desc_apps": "Dicionário de termos do surf para iniciantes",
+      "related_group": "aprendizado"
     },
     {
       "slug": "asf-historia",
@@ -313,7 +338,8 @@
       "desc": "A história do surf feminino",
       "icon_apps": "📜",
       "name_apps": "ASF História",
-      "desc_apps": "A história do surf feminino no Brasil e no mundo"
+      "desc_apps": "A história do surf feminino no Brasil e no mundo",
+      "related_group": "aprendizado"
     },
     {
       "slug": "asf-kids",
@@ -325,7 +351,8 @@
       "desc": "Iniciação ao surf para meninas",
       "icon_apps": "👧",
       "name_apps": "ASF Kids",
-      "desc_apps": "Iniciação ao surf para meninas, com segurança e diversão"
+      "desc_apps": "Iniciação ao surf para meninas, com segurança e diversão",
+      "related_group": "aprendizado"
     },
     {
       "slug": "asf-checklist",
@@ -337,7 +364,8 @@
       "desc": "Checklist pré-surf: equipamento e segurança",
       "icon_apps": "✅",
       "name_apps": "ASF Checklist",
-      "desc_apps": "Checklist pré-surf: equipamento, condições e segurança"
+      "desc_apps": "Checklist pré-surf: equipamento, condições e segurança",
+      "related_group": "performance"
     },
     {
       "slug": "asf-quiz",
@@ -349,7 +377,8 @@
       "desc": "Quiz do dia com XP e streak 🔥",
       "icon_apps": "❓",
       "name_apps": "ASF Quiz",
-      "desc_apps": "Quiz diário de conhecimento do surf com XP e streak"
+      "desc_apps": "Quiz diário de conhecimento do surf com XP e streak",
+      "related_group": "aprendizado"
     },
     {
       "slug": "asf-ranking",
@@ -361,7 +390,8 @@
       "desc": "Ranking gamificado da comunidade",
       "icon_apps": "🏅",
       "name_apps": "ASF Ranking",
-      "desc_apps": "Ranking gamificado da comunidade com XP integrado aos apps ASF"
+      "desc_apps": "Ranking gamificado da comunidade com XP integrado aos apps ASF",
+      "related_group": "aprendizado"
     },
     {
       "slug": "asf-desafio",
@@ -373,7 +403,8 @@
       "desc": "Desafio de 30 dias de evolucão no surf",
       "icon_apps": "📆",
       "name_apps": "ASF Desafio 30",
-      "desc_apps": "Tracker de desafio de 30 dias de evolução no surf com grade de progresso"
+      "desc_apps": "Tracker de desafio de 30 dias de evolução no surf com grade de progresso",
+      "related_group": "performance"
     },
     {
       "slug": "asf-memoria",
@@ -385,7 +416,8 @@
       "desc": "Jogo da memória com os termos do surf",
       "icon_apps": "🧠",
       "name_apps": "ASF Memória",
-      "desc_apps": "Jogo da memória com os termos do surf para aprender brincando"
+      "desc_apps": "Jogo da memória com os termos do surf para aprender brincando",
+      "related_group": "aprendizado"
     },
     {
       "slug": "asf-diario",
@@ -397,7 +429,8 @@
       "desc": "Diário de sessões com estatísticas",
       "icon_apps": "📓",
       "name_apps": "ASF Diário",
-      "desc_apps": "Diário de surf com registro de sessões, ondas e evolução"
+      "desc_apps": "Diário de surf com registro de sessões, ondas e evolução",
+      "related_group": "aprendizado"
     },
     {
       "slug": "asf-mala",
@@ -409,7 +442,8 @@
       "desc": "Checklist inteligente de praia por tipo de sessão",
       "icon_apps": "🎒",
       "name_apps": "ASF Mala",
-      "desc_apps": "Checklist inteligente de praia gerado por tipo de sessão"
+      "desc_apps": "Checklist inteligente de praia gerado por tipo de sessão",
+      "related_group": "viagens"
     },
     {
       "slug": "asf-seguranca",
@@ -421,7 +455,8 @@
       "desc": "Segurança no mar e etiqueta no pico",
       "icon_apps": "🛡️",
       "name_apps": "ASF Segurança",
-      "desc_apps": "Segurança no mar, etiqueta no pico e primeiros socorros para surfistas"
+      "desc_apps": "Segurança no mar, etiqueta no pico e primeiros socorros para surfistas",
+      "related_group": "mar"
     },
     {
       "slug": "asf-sos",
@@ -430,10 +465,11 @@
       "icon": "🆘",
       "title": "ASF SOS",
       "category": "🛟 Saúde & Segurança",
-      "desc": "Botão de emergência com geolocalização",
+      "desc": "Contatos de emergência e compartilhamento voluntário de localização; não substitui uma ligação direta ao socorro.",
       "icon_apps": "🆘",
       "name_apps": "ASF SOS",
-      "desc_apps": "Botão de emergência com geolocalização para surfistas"
+      "desc_apps": "Contatos de emergência e compartilhamento voluntário de localização.",
+      "related_group": "mar"
     },
     {
       "slug": "asf-sono",
@@ -445,7 +481,8 @@
       "desc": "Rastreador de sono e recuperação",
       "icon_apps": "😴",
       "name_apps": "ASF Sono",
-      "desc_apps": "Rastreador de sono e recuperação para performance no surf"
+      "desc_apps": "Rastreador de sono e recuperação para performance no surf",
+      "related_group": "bem-estar"
     },
     {
       "slug": "asf-bemestar",
@@ -457,7 +494,8 @@
       "desc": "Yoga, alongamento e autocuidado",
       "icon_apps": "💆‍♀️",
       "name_apps": "ASF Bem-estar",
-      "desc_apps": "Saúde, yoga e autocuidado para surfistas"
+      "desc_apps": "Saúde, yoga e autocuidado para surfistas",
+      "related_group": "bem-estar"
     },
     {
       "slug": "asf-mental",
@@ -469,7 +507,8 @@
       "desc": "Mindset e psicologia do esporte",
       "icon_apps": "🧘",
       "name_apps": "ASF Mental",
-      "desc_apps": "Mindset, respiração e psicologia do esporte para surfistas"
+      "desc_apps": "Mindset, respiração e psicologia do esporte para surfistas",
+      "related_group": "bem-estar"
     },
     {
       "slug": "asf-nutricao",
@@ -481,7 +520,8 @@
       "desc": "Alimentação e hidratação para surfistas",
       "icon_apps": "🥜",
       "name_apps": "ASF Nutrição",
-      "desc_apps": "Alimentação e hidratação para surfistas"
+      "desc_apps": "Alimentação e hidratação para surfistas",
+      "related_group": "bem-estar"
     },
     {
       "slug": "asf-equipamento",
@@ -493,7 +533,8 @@
       "desc": "Pranchas, wetsuits e acessórios",
       "icon_apps": "🏄‍♀️",
       "name_apps": "ASF Equipamento",
-      "desc_apps": "Guia de pranchas, wetsuits e acessórios para surfistas"
+      "desc_apps": "Guia de pranchas, wetsuits e acessórios para surfistas",
+      "related_group": "performance"
     },
     {
       "slug": "asf-desafios",
@@ -505,7 +546,8 @@
       "desc": "Desafios semanais com XP e níveis",
       "icon_apps": "🏆",
       "name_apps": "ASF Desafios",
-      "desc_apps": "Desafios semanais da comunidade com XP e níveis"
+      "desc_apps": "Desafios semanais da comunidade com XP e níveis",
+      "related_group": "performance"
     },
     {
       "slug": "asf-filmes",
@@ -517,7 +559,8 @@
       "desc": "Cinema do surf feminino",
       "icon_apps": "🎬",
       "name_apps": "ASF Filmes",
-      "desc_apps": "Guia de filmes e documentários sobre mulheres no surf"
+      "desc_apps": "Guia de filmes e documentários sobre mulheres no surf",
+      "related_group": "aprendizado"
     },
     {
       "slug": "asf-podcast",
@@ -529,7 +572,8 @@
       "desc": "Surf feminino em áudio",
       "icon_apps": "🎙️",
       "name_apps": "ASF Podcast",
-      "desc_apps": "Episódios em áudio sobre surf feminino"
+      "desc_apps": "Episódios em áudio sobre surf feminino",
+      "related_group": "aprendizado"
     },
     {
       "slug": "asf-inspiracao",
@@ -541,7 +585,8 @@
       "desc": "Frase do dia e histórias inspiradoras",
       "icon_apps": "✨",
       "name_apps": "ASF Inspiração",
-      "desc_apps": "Frase do dia e histórias inspiradoras do surf feminino"
+      "desc_apps": "Frase do dia e histórias inspiradoras do surf feminino",
+      "related_group": "aprendizado"
     },
     {
       "slug": "asf-sonhos",
@@ -553,7 +598,8 @@
       "desc": "Vision board de metas e sonhos de surf",
       "icon_apps": "🌠",
       "name_apps": "ASF Sonhos",
-      "desc_apps": "Vision board de metas e sonhos de surf"
+      "desc_apps": "Vision board de metas e sonhos de surf",
+      "related_group": "aprendizado"
     },
     {
       "slug": "asf-achados",
@@ -565,7 +611,8 @@
       "desc": "Achados e perdidos do pico",
       "icon_apps": "🔎",
       "name_apps": "ASF Achados",
-      "desc_apps": "Achados e perdidos do pico: quilhas, leashes, chaves"
+      "desc_apps": "Achados e perdidos do pico: quilhas, leashes, chaves",
+      "related_group": "comunidade"
     },
     {
       "slug": "asf-matematica",
@@ -577,7 +624,8 @@
       "desc": "Ondas, remada e prancha em números",
       "icon_apps": "🔢",
       "name_apps": "ASF Matemática",
-      "desc_apps": "Calculadoras de matemática do surf: ondas, remada e prancha"
+      "desc_apps": "Calculadoras de matemática do surf: ondas, remada e prancha",
+      "related_group": "aprendizado"
     },
     {
       "slug": "asf-tempo",
@@ -589,7 +637,8 @@
       "desc": "Previsão do tempo detalhada do litoral norte de SP",
       "icon_apps": "⛅",
       "name_apps": "ASF Tempo",
-      "desc_apps": "Previsão do tempo detalhada do litoral norte de SP (16 dias, por cidade, com alertas)"
+      "desc_apps": "Previsão do tempo detalhada do litoral norte de SP (16 dias, por cidade, com alertas)",
+      "related_group": "mar"
     }
   ],
   "categories": [

@@ -1,6 +1,6 @@
 # Rede de aplicativos ASF — padrão operacional
 
-Última auditoria: 18/11/2026  
+Última auditoria: 03/12/2026  
 Fonte única de verdade das 49 páginas satélites: data/apps.json; asf-network.js é o consumidor de navegação  
 Catálogo público: guia-apps.html  
 Páginas de destaque: apps-em-destaque.html e destaques-rede.html
@@ -15,7 +15,7 @@ https://acarolmourad-commits.github.io/asf-app/asf-network.js
 
 Todas as páginas satélites devem carregar esse script. A Carteirinha, por ser uma âncora no hub, e as páginas legadas de redirecionamento são exceções intencionais.
 
-O script identifica o aplicativo atual pelo caminho ou pelo subdomínio, evita recomendar o próprio aplicativo e usa https://asf.surf/ como endereço principal do hub.
+O script identifica o aplicativo atual pelo caminho ou pelo subdomínio, evita recomendar o próprio aplicativo e usa https://asf.surf/ como endereço principal do hub. Cada registro possui `related_group`, que alimenta `APP_GROUPS` e define recomendações contextuais. O gerador valida que todos os 49 aplicativos tenham um grupo válido e mantém a Carteirinha no grupo `comunidade`.
 
 ## Categorias oficiais
 
@@ -36,7 +36,8 @@ Esses endereços não entram na contagem de experiências ativas, mas devem cont
 
 ## Checklist para publicar ou alterar um aplicativo
 
-- Atualizar APPS em asf-network.js com nome e URL canônica HTTPS.
+- Atualizar `data/apps.json` com nome, URL canônica HTTPS, categoria e `related_group`.
+- Regenerar e validar `APPS` e `APP_GROUPS` em `asf-network.js` com `python3 scripts/sync_apps_registry.py --write`.
 - Adicionar o link ao index.html e ao guia-apps.html.
 - Atualizar apps-em-destaque.html quando houver destaque editorial.
 - Carregar o script global de navegação em toda página satélite.
