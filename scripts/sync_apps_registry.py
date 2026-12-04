@@ -193,7 +193,7 @@ def validate(reg):
             if "https://asf.surf/emitir.html" not in content:
                 print("ERRO: experiencia Carteirinha ausente em", NETWORK_JS)
                 ok = False
-            match = re.search(r"var APP_GROUPS=(\\{.*?\\});", content, flags=re.S)
+            match = re.search(r"var APP_GROUPS=(\{.*?\});", content, flags=re.S)
             if not match:
                 print("ERRO: mapa APP_GROUPS ausente em", NETWORK_JS)
                 ok = False
