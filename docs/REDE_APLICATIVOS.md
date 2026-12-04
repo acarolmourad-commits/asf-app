@@ -1,6 +1,6 @@
 # Rede de aplicativos ASF — padrão operacional
 
-Última auditoria: 04/12/2026  
+Última auditoria: 03/12/2026  
 Fonte única de verdade das 49 páginas satélites: data/apps.json; asf-network.js é o consumidor de navegação  
 Catálogo público: guia-apps.html  
 Páginas de destaque: apps-em-destaque.html e destaques-rede.html
