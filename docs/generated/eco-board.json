@@ -1,18 +1,22 @@
 {
   "date": "2026-12-05",
+  "generated_at": "2026-12-05T14:13:03+00:00",
+  "timezone": "America/Sao_Paulo",
+  "catalog_version": "2026-11-05",
   "board_tip": {
-    "title": "Longboard: O clássico",
-    "content": "Longboards (9'0\"+) são perfeitas para ondas pequenas e estabilidade.",
+    "title": "Antes de escolher sua prancha",
+    "content": "Converse com sua instrutora sobre seu nível e o equipamento. Consulte as instruções do fabricante antes de usar, limpar ou reparar a prancha.",
     "tags": [
-      "Longboard",
-      "Clássico"
+      "Equipamento",
+      "Orientação"
     ]
   },
   "eco_tip": {
-    "title": "Benefícios do Bloco Ecológico",
-    "content": "1. ♻️ 100% reciclável 2. 🌿 Biodegradável 3. 🧊 Livre de CFC 4. 💧 Menor consumo de água",
-    "category": "Meio Ambiente"
+    "title": "Pergunte sobre materiais e descarte",
+    "content": "Peça ao fabricante a composição e a documentação das alegações ambientais. Confirme com o serviço de coleta quais materiais são aceitos e em que condições. Este conteúdo não certifica a reciclagem ou biodegradação de uma prancha ou de seu núcleo.",
+    "category": "Consumo consciente"
   },
-  "daily_message": "Protetor solar: reaplique a cada 2 horas!",
-  "generated_at": "2026-12-05T04:56:03.195660"
+  "daily_message": "Este conteúdo não informa maré, vento ou ondas de hoje. Consulte fontes atualizadas para o local e confirme as condições com guarda-vidas ou uma instrutora qualificada. Na dúvida, não entre.",
+  "environmental_data": null,
+  "environmental_status": "not_provided"
 }

@@ -1,30 +1,23 @@
 {
   "date": "2026-12-05",
+  "generated_at": "2026-12-05T14:13:03+00:00",
+  "timezone": "America/Sao_Paulo",
+  "catalog_version": "2026-11-05",
   "new_tip": {
-    "category": "Saúde",
-    "title": "Treino de força",
-    "content": "Foque em exercícios compostos: remada com elástico, agachamentos, plank. 2-3x/semana.",
-    "tags": [
-      "Saúde",
-      "Treino"
-    ]
+    "id": "previsao-e-observacao",
+    "category": "Segurança",
+    "title": "A previsão é um começo, não uma autorização",
+    "summary": "Altura, período, vento e maré ajudam a planejar. São estimativas e não garantem condições adequadas ao seu nível na praia escolhida.",
+    "action": "Confira a previsão e confirme as condições no local com guarda-vidas ou uma instrutora qualificada. Na dúvida, não entre.",
+    "label": "Consultar a previsão ASF",
+    "href": "/previsao-surf/"
   },
   "new_utility": {
-    "name": "Calculadora de Prancha",
-    "description": "Volume ideal",
-    "icon": "🧮"
+    "name": "Consultar a previsão ASF",
+    "description": "Conteúdo educativo da ASF",
+    "href": "/previsao-surf/",
+    "status": "existing_editorial_content"
   },
-  "improvements": [
-    {
-      "type": "layout",
-      "title": "Modo escuro",
-      "priority": "medium"
-    },
-    {
-      "type": "content",
-      "title": "Mais dicas técnicas avançadas",
-      "priority": "high"
-    }
-  ],
-  "generated_at": "2026-12-05T04:56:03.143105"
+  "improvements": [],
+  "kind": "editorial_navigation"
 }
