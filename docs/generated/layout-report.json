@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "issues_found": 5,
   "improvements_available": 4,
-  "score": 86,
+  "score": 75,
   "suggested": [
     {
-      "type": "js",
-      "change": "Lazy loading images",
+      "type": "css",
+      "change": "Better header gradient",
       "impact": "high"
     },
     {
@@ -15,5 +15,5 @@
       "impact": "high"
     }
   ],
-  "timestamp": "2026-12-04T19:58:52.825960"
+  "timestamp": "2026-12-05T04:56:03.248239"
 }

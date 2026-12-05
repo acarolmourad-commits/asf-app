@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "new_tip": {
     "category": "Saúde",
     "title": "Treino de força",
@@ -10,9 +10,9 @@
     ]
   },
   "new_utility": {
-    "name": "Calculadora de Maré",
-    "description": "Horários de maré",
-    "icon": "🗓️"
+    "name": "Calculadora de Prancha",
+    "description": "Volume ideal",
+    "icon": "🧮"
   },
   "improvements": [
     {
@@ -21,10 +21,10 @@
       "priority": "medium"
     },
     {
-      "type": "feature",
-      "title": "Medidor de condições do mar",
+      "type": "content",
+      "title": "Mais dicas técnicas avançadas",
       "priority": "high"
     }
   ],
-  "generated_at": "2026-12-04T19:58:52.765886"
+  "generated_at": "2026-12-05T04:56:03.143105"
 }
