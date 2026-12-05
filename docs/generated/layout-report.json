@@ -1,19 +1,44 @@
 {
   "date": "2026-12-05",
-  "issues_found": 0,
-  "improvements_available": 4,
-  "score": 83,
-  "suggested": [
+  "timestamp": "2026-12-05T14:13:03+00:00",
+  "source": "index.html",
+  "source_sha256": "41ca8770d22a82909420cf89b7925507d4c4060a40dd12c5a0ea643c3d49398c",
+  "score": null,
+  "status": "checked",
+  "checks": [
     {
-      "type": "css",
-      "change": "Better header gradient",
-      "impact": "high"
+      "id": "lang",
+      "label": "Idioma no elemento html",
+      "passed": true,
+      "recommendation": "Definir um idioma não vazio no elemento html."
     },
     {
-      "type": "seo",
-      "change": "Meta tags optimization",
-      "impact": "medium"
+      "id": "title",
+      "label": "Um título de documento não vazio",
+      "passed": true,
+      "recommendation": "Revisar o título do documento."
+    },
+    {
+      "id": "viewport",
+      "label": "Viewport com width=device-width",
+      "passed": true,
+      "recommendation": "Revisar a declaração de viewport."
+    },
+    {
+      "id": "main",
+      "label": "Um elemento main",
+      "passed": true,
+      "recommendation": "Revisar a região principal do documento."
+    },
+    {
+      "id": "h1",
+      "label": "Um h1 não vazio",
+      "passed": true,
+      "recommendation": "Revisar o título principal h1."
     }
   ],
-  "timestamp": "2026-12-05T14:48:32.431550"
+  "issues_found": 0,
+  "improvements_available": 0,
+  "suggested": [],
+  "limitations": "Verificação estática de cinco itens de estrutura HTML. Não avalia layout renderizado, contraste, teclado, leitores de tela, desempenho ou conformidade completa de acessibilidade e SEO."
 }
