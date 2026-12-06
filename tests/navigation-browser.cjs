@@ -51,6 +51,10 @@ async function menuFocusVisible(page) {
     const forecastPt='https://previsao.asf.surf/';
     const forecastEn=forecastPt+'?lang=en';
     assert.equal(await fallbackPage.locator('#surf-tips-grid a[data-en-href]').getAttribute('href'),forecastPt,'No-script tip opens the official PT forecast');
+    const fallbackInclusion = fallbackPage.locator('#asf-voluntariado-link');
+    assert.equal(await fallbackInclusion.getByRole('link',{name:'Acesso à praia e ao surfe adaptado',exact:true}).getAttribute('href'),'apps/#inclusao-no-surfe');
+    assert(await fallbackInclusion.locator('#asf-mar-de-acessos-note [lang="pt-BR"]').isVisible());
+    assert(await fallbackInclusion.locator('#asf-mar-de-acessos-note [lang="en"]').isHidden());
     await noJS.close();
     for (const [width,height] of [[360,800],[390,844],[768,1024],[844,390],[1365,936]]) {
       const context=await browser.newContext({viewport:{width,height},isMobile:width<900,hasTouch:width<900,reducedMotion:'reduce',serviceWorkers:'block'});
@@ -125,7 +129,24 @@ async function menuFocusVisible(page) {
           assert.equal(await journeyLink.innerText(),'previsão de ondas');
           assert.deepEqual(await otherJourneyLinks(),otherExpected);
           assert.equal(await page.evaluate(()=>localStorage.getItem('asf-language')),'pt-BR');
-          await page.goto(origin+'/apps/#inclusao-no-surfe');
+          const inclusionBlock=page.locator('#asf-voluntariado-link');
+          const inclusionLink=inclusionBlock.getByRole('link',{name:'Acesso à praia e ao surfe adaptado',exact:true});
+          const volunteeringLink=inclusionBlock.getByRole('link',{name:'Voluntariado no Instituto ParaSurf',exact:true});
+          const ptNote=inclusionBlock.locator('#asf-mar-de-acessos-note [lang="pt-BR"]');
+          const enNote=inclusionBlock.locator('#asf-mar-de-acessos-note [lang="en"]');
+          assert.equal(await inclusionLink.getAttribute('href'),'apps/#inclusao-no-surfe');
+          assert.equal(await inclusionLink.getAttribute('aria-describedby'),'asf-mar-de-acessos-note');
+          assert.equal(await ptNote.innerText(),'(Em Bertioga, o guia indica onde consultar a programação oficial do Mar de Acessos.)');
+          assert(await ptNote.isVisible() && await enNote.isHidden());
+          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+          await inclusionLink.focus();
+          await page.keyboard.press('Tab');
+          assert(await volunteeringLink.evaluate(link=>link===document.activeElement));
+          await page.keyboard.press('Shift+Tab');
+          assert(await inclusionLink.evaluate(link=>link===document.activeElement));
+          await page.keyboard.press('Enter');
+          await page.waitForURL(origin+'/apps/#inclusao-no-surfe');
+          await waitFor(()=>page.locator('#inclusao-no-surfe:target').evaluate(el=>el===document.activeElement),'Portuguese inclusion heading receives focus');
           const access=page.getByRole('region',{name:'Acesso à praia e ao surfe adaptado',exact:true});
           const citySource='https://www.caraguatatuba.sp.gov.br/pmc/2025/06/praia-acessivel/';
           const ptCaragua=access.getByRole('link',{name:'Praia Acessível de Caraguatatuba',exact:true});
@@ -159,6 +180,20 @@ async function menuFocusVisible(page) {
           await page.waitForURL(sescSource);
           console.log(`${width}px: Caraguatatuba → Mar de Acessos by Tab in PT/EN; Sesc destination intercepted offline`);
           await home();
+          await click(page.locator('#asf-language-control button[data-asf-lang="en"]'));
+          const englishInclusion=inclusionBlock.getByRole('link',{name:'Beach access and adaptive surfing',exact:true});
+          await waitFor(()=>englishInclusion.getAttribute('href').then(value=>value==='apps/#beach-access'),'English inclusion anchor');
+          assert.equal(await enNote.innerText(),'(For Bertioga, the guide points to the official Mar de Acessos programme.)');
+          assert(await enNote.isVisible() && await ptNote.isHidden());
+          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+          await englishInclusion.press('Enter');
+          await page.waitForURL(origin+'/apps/#beach-access');
+          const englishTarget=page.locator('#beach-access:target');
+          await englishTarget.getByRole('link',{name:'Sesc Bertioga programme (in Portuguese)',exact:true}).waitFor({state:'visible'});
+          assert(await englishTarget.evaluate(el=>el===document.activeElement));
+          console.log(`${width}px: inclusion note switches PT/EN; no extra Tab stop and both original anchors receive focus`);
+          await home();
+          await click(page.locator('#asf-language-control button[data-asf-lang="pt-BR"]'));
           // Return links can override the stored language for this visit without persisting.
           const preference=()=>page.evaluate(()=>localStorage.getItem('asf-language'));
           const cardHash='#forecast-home-card';
