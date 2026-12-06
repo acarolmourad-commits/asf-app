@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-05",
-  "generated_at": "2026-12-05T23:32:59+00:00",
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T04:34:48+00:00",
   "timezone": "America/Sao_Paulo",
   "catalog_version": "2026-11-05",
   "new_tip": {
-    "id": "previsao-e-observacao",
-    "category": "Segurança",
-    "title": "A previsão é um começo, não uma autorização",
-    "summary": "Altura, período, vento e maré ajudam a planejar. São estimativas e não garantem condições adequadas ao seu nível na praia escolhida.",
-    "action": "Confira a previsão e confirme as condições no local com guarda-vidas ou uma instrutora qualificada. Na dúvida, não entre.",
-    "label": "Consultar a previsão ASF",
-    "href": "/previsao-surf/"
+    "id": "primeira-aula",
+    "category": "Começar",
+    "title": "Leve suas dúvidas para a primeira aula",
+    "summary": "Uma instrutora qualificada pode avaliar seu momento, o equipamento e as condições locais. Conte o que você já sabe e o que ainda causa insegurança.",
+    "action": "Antes de marcar, pergunte como a escola acompanha iniciantes e decide quando adiar uma aula por causa do mar.",
+    "label": "Explorar guias para começar",
+    "href": "/aprender/"
   },
   "new_utility": {
-    "name": "Consultar a previsão ASF",
+    "name": "Explorar guias para começar",
     "description": "Conteúdo educativo da ASF",
-    "href": "/previsao-surf/",
+    "href": "/aprender/",
     "status": "existing_editorial_content"
   },
   "improvements": [],
