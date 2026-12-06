@@ -130,6 +130,14 @@ async function menuFocusVisible(page) {
           assert.deepEqual(await otherJourneyLinks(),otherExpected);
           assert.equal(await page.evaluate(()=>localStorage.getItem('asf-language')),'pt-BR');
           const inclusionBlock=page.locator('#asf-voluntariado-link');
+          const openInclusionTopic=async () => {
+            const topic=page.locator('details.asf-journey-topic').filter({has:inclusionBlock});
+            assert.equal(await topic.count(),1,'the home keeps the inclusion row in its existing topic');
+            assert.equal(await topic.getAttribute('open'),null,'the home topic remains closed by default');
+            await topic.locator(':scope > summary').press('Enter');
+            assert(await topic.evaluate(el=>el.open));
+          };
+          await openInclusionTopic();
           const inclusionLink=inclusionBlock.getByRole('link',{name:'Acesso à praia e ao surfe adaptado',exact:true});
           const volunteeringLink=inclusionBlock.getByRole('link',{name:'Voluntariado no Instituto ParaSurf',exact:true});
           const ptNote=inclusionBlock.locator('#asf-mar-de-acessos-note [lang="pt-BR"]');
@@ -181,6 +189,7 @@ async function menuFocusVisible(page) {
           console.log(`${width}px: Caraguatatuba → Mar de Acessos by Tab in PT/EN; Sesc destination intercepted offline`);
           await home();
           await click(page.locator('#asf-language-control button[data-asf-lang="en"]'));
+          await openInclusionTopic();
           const englishInclusion=inclusionBlock.getByRole('link',{name:'Beach access and adaptive surfing',exact:true});
           await waitFor(()=>englishInclusion.getAttribute('href').then(value=>value==='apps/#beach-access'),'English inclusion anchor');
           assert.equal(await enNote.innerText(),'(For Bertioga, the guide points to the official Mar de Acessos programme.)');
