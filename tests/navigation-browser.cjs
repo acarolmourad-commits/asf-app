@@ -140,6 +140,24 @@ async function menuFocusVisible(page) {
           assert.equal(await enCaragua.getAttribute('hreflang'),'pt-BR');
           assert.match(await enCaragua.locator('..').innerText(),/free assisted sea bathing.*Saturdays and Sundays.*groups must book ahead.*not a surf lesson or an ASF partnership/);
           assert.equal(await access.locator('a[href="'+citySource+'"]').count(),2);
+          const sescSource='https://www.sescsp.org.br/unidades/bertioga/';
+          const ptSesc=access.getByRole('link',{name:'programação do Sesc Bertioga',exact:true});
+          const enSesc=enAccess.getByRole('link',{name:'Sesc Bertioga programme (in Portuguese)',exact:true});
+          assert.equal(await ptSesc.getAttribute('href'),sescSource);
+          assert.equal(await enSesc.getAttribute('href'),sescSource);
+          assert.equal(await enSesc.getAttribute('hreflang'),'pt-BR');
+          assert.equal(await access.locator('a[href="'+sescSource+'"]').count(),2);
+          assert.match(await ptSesc.locator('..').innerText(),/já incluiu vivências de surfe adaptado em edições do Mar de Acessos.*confirme com a equipe.*data.*condições de participação.*apoios e equipamentos/);
+          assert.match(await enSesc.locator('..').innerText(),/has offered adaptive surfing at some Mar de Acessos events.*ask the team.*scheduled for your date.*how to take part.*support and equipment/);
+          for (const [caragua,sesc] of [[ptCaragua,ptSesc],[enCaragua,enSesc]]) {
+            await caragua.focus();
+            await page.keyboard.press('Tab');
+            assert(await sesc.evaluate(link=>link===document.activeElement));
+          }
+          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No overflow on the bilingual accessibility guide');
+          await page.keyboard.press('Enter');
+          await page.waitForURL(sescSource);
+          console.log(`${width}px: Caraguatatuba → Mar de Acessos by Tab in PT/EN; Sesc destination intercepted offline`);
           await home();
           // Return links can override the stored language for this visit without persisting.
           const preference=()=>page.evaluate(()=>localStorage.getItem('asf-language'));
