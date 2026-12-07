@@ -72,11 +72,14 @@ ASF_CARD.qrUrl=function(numero){
 };
 const originalLoad=ASF_CARD.load.bind(ASF_CARD),originalSave=ASF_CARD.save.bind(ASF_CARD);
 const pendingKey='asf_card_pending_issue';
+const authLinkErrors=['otp_expired','flow_state_expired','flow_state_not_found'];
+const authLinkNeedsRetry=[location.search,location.hash.slice(1)].some(part=>authLinkErrors.includes(new URLSearchParams(part).get('error_code')));
 try {
  const pending=JSON.parse(localStorage.getItem(pendingKey)||'null');
  if(pending && Date.now()-Number(pending.createdAt||0)<24*60*60*1000){
   ['nome','email','apelido','nivel','praia','cidade','insta'].forEach(k=>{const el=document.getElementById('cad-'+k);if(el&&pending[k]!=null)el.value=pending[k];});
   const consent=document.getElementById('cad-consent');if(consent)consent.checked=true;
+  if(!authLinkNeedsRetry){
   feedback('Seus dados foram recuperados com segurança. A confirmação do e-mail foi concluída? Toque em “Concluir emissão” para finalizar o cadastro.',false);
   button.textContent='Concluir emissão';
   // O retorno do Magic Link pode abrir uma nova aba; aguarde a sessão ser restaurada pelo Supabase.
@@ -88,8 +91,12 @@ try {
     feedback('A sessão autenticada pertence a outro e-mail. Use o mesmo endereço informado no cadastro.',true);
    }
   }).catch(()=>{});
+  }
  }else if(pending){localStorage.removeItem(pendingKey);}
 }catch(e){}
+if(authLinkNeedsRetry){
+ feedback('Este link de confirmação expirou ou não pôde ser validado. Confira os dados e solicite um novo link com o mesmo e-mail. Abra o link mais recente neste mesmo navegador.',true);
+}
 // Não exibir a carteirinha de outro cadastro salvo anteriormente neste navegador.
 ASF_CARD.load=()=>currentCard;
 ASF_CARD.save=function(d){currentCard=d;try{originalSave(d);}catch(e){showToast('Cadastro confirmado. Baixe o PNG: este navegador não permitiu salvar a cópia local.');}};
@@ -134,6 +141,8 @@ form.addEventListener('submit',async event=>{
     feedback('Este navegador não conseguiu guardar seus dados temporariamente. Não solicitamos um novo e-mail de confirmação nesta tentativa. Abra a página no Safari ou Chrome, fora do navegador de outro aplicativo e do modo anônimo, e tente com o mesmo e-mail.',true);
   }else if(e && e.code==='EMAIL_VERIFICATION_SENT'){
     feedback('Enviamos um link de confirmação para '+email+'. Abra sua caixa de entrada, clique no link e volte a esta página para concluir o cadastro.',false);
+  }else if(e && (e.code==='over_email_send_rate_limit' || e.code==='over_request_rate_limit')){
+    feedback('O limite temporário de tentativas foi atingido. Aguarde antes de pedir outro link. Se já recebeu um e-mail da ASF, tente usar o link mais recente.',true);
   }else if(e && e.message==='AUTH_EMAIL_MISMATCH'){
     feedback('A sessão autenticada pertence a outro e-mail. Entre com o mesmo endereço informado no cadastro.',true);
   }else{
