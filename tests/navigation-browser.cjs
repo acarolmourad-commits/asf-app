@@ -8,6 +8,8 @@ const { chromium } = require('playwright');
 const verifyGearReturn = require('./gear-return-browser.cjs');
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'test-results/navigation');
+const forecastComparePt='https://previsao.asf.surf/#comparar-previsao';
+const forecastCompareEn='https://previsao.asf.surf/?lang=en#comparar-previsao';
 const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp'};
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -44,7 +46,14 @@ async function menuFocusVisible(page) {
   try {
     const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
     const fallbackPage=await noJS.newPage();
-    await fallbackPage.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+    await fallbackPage.route('**/*', route => {
+      const request=route.request(), url=new URL(request.url());
+      if (url.origin===origin) return route.continue();
+      if (request.isNavigationRequest() && url.href.split('#')[0]===forecastComparePt.split('#')[0]) {
+        return route.fulfill({status:200,contentType:'text/html',body:'<h1>Destino externo de navegação</h1>'});
+      }
+      return route.abort();
+    });
     await fallbackPage.goto(origin+'/');
     assert.equal(await fallbackPage.locator('.asf-bottom-nav a[href]').count(),5,'Five native links without JavaScript');
     assert.ok((await hitCheck(fallbackPage.locator('.asf-bottom-nav a'))).every(x=>x.reachable),'No-script bottom navigation remains tappable');
@@ -55,6 +64,14 @@ async function menuFocusVisible(page) {
     assert.equal(await fallbackInclusion.getByRole('link',{name:'Acesso à praia e ao surfe adaptado',exact:true}).getAttribute('href'),'apps/#inclusao-no-surfe');
     assert(await fallbackInclusion.locator('#asf-mar-de-acessos-note [lang="pt-BR"]').isVisible());
     assert(await fallbackInclusion.locator('#asf-mar-de-acessos-note [lang="en"]').isHidden());
+    const fallbackCompare=fallbackPage.locator('#forecast-journey-home + #forecast-compare-home').getByRole('link',{name:'Como comparar duas previsões de ondas',exact:true});
+    assert.equal(await fallbackCompare.getAttribute('href'),forecastComparePt);
+    await fallbackPage.locator('#forecast-journey-home a').last().focus();
+    await fallbackPage.keyboard.press('Tab');
+    assert(await fallbackCompare.evaluate(link=>link===document.activeElement));
+    await Promise.all([fallbackPage.waitForURL(forecastComparePt),fallbackPage.keyboard.press('Enter')]);
+    console.log('390px sem JS: da jornada da home ao exemplo de comparação, por teclado, em português');
+
     await noJS.close();
     for (const [width,height] of [[360,800],[390,844],[768,1024],[844,390],[1365,936]]) {
       const context=await browser.newContext({viewport:{width,height},isMobile:width<900,hasTouch:width<900,reducedMotion:'reduce',serviceWorkers:'block'});
@@ -88,6 +105,16 @@ async function menuFocusVisible(page) {
           assert.equal(await page.getByText(/os avisos oficiais da Marinha/).count(),1);
           const journey=page.locator('#forecast-journey-home');
           const journeyLink=journey.locator('a[data-en-href]');
+          const compare=page.locator('#forecast-journey-home + #forecast-compare-home > a');
+          const followCompare=async (label,dest) => {
+            await waitFor(()=>compare.getAttribute('href').then(href=>href===dest),'localized comparison URL');
+            assert.equal(await compare.innerText(),label);
+            await journey.locator('a').last().focus();
+            await page.keyboard.press('Tab');
+            assert(await compare.evaluate(link=>link===document.activeElement),'the existing journey is followed by the comparison link');
+            await Promise.all([page.waitForURL(dest),page.keyboard.press('Enter')]);
+            await home();
+          };
           const registry=JSON.parse(fs.readFileSync(path.join(root,'data/apps.json'),'utf8'));
           assert.equal(registry.apps.find(app=>app.slug==='asf-previsao').url,pt);
           const otherJourneyLinks=()=>journey.locator('a:not([data-en-href])').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
@@ -97,6 +124,7 @@ async function menuFocusVisible(page) {
           assert.equal(await journeyLink.innerText(),'previsão de ondas');
           assert.match(await journey.innerText(),/não como garantia de segurança/);
           assert.deepEqual(await otherJourneyLinks(),otherExpected);
+          await followCompare('Como comparar duas previsões de ondas',forecastComparePt);
           await journeyLink.press('Enter');
           await page.waitForURL(pt);
           await home();
@@ -114,6 +142,7 @@ async function menuFocusVisible(page) {
           assert.equal(await page.evaluate(()=>localStorage.getItem('asf-language')),'en');
           await page.reload();
           await waitFor(()=>journeyLink.getAttribute('href').then(x=>x===en),'English contextual forecast preference survives reload');
+          await followCompare('How to compare two wave forecasts',forecastCompareEn);
           await journeyLink.press('Enter');
           await page.waitForURL(en);
           await home();
@@ -129,6 +158,9 @@ async function menuFocusVisible(page) {
           assert.equal(await journeyLink.innerText(),'previsão de ondas');
           assert.deepEqual(await otherJourneyLinks(),otherExpected);
           assert.equal(await page.evaluate(()=>localStorage.getItem('asf-language')),'pt-BR');
+          assert.equal(await compare.getAttribute('href'),forecastComparePt);
+          assert.equal(await compare.innerText(),'Como comparar duas previsões de ondas');
+          console.log(`${width}px: comparação sai da jornada por teclado em PT/EN; card e orientação de segurança preservados`);
           const inclusionBlock=page.locator('#asf-voluntariado-link');
           const openInclusionTopic=async () => {
             const topic=page.locator('details.asf-journey-topic').filter({has:inclusionBlock});
