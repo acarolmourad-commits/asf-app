@@ -32,6 +32,8 @@ test('public copy remains photography collaboration in PT and EN, without a memb
   assert.ok(enOffer);
   assert.match(ptOffer, /Parceiros da ASF que ativarem suas páginas.*10% de desconto extra no plano anual.*ASF10.*não se aplica à compra de fotos nem é um benefício individual das associadas/s);
   assert.match(enOffer, /ASF partners who activate their pages.*extra 10% discount on the annual plan.*ASF10.*does not apply to photo purchases and is not an offer for individual ASF members/s);
+  assert.match(ptOffer, /Ao ativar sua página, digite e aplique o código <strong>ASF10<\/strong> manualmente\. O link de cadastro identifica a indicação da ASF, mas não aplica o desconto automaticamente\./);
+  assert.match(enOffer, /When activating your page, enter and apply the <strong>ASF10<\/strong> code manually\. The registration link identifies the ASF referral but does not apply the discount automatically\./);
   const registrationUrl = 'https://experience.surfmappers.com/?ref=ASF10';
   for (const offer of [ptOffer, enOffer]) assert.ok(offer.includes('href="' + registrationUrl + '"'));
   assert.equal(page.split(registrationUrl).length - 1, 2);
