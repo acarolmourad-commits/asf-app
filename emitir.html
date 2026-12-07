@@ -115,7 +115,13 @@ form.addEventListener('submit',async event=>{
  try{
   const emailHash=await ASF_CARD.sha256(email);
   const payload={numero:ASF_CARD.gerarNumero(),email:email,email_hash:emailHash,nome:nome,apelido:value('cad-apelido'),nivel:nivel,praia:value('cad-praia'),cidade:value('cad-cidade'),insta:value('cad-insta'),validade:new Date(new Date().getFullYear()+1,new Date().getMonth(),new Date().getDate()).toISOString().split('T')[0]};
-  localStorage.setItem(pendingKey,JSON.stringify({...payload,createdAt:Date.now()}));
+  try {
+    localStorage.setItem(pendingKey,JSON.stringify({...payload,createdAt:Date.now()}));
+  } catch (_) {
+    const error=new Error('Não foi possível salvar os dados temporários da emissão.');
+    error.code='PENDING_STORAGE_UNAVAILABLE';
+    throw error;
+  }
   const r=await issue(payload),old=originalLoad()||{},same=old.emailHash===emailHash&&old.numero===r.numero;
   const d={nome,nivel,praia:payload.praia,apelido:payload.apelido,cidade:payload.cidade,insta:payload.insta,numero:r.numero,validade:r.validade.split('-').reverse().join('/'),desde:same&&old.desde?old.desde:new Date().toLocaleDateString('pt-BR'),foto:same?old.foto||null:null,emailHash,lgpdConsent:new Date().toISOString(),registrada:new Date().toISOString()};
   try{localStorage.removeItem(pendingKey);}catch(e){}
@@ -124,7 +130,9 @@ form.addEventListener('submit',async event=>{
   result.scrollIntoView({behavior:'smooth',block:'start'});
  }catch(e){
   result.hidden=true;section.hidden=false;currentCard=null;
-  if(e && e.code==='EMAIL_VERIFICATION_SENT'){
+  if(e && e.code==='PENDING_STORAGE_UNAVAILABLE'){
+    feedback('Este navegador não conseguiu guardar seus dados temporariamente. Não solicitamos um novo e-mail de confirmação nesta tentativa. Abra a página no Safari ou Chrome, fora do navegador de outro aplicativo e do modo anônimo, e tente com o mesmo e-mail.',true);
+  }else if(e && e.code==='EMAIL_VERIFICATION_SENT'){
     feedback('Enviamos um link de confirmação para '+email+'. Abra sua caixa de entrada, clique no link e volte a esta página para concluir o cadastro.',false);
   }else if(e && e.message==='AUTH_EMAIL_MISMATCH'){
     feedback('A sessão autenticada pertence a outro e-mail. Entre com o mesmo endereço informado no cadastro.',true);
