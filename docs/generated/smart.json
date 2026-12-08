@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-07",
-  "generated_at": "2026-12-08T00:22:36+00:00",
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T05:50:39+00:00",
   "timezone": "America/Sao_Paulo",
   "catalog_version": "2026-11-05",
   "new_tip": {
-    "id": "registro-sem-cobranca",
-    "category": "Treino",
-    "title": "Registre aprendizados, não só resultados",
-    "summary": "Um diário pode guardar o que você observou, as condições da sessão e suas dúvidas. Não precisa virar uma cobrança por desempenho.",
-    "action": "Anote um aprendizado e uma pergunta para sua próxima orientação, sem incluir dados de outras pessoas sem autorização.",
-    "label": "Abrir meu diário de surf",
-    "href": "/diario/"
+    "id": "respeitar-limites",
+    "category": "Segurança",
+    "title": "Você pode mudar o plano",
+    "summary": "Ter surfado ali antes não garante as mesmas condições hoje. Cansaço, insegurança, mar e orientações locais devem fazer parte da decisão.",
+    "action": "Se as condições estiverem além do seu preparo, fique em terra e converse com sua instrutora sobre outra oportunidade.",
+    "label": "Rever o planejamento da sessão",
+    "href": "/guias/previsao-de-ondas/"
   },
   "new_utility": {
-    "name": "Abrir meu diário de surf",
+    "name": "Rever o planejamento da sessão",
     "description": "Conteúdo educativo da ASF",
-    "href": "/diario/",
+    "href": "/guias/previsao-de-ondas/",
     "status": "existing_editorial_content"
   },
   "improvements": [],
