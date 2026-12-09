@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-08",
-  "generated_at": "2026-12-09T02:58:26+00:00",
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T19:32:02+00:00",
   "timezone": "America/Sao_Paulo",
   "catalog_version": "2026-11-05",
   "new_tip": {
-    "id": "respeitar-limites",
-    "category": "Segurança",
-    "title": "Você pode mudar o plano",
-    "summary": "Ter surfado ali antes não garante as mesmas condições hoje. Cansaço, insegurança, mar e orientações locais devem fazer parte da decisão.",
-    "action": "Se as condições estiverem além do seu preparo, fique em terra e converse com sua instrutora sobre outra oportunidade.",
-    "label": "Rever o planejamento da sessão",
-    "href": "/guias/previsao-de-ondas/"
+    "id": "revisar-equipamento",
+    "category": "Equipamento",
+    "title": "Observe o equipamento antes de sair",
+    "summary": "Desgaste no leash, danos na prancha ou acessórios soltos merecem atenção. Uma checagem visual ajuda a identificar dúvidas, mas não certifica segurança.",
+    "action": "Siga as instruções do fabricante e procure avaliação especializada se houver dano ou dúvida sobre o uso.",
+    "label": "Ver cuidados com o equipamento",
+    "href": "/guias/pos-surf-e-aprendizado/"
   },
   "new_utility": {
-    "name": "Rever o planejamento da sessão",
+    "name": "Ver cuidados com o equipamento",
     "description": "Conteúdo educativo da ASF",
-    "href": "/guias/previsao-de-ondas/",
+    "href": "/guias/pos-surf-e-aprendizado/",
     "status": "existing_editorial_content"
   },
   "improvements": [],
