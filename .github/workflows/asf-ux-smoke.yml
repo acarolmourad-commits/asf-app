@@ -14,67 +14,130 @@ jobs:
           python3 - <<'PY'
           import requests, sys
           from html.parser import HTMLParser
-          from urllib.parse import urlparse
+          from urllib.parse import urljoin, urlsplit
 
-          class RedirectPage(HTMLParser):
+          class Page(HTMLParser):
               def __init__(self):
                   super().__init__()
                   self.refreshes = []
                   self.links = []
+                  self.styles = []
+                  self.scripts = []
+
               def handle_starttag(self, tag, attrs):
-                  attrs = dict(attrs)
+                  attrs = {key: value or '' for key, value in attrs}
                   if tag == 'meta' and attrs.get('http-equiv', '').lower() == 'refresh':
                       self.refreshes.append(attrs.get('content', ''))
                   if tag == 'a':
                       self.links.append(attrs.get('href', ''))
+                  if tag == 'link' and 'stylesheet' in attrs.get('rel', '').lower().split():
+                      self.styles.append(attrs.get('href', ''))
+                  if tag == 'script' and attrs.get('type', '').lower() in (
+                      '', 'module', 'text/javascript', 'application/javascript'
+                  ):
+                      self.scripts.append(attrs.get('src', ''))
 
-          base='https://acarolmourad-commits.github.io/asf-app/'
-          pages=['','aprender/','previsao-surf/','quiz/','apps/','diario/','mareas/','prancha-ideal/','hospedagens/','guia-apps.html','sobre.html']
-          failures=[]
-          css=requests.get(base+'asf-site-redesign.css',timeout=20)
-          js=requests.get(base+'asf-redesign.js',timeout=20)
-          if css.status_code!=200 or 'header:not(.hero) h1' not in css.text: failures.append('shared CSS missing contrast/layout rules')
-          if js.status_code!=200 or 'asf-site-nav' not in js.text: failures.append('shared JS missing navigation enhancement')
-          for page in pages:
-              try:
-                  r=requests.get(base+page,timeout=25)
-                  if r.status_code!=200:
-                      failures.append(f'{page or "home"}: HTTP {r.status_code}')
-                      continue
-                  if page == 'previsao-surf/':
-                      # This route is intentionally a redirect, not a redesigned content page.
-                      expected='https://previsao.asf.surf/'
-                      parser=RedirectPage()
-                      parser.feed(r.text)
-                      targets=[]
-                      for refresh in parser.refreshes:
-                          delay, separator, target=refresh.partition(';')
-                          key, equals, value=target.strip().partition('=')
-                          if separator and equals and delay.strip() == '0' and key.strip().lower() == 'url':
-                              targets.append(value.strip().strip('\"\''))
-                      if expected not in targets or expected not in parser.links:
-                          failures.append(f'{page}: expected immediate redirect and fallback link missing')
+          def same_location(url, expected):
+              actual, target = urlsplit(url), urlsplit(expected)
+              return (actual.scheme, actual.netloc, actual.path) == (
+                  target.scheme, target.netloc, target.path
+              ) and not actual.fragment
+
+          def linked_assets(refs, page, path):
+              expected = BASE + path
+              result = set()
+              for ref in refs:
+                  ref = ref.strip()
+                  try:
+                      parts = urlsplit(ref)
+                      if not parts.path or '\\' in ref or (parts.scheme and not parts.netloc):
                           continue
-                      destination=requests.get(expected,timeout=25)
-                      final=urlparse(destination.url)
-                      if destination.status_code!=200:
-                          failures.append(f'{page}: destination HTTP {destination.status_code}')
-                      elif final.scheme!='https' or final.hostname!='previsao.asf.surf':
-                          failures.append(f'{page}: unexpected destination URL {destination.url}')
-                      elif 'text/html' not in destination.headers.get('Content-Type','').lower() or '<html' not in destination.text.lower():
-                          failures.append(f'{page}: destination is not an HTML application page')
-                      else:
-                          print(f'PASS: {page} redirects to healthy HTTPS destination {expected}')
+                      resolved = urljoin(page, ref)
+                      if same_location(resolved, expected):
+                          result.add(resolved)
+                  except ValueError:
                       continue
-                  if page:
-                      if 'asf-site-redesign.css' not in r.text or 'asf-redesign.js' not in r.text:
-                          failures.append(f'{page}: shared redesign assets not linked')
-                  else:
-                      if 'subscriber-styles.css' not in r.text or 'asf-ux.js' not in r.text:
-                          failures.append('home: redesign entry points missing')
-              except requests.RequestException as exc:
-                  failures.append(f'{page or "home"}: network error {exc}')
+              return result
+
+          BASE = 'https://asf.surf/'
+          PAGES = ['', 'aprender/', 'previsao-surf/', 'quiz/', 'apps/', 'diario/',
+                   'mareas/', 'prancha-ideal/', 'hospedagens/', 'guia-apps.html', 'sobre.html']
+          FORECAST = 'https://previsao.asf.surf/'
+          failures = []
+          assets = {'asf-standard.css': set(), 'asf-standard.js': set()}
+
+          def response_problem(response, expected, mime_types):
+              if response.status_code != 200:
+                  return f'HTTP {response.status_code}'
+              if not same_location(response.url, expected):
+                  return f'URL final inesperada: {response.url}'
+              content_type = response.headers.get('Content-Type', '').split(';', 1)[0].strip().lower()
+              if content_type not in mime_types:
+                  return f'Content-Type inesperado: {content_type or "(ausente)"}'
+              return None
+
+          def html_problem(response, expected):
+              return (response_problem(response, expected, {'text/html'})
+                      or (None if '<html' in response.text.lower() else 'documento HTML ausente'))
+
+          for page in PAGES:
+              label, url = page or 'home', BASE + page
+              try:
+                  response = requests.get(url, timeout=25)
+                  if problem := html_problem(response, url):
+                      failures.append(f'{label}: {problem}')
+                      continue
+                  parser = Page()
+                  parser.feed(response.text)
+                  if page == 'previsao-surf/':
+                      # A rota é um redirecionamento, não uma página com o layout compartilhado.
+                      targets = []
+                      for refresh in parser.refreshes:
+                          delay, separator, target = refresh.partition(';')
+                          key, equals, value = target.strip().partition('=')
+                          if separator and equals and delay.strip() == '0' and key.strip().lower() == 'url':
+                              targets.append(value.strip().strip('"\''))
+                      if FORECAST not in targets or FORECAST not in parser.links:
+                          failures.append(f'{label}: meta refresh imediato ou link de fallback ausente')
+                          continue
+                      destination = requests.get(FORECAST, timeout=25)
+                      if problem := html_problem(destination, FORECAST):
+                          failures.append(f'{label}: destino: {problem}')
+                      else:
+                          print(f'PASS: {label} redireciona para {FORECAST}')
+                      continue
+                  for name, refs in (('asf-standard.css', parser.styles), ('asf-standard.js', parser.scripts)):
+                      matches = linked_assets(refs, url, name)
+                      if not matches:
+                          failures.append(f'{label}: referência canônica a {name} ausente')
+                      assets[name].update(matches)
+                  if not page and not (
+                      linked_assets(parser.styles, url, 'subscriber-styles.css')
+                      and linked_assets(parser.scripts, url, 'asf-ux.js')
+                  ):
+                      failures.append('home: pontos de entrada específicos ausentes')
+              except (requests.RequestException, ValueError) as exc:
+                  failures.append(f'{label}: resposta inválida: {exc}')
+
+          requirements = {
+              'asf-standard.css': ({'text/css'}, ('body.asf-standard', '.asf-standard-bar', ':focus-visible')),
+              'asf-standard.js': ({'application/javascript', 'text/javascript', 'application/ecmascript', 'text/ecmascript'},
+                                  ('asf-standard-bar', 'function prepareNavigation', 'function prepareSkip')),
+          }
+          for name, urls in assets.items():
+              types, markers = requirements[name]
+              for url in sorted(urls):
+                  try:
+                      response = requests.get(url, timeout=20)
+                      if problem := response_problem(response, BASE + name, types):
+                          failures.append(f'{name}: {problem}')
+                      elif not all(marker in response.text for marker in markers):
+                          failures.append(f'{name}: marcadores de layout e navegação ausentes')
+                  except (requests.RequestException, ValueError) as exc:
+                      failures.append(f'{name}: resposta inválida: {exc}')
+
           if failures:
-              print('\n'.join('FAIL: '+x for x in failures)); sys.exit(1)
-          print(f'PASS: {len(pages)} routes (including forecast redirect) and 2 shared assets are healthy')
+              print('\n'.join('FAIL: ' + failure for failure in failures))
+              sys.exit(1)
+          print(f'PASS: {len(PAGES)} rotas (incluindo o redirecionamento) e {sum(map(len, assets.values()))} URLs de assets saudáveis')
           PY
