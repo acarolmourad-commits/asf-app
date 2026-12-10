@@ -20,11 +20,12 @@ const manifestPath = path.resolve(process.env.ASF_LAYOUT_MANIFEST || path.join(_
 const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
 const expectedVersion = String(manifest.version || '20261209');
 const requestedFilter = process.env.ASF_LAYOUT_FILTER ? new RegExp(process.env.ASF_LAYOUT_FILTER) : null;
-// Exact editorial link migrations, approved only for these three hub pages.
+// Exact editorial link migrations, approved only for the named hub pages.
 const contentLinkMigrations = new Map([
  ['asf-app:mareas/index.html',{from:'https://praia.digital/apps/simulador-roi-temporada/',to:'https://praias.asf.surf/'}],
  ['asf-app:temporada/index.html',{from:'https://praia.digital/',to:'https://asf.surf/surf-trip/#orcamento'}],
- ['asf-app:prancha-ideal/index.html',{from:'https://praia.digital/apps/',to:'https://equipamento.asf.surf/'}]
+ ['asf-app:prancha-ideal/index.html',{from:'https://praia.digital/apps/',to:'https://equipamento.asf.surf/'}],
+ ['asf-app:apps/index.html',{from:'https://praia.digital/apps/',to:'https://asf.surf/devolucao-equipamento/'}]
 ]);
 const defaultHubPages = ['index.html', 'apps/index.html', 'guia-apps.html', 'beneficios/index.html', 'aprender/correntes-de-retorno-seguranca.html', 'guias/planejar-surf-trip/index.html', 'parcerias/imagine-surf-school/index.html', 'parcerias/lapoint/en/index.html', 'contato/index.html', '404.html'];
 const representativeRepos = new Set(['asf-praias','asf-atlas','asf-volume','asf-nutricao','asf-respira','asf-mental','asf-popup','asf-yoga','asf-treino','asf-sono','asf-equipamento']);
@@ -208,6 +209,12 @@ async function visit(browser,repos,entry,width,variant){
   const menu=page.locator('.asf-standard-menu');snapshot.menu={exists:await menu.count()===1};
   if(snapshot.menu.exists){await menu.locator('summary').click();const box=await menu.locator('nav').boundingBox();snapshot.menu.visible=await menu.locator('nav').isVisible();snapshot.menu.withinViewport=!!box&&box.x>=-1&&box.x+box.width<=width+1;snapshot.menu.rect=box;snapshot.menu.links=await menu.locator('nav a').count();await menu.locator('summary').press('Escape');snapshot.menu.escapeClosed=(await menu.getAttribute('open'))===null;}
  }
+ if(variant==='after'&&entry.key==='asf-app:apps/index.html'){
+  const cards=page.locator('main a.app[href="https://asf.surf/devolucao-equipamento/"]');
+  const count=await cards.count();
+  const contextual=page.locator('section[aria-labelledby="roteiro"] a[href="../devolucao-equipamento/"]');
+  snapshot.catalogGearReturn={count,visible:count===1&&await cards.isVisible(),contextual:await contextual.count()};
+ }
  if(variant==='after'&&entry.key==='asf-patrocinio:media-kit.html'&&width===1280){
   await page.emulateMedia({media:'print'});
   snapshot.print=await page.evaluate(()=>{
@@ -262,6 +269,10 @@ function compare(entry,width,before,after){
  for(const href of baselineContentLinks){
   const expectedHref=href===oldSurfTripHref?newSurfTripHref:href===migration?.from?migration.to:href;
   fail(a.links.includes(expectedHref),'Lost content link: '+expectedHref);
+ }
+ if(entry.key==='asf-app:apps/index.html'){
+  fail(a.catalogGearReturn?.count===1&&a.catalogGearReturn.visible,'Expected one visible gear return card in the ASF catalog');
+  fail(a.catalogGearReturn?.contextual===1,'Missing the existing gear return link in the surf session guide');
  }
  for(const control of b.staticControls){
   if(!b.controls.some(c=>JSON.stringify(c)===JSON.stringify(control)))continue;
