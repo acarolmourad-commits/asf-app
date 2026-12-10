@@ -19,6 +19,9 @@
     ", acrescente um movimento que quer repetir e salve a sessão neste navegador.": ", add a move you want to practise again, and save the session in this browser.",
   };
   var EN = {
+    "Aplicativos para planejar e registrar sua sessão": "Apps to plan and log your surf session",
+    "Atalhos da Rede ASF por etapa da sessão": "ASF app shortcuts by session stage",
+    "Prepare seu próximo surf": "Plan your next surf session",
     "Aprenda, evolua, encontre manas e descubra praias para surfar — do primeiro banho de mar ao free surf.": "Learn to surf, meet other women who surf and discover beaches, from your first dip to your next session.",
     "O surf é ainda melhor": "Surfing is even better",
     "juntas.": "together.",
