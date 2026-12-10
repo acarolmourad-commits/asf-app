@@ -31,6 +31,8 @@ function relatedApps(current){
   return same.concat(other).slice(0,6);
 }
 function dedupeNavs(){
+  // The standard layout owns its menus; keep their controls and event listeners.
+  if(document.body.classList.contains("asf-standard"))return;
   var navs=document.querySelectorAll("nav");
   navs.forEach(function(n){
     if(n.id==="asf-network-bar"||n.getAttribute("aria-label")==="breadcrumb")return;
