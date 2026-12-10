@@ -25,7 +25,12 @@ const contentLinkMigrations = new Map([
  ['asf-app:mareas/index.html',{from:'https://praia.digital/apps/simulador-roi-temporada/',to:'https://praias.asf.surf/'}],
  ['asf-app:temporada/index.html',{from:'https://praia.digital/',to:'https://asf.surf/surf-trip/#orcamento'}],
  ['asf-app:prancha-ideal/index.html',{from:'https://praia.digital/apps/',to:'https://equipamento.asf.surf/'}],
- ['asf-app:apps/index.html',{from:'https://praia.digital/apps/',to:'https://asf.surf/devolucao-equipamento/'}]
+ ['asf-app:apps/index.html',{from:'https://praia.digital/apps/',to:'https://asf.surf/devolucao-equipamento/'}],
+ ['asf-app:aprender/primeira-prancha-de-surf.html', [{from:'https://acarolmourad-commits.github.io/asf-volume/',to:'https://volume.asf.surf/'},
+  {from:'https://acarolmourad-commits.github.io/asf-leitura/',to:'https://leitura.asf.surf/'},
+  {from:'https://acarolmourad-commits.github.io/asf-manobras/',to:'https://manobras.asf.surf/'},
+  {from:'https://acarolmourad-commits.github.io/asf-mercado/',to:'https://mercado.asf.surf/'},
+  {from:'https://acarolmourad-commits.github.io/asf-equipamento/',to:'https://equipamento.asf.surf/'}]]
 ]);
 const defaultHubPages = ['index.html', 'apps/index.html', 'guia-apps.html', 'beneficios/index.html', 'aprender/correntes-de-retorno-seguranca.html', 'guias/planejar-surf-trip/index.html', 'parcerias/imagine-surf-school/index.html', 'parcerias/lapoint/en/index.html', 'contato/index.html', '404.html'];
 const representativeRepos = new Set(['asf-praias','asf-atlas','asf-volume','asf-nutricao','asf-respira','asf-mental','asf-popup','asf-yoga','asf-treino','asf-sono','asf-equipamento']);
@@ -260,14 +265,15 @@ function compare(entry,width,before,after){
   fail(!a.staticLinks.includes(oldSurfTripHref)&&!a.links.includes(oldSurfTripHref),'Outdated Praia Digital shortcut remains in Surf Trip');
   fail(a.staticLinks.includes(newSurfTripHref),'Missing ASF Safety shortcut in Surf Trip markup');
  }
- const migration=contentLinkMigrations.get(entry.key);
- if(migration){
+ const configuredMigrations=contentLinkMigrations.get(entry.key);
+ const migrations=configuredMigrations?(Array.isArray(configuredMigrations)?configuredMigrations:[configuredMigrations]):[];
+ for(const migration of migrations){
   fail(baselineContentLinks.has(migration.from),'Missing original shortcut in the frozen baseline: '+migration.from);
   fail(!a.staticLinks.includes(migration.from)&&!a.links.includes(migration.from),'Outdated shortcut remains: '+migration.from);
   fail(a.staticLinks.includes(migration.to),'Missing replacement shortcut in page markup: '+migration.to);
  }
  for(const href of baselineContentLinks){
-  const expectedHref=href===oldSurfTripHref?newSurfTripHref:href===migration?.from?migration.to:href;
+  const expectedHref=href===oldSurfTripHref?newSurfTripHref:(migrations.find(migration=>migration.from===href)?.to??href);
   fail(a.links.includes(expectedHref),'Lost content link: '+expectedHref);
  }
  if(entry.key==='asf-app:apps/index.html'){
