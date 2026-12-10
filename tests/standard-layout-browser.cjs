@@ -25,6 +25,7 @@ const representativeRepos = new Set(['asf-praias','asf-atlas','asf-volume','asf-
 // These four editorial pages have an existing no-script publishing contract.
 // The exception is a fixed list, never a general opt-out supplied by page markup.
 const staticPages = new Set(['asf-app:parcerias/lapoint/index.html','asf-app:parcerias/lapoint/en/index.html','asf-app:parcerias/surfmappers/index.html','asf-app:parcerias/surfside-maresias/index.html']);
+const documentsAt320 = new Set(['asf-app:parcerias/villa-blu/index.html','asf-patrocinio:media-kit.html']);
 const captureCases = new Set(['asf-app:index.html:1280','asf-app:parcerias/imagine-surf-school/index.html:1280','asf-praias:index.html:390','asf-volume:index.html:390','asf-atlas:index.html:390','asf-respira:index.html:390','asf-treino:index.html:390','asf-bemestar:index.html:1280']);
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'};
 const report = {version:expectedVersion,createdAt:new Date().toISOString(),isolated:true,externalRequestsAllowed:false,pages:[],functions:[],preexisting:[],failures:[],skipped:[],screenshots:[]};
@@ -161,7 +162,10 @@ async function visit(browser,repos,entry,width,variant){
  if(variant==='after')await page.waitForFunction(({version,staticPage})=>document.body?.classList.contains('asf-standard')&&document.body?.dataset.asfTheme===version&&(staticPage?document.body?.dataset.asfRender==='static':document.body?.dataset.asfStandardReady===version),{version:expectedVersion,staticPage:entry.staticPage},{timeout:5000});
  await page.waitForLoadState('load',{timeout:15000});
  if(entry.home&&variant==='after')await page.locator('.asfv2-stats h2').waitFor({state:'visible'});
- await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
+ // With author JavaScript disabled, requestAnimationFrame callbacks do not run.
+ // Static pages have no runtime class changes; load plus a layout flush suffices.
+ if(entry.staticPage)await page.evaluate(()=>document.documentElement.getBoundingClientRect().width);
+ else await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
  const raw=sourceFile(entry.repo,entry.path,variant).toString();
  const snapshot=await page.evaluate(({raw,home,staticPage})=>{
   const original=new DOMParser().parseFromString(raw,'text/html');
@@ -198,6 +202,14 @@ async function visit(browser,repos,entry,width,variant){
   const menu=page.locator('.asf-standard-menu');snapshot.menu={exists:await menu.count()===1};
   if(snapshot.menu.exists){await menu.locator('summary').click();const box=await menu.locator('nav').boundingBox();snapshot.menu.visible=await menu.locator('nav').isVisible();snapshot.menu.withinViewport=!!box&&box.x>=-1&&box.x+box.width<=width+1;snapshot.menu.rect=box;snapshot.menu.links=await menu.locator('nav a').count();await menu.locator('summary').press('Escape');snapshot.menu.escapeClosed=(await menu.getAttribute('open'))===null;}
  }
+ if(variant==='after'&&entry.key==='asf-patrocinio:media-kit.html'&&width===1280){
+  await page.emulateMedia({media:'print'});
+  snapshot.print=await page.evaluate(()=>{
+   const visible=selector=>{const e=document.querySelector(selector);return !!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none';};
+   return {barVisible:visible('.asf-standard-bar'),sheetVisible:visible('.folha'),contentVisible:visible('.asf-standard-content'),printControlsVisible:visible('.acoes'),contentLength:document.querySelector('.folha')?.innerText.trim().length||0};
+  });
+  await page.emulateMedia({media:'screen'});
+ }
  return {page,context,snapshot,errors:[...new Set(errors)],blocked:[...new Set(blocked)],served:[...new Set(served)],forbidden:[...new Set(forbidden)]};
  }catch(error){await context.close();throw error;}
 }
@@ -224,6 +236,7 @@ function compare(entry,width,before,after){
  if(a.mainCount)fail(a.contentCount>0,'Main content is not styled');
  fail(a.directFooters<=1,'More than one direct page footer');
  if(entry.repo.name==='asf-volume'&&entry.path==='index.html')fail(a.menu?.exists&&a.menu.visible&&a.menu.withinViewport&&a.menu.links>0&&a.menu.escapeClosed,'Volume More apps menu must open inside the viewport and close with Escape: '+JSON.stringify(a.menu));
+ if(entry.key==='asf-patrocinio:media-kit.html'&&width===1280)fail(a.print&&!a.print.barVisible&&a.print.sheetVisible&&a.print.contentVisible&&!a.print.printControlsVisible&&a.print.contentLength>100,'Media kit print view must hide navigation/actions and preserve the visible sheet/content: '+JSON.stringify(a.print));
  for(const id of b.staticIds.filter(id=>b.ids.includes(id)))fail(a.ids.includes(id),'Lost content ID: '+id);
  for(const href of new Set(b.staticLinks.filter(href=>b.links.includes(href))))fail(a.links.includes(href),'Lost content link: '+href);
  for(const control of b.staticControls){
@@ -249,7 +262,7 @@ function compare(entry,width,before,after){
  }
  const previous={overflow:b.scrollWidth>b.width+1||b.bodyWidth>b.width+1,errors:before.errors,missingAssets:before.blocked.filter(x=>x.startsWith('LOCAL_MISSING')),lowContrast:[...b.contrasts,...b.homeFooterContrasts,...b.homeStatsContrasts].filter(c=>c.ratio+.02<c.minimum),externalServicesBlocked:before.blocked.filter(x=>!x.startsWith('LOCAL_MISSING')),environmentNote:'Baseline observations in isolation; external libraries and data services are disabled. These observations do not establish production defects.'};
  if(previous.overflow||previous.errors.length||previous.missingAssets.length||previous.lowContrast.length)report.preexisting.push({page:entry.key,width,...previous});
- const result={page:entry.key,width,status:issues.length?'failed':'passed',issues,baseline:entry.repo.baseline,source:entry.repo.sha,theme:a.theme,viewport:a.width,documentWidth:a.scrollWidth,bodyWidth:a.bodyWidth,barCount:a.barCount,headerContrast:a.contrasts,...(entry.staticPage?{renderMode:a.renderMode,staticRendering:a.staticDetails}:{}),...(entry.home?{homeFooterContrast:a.homeFooterContrasts,homeStatsHeadingContrast:a.homeStatsContrasts}:{}),blockedExternalRequests:after.blocked.filter(x=>!x.startsWith('LOCAL_MISSING')).length};
+ const result={page:entry.key,width,status:issues.length?'failed':'passed',issues,baseline:entry.repo.baseline,source:entry.repo.sha,theme:a.theme,viewport:a.width,documentWidth:a.scrollWidth,bodyWidth:a.bodyWidth,barCount:a.barCount,headerContrast:a.contrasts,...(a.print?{print:a.print}:{}),...(entry.staticPage?{renderMode:a.renderMode,staticRendering:a.staticDetails}:{}),...(entry.home?{homeFooterContrast:a.homeFooterContrasts,homeStatsHeadingContrast:a.homeStatsContrasts}:{}),blockedExternalRequests:after.blocked.filter(x=>!x.startsWith('LOCAL_MISSING')).length};
  report.pages.push(result);if(issues.length)report.failures.push(result);
  console.log((issues.length?'FAIL':'PASS'),entry.key,width,issues.join('; '));
 }
@@ -294,7 +307,7 @@ async function main(){
  const browser=await chromium.launch({headless:true,...(process.env.ASF_CHROMIUM_PATH?{executablePath:process.env.ASF_CHROMIUM_PATH}:{})});
  try{
   for(const entry of cases){
-   const widths=entry.path==='index.html'&&(entry.home||representativeRepos.has(entry.repo.name))?[320,390,768,1280]:[390,1280];
+   const widths=entry.path==='index.html'&&(entry.home||representativeRepos.has(entry.repo.name))?[320,390,768,1280]:documentsAt320.has(entry.key)?[320,390,1280]:[390,1280];
    for(const width of widths){
     let before,after;
     try{

@@ -70,7 +70,7 @@ cadastros, uploads, localização e APIs de produção não são acionados.
 A comparação com os commits anteriores verifica largura, contraste do cabeçalho,
 atalhos, menus, preservação de IDs, links, controles, URLs canônicas e erros de
 JavaScript. As 153 páginas são verificadas em 390 e 1280 pixels; aplicativos
-representativos também passam por 320 e 768 pixels. Os exemplos funcionais usam
+representativos também passam por 320 e 768 pixels. A Villa Blu e o media kit de patrocínio também são verificados em 320 pixels, totalizando 332 cenários; a impressão do media kit preserva o conteúdo e oculta a navegação. Os exemplos funcionais usam
 somente estados e dados locais de teste. Falhas anteriores são registradas à
 parte e não representam validação editorial ou de dados ambientais.
 
