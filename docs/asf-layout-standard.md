@@ -43,6 +43,24 @@ Os módulos antigos continuam disponíveis para páginas fora da migração. O
 contador do catálogo e a navegação de rede reconhecem o novo padrão e evitam
 reintroduzir o tema antigo ou remover menus existentes.
 
+### Páginas de parceiros com apresentação estática
+
+As páginas Lapoint em português e inglês, Surfmappers e Surfside Maresias recebem
+o padrão por CSS e HTML estático. Seus contratos de conteúdo mantêm a página
+completa disponível sem JavaScript e preservam os destinos de links aprovados.
+
+Nessas quatro páginas, `data-asf-render="static"` identifica a adaptação.
+O transformador mantém o CSS versionado, acrescenta as classes do conteúdo e do
+rodapé e publica uma barra com links relativos para a ASF e o guia de aplicativos.
+Os rótulos e os parâmetros de idioma acompanham a rota em português ou inglês.
+O menu nativo, o atalho de conteúdo, as imagens, os IDs, os metadados e os textos
+aprovados permanecem intactos. A barra não introduz novos hosts de destino.
+
+Os comentários `asf-standard-static-navigation:start` e
+`asf-standard-static-navigation:end` delimitam somente a barra gerada, permitindo
+substituí-la sem duplicação. Essas páginas não importam `asf-standard.js`;
+o restante da rede continua usando a mesma camada de CSS e JavaScript.
+
 ## Validação
 
 A suíte `tests/standard-layout-browser.cjs` serve os arquivos revisados em
