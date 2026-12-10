@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-09",
-  "generated_at": "2026-12-10T01:20:19+00:00",
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T11:48:53+00:00",
   "timezone": "America/Sao_Paulo",
   "catalog_version": "2026-11-05",
   "new_tip": {
-    "id": "revisar-equipamento",
+    "id": "cuidar-apos-surf",
     "category": "Equipamento",
-    "title": "Observe o equipamento antes de sair",
-    "summary": "Desgaste no leash, danos na prancha ou acessórios soltos merecem atenção. Uma checagem visual ajuda a identificar dúvidas, mas não certifica segurança.",
-    "action": "Siga as instruções do fabricante e procure avaliação especializada se houver dano ou dúvida sobre o uso.",
-    "label": "Ver cuidados com o equipamento",
+    "title": "Inclua o equipamento no pós-surf",
+    "summary": "Limpeza, secagem e armazenamento dependem do material. Cuidar da prancha e dos acessórios também faz parte da rotina de surf.",
+    "action": "Consulte as recomendações do fabricante antes de limpar, guardar ou tentar reparar seu equipamento.",
+    "label": "Abrir o guia de pós-surf",
     "href": "/guias/pos-surf-e-aprendizado/"
   },
   "new_utility": {
-    "name": "Ver cuidados com o equipamento",
+    "name": "Abrir o guia de pós-surf",
     "description": "Conteúdo educativo da ASF",
     "href": "/guias/pos-surf-e-aprendizado/",
     "status": "existing_editorial_content"
