@@ -20,6 +20,12 @@ const manifestPath = path.resolve(process.env.ASF_LAYOUT_MANIFEST || path.join(_
 const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
 const expectedVersion = String(manifest.version || '20261209');
 const requestedFilter = process.env.ASF_LAYOUT_FILTER ? new RegExp(process.env.ASF_LAYOUT_FILTER) : null;
+// Exact editorial link migrations, approved only for these three hub pages.
+const contentLinkMigrations = new Map([
+ ['asf-app:mareas/index.html',{from:'https://praia.digital/apps/simulador-roi-temporada/',to:'https://praias.asf.surf/'}],
+ ['asf-app:temporada/index.html',{from:'https://praia.digital/',to:'https://asf.surf/surf-trip/#orcamento'}],
+ ['asf-app:prancha-ideal/index.html',{from:'https://praia.digital/apps/',to:'https://equipamento.asf.surf/'}]
+]);
 const defaultHubPages = ['index.html', 'apps/index.html', 'guia-apps.html', 'beneficios/index.html', 'aprender/correntes-de-retorno-seguranca.html', 'guias/planejar-surf-trip/index.html', 'parcerias/imagine-surf-school/index.html', 'parcerias/lapoint/en/index.html', 'contato/index.html', '404.html'];
 const representativeRepos = new Set(['asf-praias','asf-atlas','asf-volume','asf-nutricao','asf-respira','asf-mental','asf-popup','asf-yoga','asf-treino','asf-sono','asf-equipamento']);
 // These four editorial pages have an existing no-script publishing contract.
@@ -247,8 +253,14 @@ function compare(entry,width,before,after){
   fail(!a.staticLinks.includes(oldSurfTripHref)&&!a.links.includes(oldSurfTripHref),'Outdated Praia Digital shortcut remains in Surf Trip');
   fail(a.staticLinks.includes(newSurfTripHref),'Missing ASF Safety shortcut in Surf Trip markup');
  }
+ const migration=contentLinkMigrations.get(entry.key);
+ if(migration){
+  fail(baselineContentLinks.has(migration.from),'Missing original shortcut in the frozen baseline: '+migration.from);
+  fail(!a.staticLinks.includes(migration.from)&&!a.links.includes(migration.from),'Outdated shortcut remains: '+migration.from);
+  fail(a.staticLinks.includes(migration.to),'Missing replacement shortcut in page markup: '+migration.to);
+ }
  for(const href of baselineContentLinks){
-  const expectedHref=href===oldSurfTripHref?newSurfTripHref:href;
+  const expectedHref=href===oldSurfTripHref?newSurfTripHref:href===migration?.from?migration.to:href;
   fail(a.links.includes(expectedHref),'Lost content link: '+expectedHref);
  }
  for(const control of b.staticControls){
