@@ -238,7 +238,19 @@ function compare(entry,width,before,after){
  if(entry.repo.name==='asf-volume'&&entry.path==='index.html')fail(a.menu?.exists&&a.menu.visible&&a.menu.withinViewport&&a.menu.links>0&&a.menu.escapeClosed,'Volume More apps menu must open inside the viewport and close with Escape: '+JSON.stringify(a.menu));
  if(entry.key==='asf-patrocinio:media-kit.html'&&width===1280)fail(a.print&&!a.print.barVisible&&a.print.sheetVisible&&a.print.contentVisible&&!a.print.printControlsVisible&&a.print.contentLength>100,'Media kit print view must hide navigation/actions and preserve the visible sheet/content: '+JSON.stringify(a.print));
  for(const id of b.staticIds.filter(id=>b.ids.includes(id)))fail(a.ids.includes(id),'Lost content ID: '+id);
- for(const href of new Set(b.staticLinks.filter(href=>b.links.includes(href))))fail(a.links.includes(href),'Lost content link: '+href);
+ // The approved Surf Trip migration replaces one exact baseline URL; all others stay required.
+ const oldSurfTripHref=entry.key==='asf-app:surf-trip/index.html'?'https://praia.digital/apps/':null;
+ const newSurfTripHref='https://seguranca.asf.surf/';
+ const baselineContentLinks=new Set(b.staticLinks.filter(href=>b.links.includes(href)));
+ if(oldSurfTripHref){
+  fail(baselineContentLinks.has(oldSurfTripHref),'Missing original Surf Trip shortcut in the frozen baseline');
+  fail(!a.staticLinks.includes(oldSurfTripHref)&&!a.links.includes(oldSurfTripHref),'Outdated Praia Digital shortcut remains in Surf Trip');
+  fail(a.staticLinks.includes(newSurfTripHref),'Missing ASF Safety shortcut in Surf Trip markup');
+ }
+ for(const href of baselineContentLinks){
+  const expectedHref=href===oldSurfTripHref?newSurfTripHref:href;
+  fail(a.links.includes(expectedHref),'Lost content link: '+expectedHref);
+ }
  for(const control of b.staticControls){
   if(!b.controls.some(c=>JSON.stringify(c)===JSON.stringify(control)))continue;
   fail(a.controls.some(c=>JSON.stringify(c)===JSON.stringify(control)),'Changed or lost control: '+JSON.stringify(control));
