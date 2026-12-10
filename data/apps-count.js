@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (isGuia) {
     var cont = document.getElementById('cont');
     if (cont) cont.textContent = String(document.querySelectorAll('.cat[data-cat] .app').length);
-    if (location.hostname === 'asf.surf') {
+    if (location.hostname === 'asf.surf' && !document.body.classList.contains('asf-standard')) {
       var linkOk = document.querySelector('link[href="/asf-site-redesign.css"]');
       if (!linkOk) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/asf-site-redesign.css'; document.head.appendChild(l); }
       var scriptOk = document.querySelector('script[src="/asf-redesign.js"]');

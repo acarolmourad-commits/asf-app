@@ -1,0 +1,400 @@
+{
+  "version": "20261209",
+  "repositories": [
+    {
+      "name": "asf-achados",
+      "sha": "2048d78c5884468c59443d409c475b36b0b99925",
+      "baseline": "406cede4606dd5b0dd41e2db4ef710da2bbedd56",
+      "domain": "achados.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-achados/pull/2"
+    },
+    {
+      "name": "asf-alerta",
+      "sha": "7b12e4fc3745fee441613f02f8757f0275d561ca",
+      "baseline": "a37b42f8ccd57a46fd927a8686502ae4b4815fe3",
+      "domain": "alerta.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-alerta/pull/3"
+    },
+    {
+      "name": "asf-apnea",
+      "sha": "6a5f657bbfcdfae600b4b3662280e8c073ee7336",
+      "baseline": "15dc9d5fac21740095139dfc07282f1aa1924801",
+      "domain": "apnea.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-apnea/pull/2"
+    },
+    {
+      "name": "asf-atlas",
+      "sha": "02fe9d917a7d98aa2b948fc9bbb37fd74b0c11b0",
+      "baseline": "af16a55b1e5f7b6b90ff154106fc929919598283",
+      "domain": "atlas.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-atlas/pull/2"
+    },
+    {
+      "name": "asf-bemestar",
+      "sha": "2b047a0f2872d816897e96372ae4a76f33fe3749",
+      "baseline": "988d7667dfbf58be709b157964928365bd8aa59e",
+      "domain": "bemestar.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-bemestar/pull/2"
+    },
+    {
+      "name": "asf-carona",
+      "sha": "0743d16418079ed17c05fb93e3a89c21bb4db509",
+      "baseline": "9d461e7a29051278ac13429dfc6fc9f1d5281494",
+      "domain": "carona.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-carona/pull/2"
+    },
+    {
+      "name": "asf-checklist",
+      "sha": "79f9f4cd3c53aabdd724e5b27b08349f85da61a9",
+      "baseline": "72308db102784e582b07331a388ee047e69c4436",
+      "domain": "checklist.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-checklist/pull/2"
+    },
+    {
+      "name": "asf-comunidade",
+      "sha": "5a34614f8b5c1d375d51a7bb05a52d5145ef42f5",
+      "baseline": "3f591f28b1e11c6bc7744370d6bc30856aa7c13f",
+      "domain": "comunidade.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-comunidade/pull/3"
+    },
+    {
+      "name": "asf-desafio",
+      "sha": "941b9b9556678916e9f1e8bd6c4b6e16057d5154",
+      "baseline": "72f2a06d426ad092a06e803624f9aee5be08e4d6",
+      "domain": "desafio.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-desafio/pull/2"
+    },
+    {
+      "name": "asf-desafios",
+      "sha": "a3ff45cee8a2857b8263a95cd955db188cdac0ef",
+      "baseline": "a2c755f14eff443d107fa00733142c5feb9f05b4",
+      "domain": "desafios.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-desafios/pull/2"
+    },
+    {
+      "name": "asf-diario",
+      "sha": "6556f4007b825397156e5ea02f2ed1fed1e995f0",
+      "baseline": "cbc4a84eeb4ad2b50493c530838d42370dee8df9",
+      "domain": "diario.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-diario/pull/2"
+    },
+    {
+      "name": "asf-eco",
+      "sha": "9055a7235cfb8cb54c6e839cb91d616ca2d8b35a",
+      "baseline": "e15ba8b0a38fa69f938d9eeed19a1e3c6732ee6e",
+      "domain": "eco.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-eco/pull/3"
+    },
+    {
+      "name": "asf-equipamento",
+      "sha": "5e2a3c487c30f216f309588b77f8ff377f00591c",
+      "baseline": "51c3ef619220be25ac3d17b01306730334015009",
+      "domain": "equipamento.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-equipamento/pull/2"
+    },
+    {
+      "name": "asf-filmes",
+      "sha": "4db8b28063062a7398eca13bd8b1e2f39087d2b7",
+      "baseline": "70534adf4f22caabd69fd476dad537682d03827f",
+      "domain": "filmes.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-filmes/pull/2"
+    },
+    {
+      "name": "asf-galeria",
+      "sha": "3da23491b2395a6305c0aa5de5463f96bcb214d6",
+      "baseline": "560feec0e6b77b672096e034f1dad4b203837331",
+      "domain": "galeria.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-galeria/pull/3"
+    },
+    {
+      "name": "asf-glossario",
+      "sha": "ae428c2a2ff213953f225b090e29f061c1bcc8fb",
+      "baseline": "58a0383e6aa368207407898e452c1b0423d1705e",
+      "domain": "glossario.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-glossario/pull/3"
+    },
+    {
+      "name": "asf-goldenhour",
+      "sha": "abae6248c9bb379dde82a775ef51d207102d4f92",
+      "baseline": "e8f7c1b780289b931cbf2767f43f9075ce9cbf35",
+      "domain": "goldenhour.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-goldenhour/pull/2"
+    },
+    {
+      "name": "asf-historia",
+      "sha": "51ad3118ace5c06c37723d1c5ce3ab49792d2a3f",
+      "baseline": "d80314bba8f79c1cc17d64552bc69e9997c5cf06",
+      "domain": "historia.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-historia/pull/3"
+    },
+    {
+      "name": "asf-inspiracao",
+      "sha": "4d0677a0b0477da11fe175bebb36d77b63246835",
+      "baseline": "e2e9fdd9463d56c18c35be7de5ef60685a5531a9",
+      "domain": "inspiracao.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-inspiracao/pull/2"
+    },
+    {
+      "name": "asf-kids",
+      "sha": "0fd0e8f2df83e5ce8f49bcbbba3e8313678e8a58",
+      "baseline": "2a63a335554d8b78040ebd35653a047d73fea1cd",
+      "domain": "kids.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-kids/pull/3"
+    },
+    {
+      "name": "asf-leitura",
+      "sha": "a817e2b12eb560d27981f07d4de126bd7a621b2f",
+      "baseline": "003526235ac4b23cecef4a28106b752bb455eebb",
+      "domain": "leitura.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-leitura/pull/2"
+    },
+    {
+      "name": "asf-mala",
+      "sha": "1e5b05a3c24d3f22871cbc38faf9b9310f43d9b6",
+      "baseline": "a0e6dbf12b112455ce214fb04d1a1992784722cd",
+      "domain": "mala.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-mala/pull/2"
+    },
+    {
+      "name": "asf-manobras",
+      "sha": "4b904eb202ac19aeeb61eea512734efaf3aa2c51",
+      "baseline": "1cba471ee681bd34c22b285e22f50a9d98928b83",
+      "domain": "manobras.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-manobras/pull/2"
+    },
+    {
+      "name": "asf-mapa",
+      "sha": "87f113aedded0390890fc2bd0672cc6bc20a4beb",
+      "baseline": "ec32e6b36478e33db4901c8244cc36a1849e4d98",
+      "domain": "mapa.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-mapa/pull/3"
+    },
+    {
+      "name": "asf-matematica",
+      "sha": "212f283d0005ae212328c8932beadf7c6f6417b1",
+      "baseline": "1ffb12cbafd99220009344c8dfa15eed56950a4b",
+      "domain": "matematica.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-matematica/pull/1"
+    },
+    {
+      "name": "asf-memoria",
+      "sha": "0339ffce612e42c83a853b15ce802f0325fd5f80",
+      "baseline": "5edd2bc13a06f36f2fdf38e02173e643064f59fc",
+      "domain": "memoria.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-memoria/pull/2"
+    },
+    {
+      "name": "asf-mental",
+      "sha": "7ce3d4f35d9e60673743141dcc73ade498c76bc6",
+      "baseline": "19f4f9f028a6bea1ac433e63f8ab24f006dbfb45",
+      "domain": "mental.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-mental/pull/2"
+    },
+    {
+      "name": "asf-mentorias",
+      "sha": "932b71a8e20a9f681b45d4f166d9d1c97c0b10a8",
+      "baseline": "91fc6dc6d7fc5dcbea35bf04bc8aaf29cf8a72d2",
+      "domain": "mentorias.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-mentorias/pull/2"
+    },
+    {
+      "name": "asf-mercado",
+      "sha": "b868f49f9ae39b91a2052270d28d854d61ba1ea4",
+      "baseline": "ad2efc35dc14626722745763a904c7eb28367108",
+      "domain": "mercado.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-mercado/pull/2"
+    },
+    {
+      "name": "asf-nutricao",
+      "sha": "8564389e98a6a04b0574da3cce90801a6c126f4c",
+      "baseline": "eac4c32834a4381aea7baa5ef0b346138075e65c",
+      "domain": "nutricao.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-nutricao/pull/2"
+    },
+    {
+      "name": "asf-parceiras",
+      "sha": "4200b49435d779e7a71b2de286df0632502101a6",
+      "baseline": "31558d04bfb86495419e719da6f2fd73303c4841",
+      "domain": "parceiras.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-parceiras/pull/2"
+    },
+    {
+      "name": "asf-patrocinio",
+      "sha": "a8879ce7630c7d52a694c88ddb11381f3297b47f",
+      "baseline": "3d172c9793e1b9d2a34e7595429b679df3fcd376",
+      "domain": "patrocinio.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-patrocinio/pull/3"
+    },
+    {
+      "name": "asf-podcast",
+      "sha": "89d777d2cf7ecc98f85d7c495be85b909cc7fc86",
+      "baseline": "360748bc2867bd9e0fbbcef8db61821798409f45",
+      "domain": "podcast.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-podcast/pull/2"
+    },
+    {
+      "name": "asf-ponto",
+      "sha": "b7635a9aaa0a6f67f912011182be45ecb0110798",
+      "baseline": "34629c01c21b6a7e0d7ddd1e218ad47ac54de40d",
+      "domain": "ponto.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-ponto/pull/2"
+    },
+    {
+      "name": "asf-popup",
+      "sha": "c7844d77d4af09b64009cd58b56dc0fb83c9c78d",
+      "baseline": "ed4163d881be60176f1c1227cb6a2f22ecb0355e",
+      "domain": "popup.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-popup/pull/2"
+    },
+    {
+      "name": "asf-praias",
+      "sha": "10d748a65a463a2bd31e751c075152e10710a48a",
+      "baseline": "e79ce26e732bf38fa79888e8f160f0e0019cde33",
+      "domain": "praias.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-praias/pull/7"
+    },
+    {
+      "name": "asf-quiz",
+      "sha": "565606acbbd3869dcef031ec7a7c18b3d0573caa",
+      "baseline": "f8286a087931afd9cf6cd43a42160891a95fa07d",
+      "domain": "quiz.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-quiz/pull/2"
+    },
+    {
+      "name": "asf-ranking",
+      "sha": "689b5e593b3f9ec521368c3cd18731628f4aa148",
+      "baseline": "97123e77cbc343e01cacc3e92364daba4de3eaac",
+      "domain": "ranking.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-ranking/pull/2"
+    },
+    {
+      "name": "asf-respira",
+      "sha": "4aa4483e4a7a10ce585b5e8e24960317034705a8",
+      "baseline": "3d7ea6445cfcc94aa549d8876380e09631518e46",
+      "domain": "respira.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-respira/pull/2"
+    },
+    {
+      "name": "asf-seguranca",
+      "sha": "dd8a28c1624c903d3fc90ee078b8dc1ad460e67c",
+      "baseline": "57e03208a8c15655ea692fd7d44d64e815c53e69",
+      "domain": "seguranca.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-seguranca/pull/7"
+    },
+    {
+      "name": "asf-sonhos",
+      "sha": "712f50db627da104a5d7484de69285ad385545bc",
+      "baseline": "7ce79b96554916631d72d60173007c5429f02ce7",
+      "domain": "sonhos.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-sonhos/pull/2"
+    },
+    {
+      "name": "asf-sono",
+      "sha": "40bf08df314b5bf847e310b2c82a68b37ef21193",
+      "baseline": "8acfe4eb6a68ef0ec3bd15a4da473852af99f8f0",
+      "domain": "sono.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-sono/pull/2"
+    },
+    {
+      "name": "asf-sos",
+      "sha": "e4e66332903a26251c59e9c7976d36992a050e89",
+      "baseline": "58ef199f4f9a39dfc46bdaa969d8aa61a02dd598",
+      "domain": "sos.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-sos/pull/2"
+    },
+    {
+      "name": "asf-tempo",
+      "sha": "8c1692b586541c56b4874a7a2c042ad17d47a733",
+      "baseline": "f1a82b60b18b8a22996ebb4167024aa35fe0af66",
+      "domain": "tempo.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-tempo/pull/1"
+    },
+    {
+      "name": "asf-treino",
+      "sha": "32f56e6995326f5a1cdbb5f240d7c89e534f8868",
+      "baseline": "e8c253b942d3b47534e9b68b820f48d06b1cdb32",
+      "domain": "treino.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-treino/pull/5"
+    },
+    {
+      "name": "asf-viagens",
+      "sha": "ca41a4bffdc80dfe467c301881f665add9e57c1e",
+      "baseline": "bfa4b46e1a37e47e571b38169543b62d7338be6b",
+      "domain": "viagens.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-viagens/pull/3"
+    },
+    {
+      "name": "asf-volume",
+      "sha": "c16f7186effb1b9541eceb188748dd3ca84e09cb",
+      "baseline": "dec86dd2fed606eeafb9b098af3b61fbedddf05e",
+      "domain": "volume.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-volume/pull/2"
+    },
+    {
+      "name": "asf-yoga",
+      "sha": "52ffac49ba8923e376d3bdf62a3bfb79cf8a71c4",
+      "baseline": "8bc1fbbdd7b85245701c09d698088cfeab97cb6b",
+      "domain": "yoga.asf.surf",
+      "pullRequest": "https://github.com/acarolmourad-commits/asf-yoga/pull/2"
+    }
+  ],
+  "hubPages": [
+    "404.html",
+    "apps-em-destaque.html",
+    "apps/index.html",
+    "aprender/como-comecar-a-surfar-mulheres.html",
+    "aprender/correntes-de-retorno-seguranca.html",
+    "aprender/etiqueta-no-mar.html",
+    "aprender/index.html",
+    "aprender/primeira-prancha-de-surf.html",
+    "aprender/remada-tecnica-e-treinos.html",
+    "bem-estar/index.html",
+    "bem-estar/presenca-no-mar-beneficios-da-pratica.html",
+    "bem-estar/surf-saude-mental-mulheres.html",
+    "beneficios/index.html",
+    "calendario/index.html",
+    "contato.html",
+    "cookies.html",
+    "destaques-rede.html",
+    "devolucao-equipamento/index.html",
+    "diario/index.html",
+    "emitir.html",
+    "fallback.html",
+    "guia-apps.html",
+    "guias/boletim-das-ondas/index.html",
+    "guias/planejar-surf-trip/index.html",
+    "guias/pos-surf-e-aprendizado/index.html",
+    "guias/previsao-de-ondas/index.html",
+    "guias/surf-forecast/index.html",
+    "hospedagens/index.html",
+    "index.html",
+    "indicacoes/black-friday/index.html",
+    "indicacoes/index.html",
+    "mareas/index.html",
+    "mural/index.html",
+    "novidades.html",
+    "parcerias/imagine-surf-school/index.html",
+    "parcerias/index.html",
+    "parcerias/lapoint/en/index.html",
+    "parcerias/lapoint/index.html",
+    "parcerias/stoke-travel/en/index.html",
+    "parcerias/stoke-travel/index.html",
+    "parcerias/surfmappers/index.html",
+    "parcerias/surfside-maresias/index.html",
+    "parcerias/villa-blu/index.html",
+    "praias/index.html",
+    "praias/melhores-praias-iniciantes-litoral-norte-sp.html",
+    "praias/surf-feminino-sao-sebastiao.html",
+    "prancha-ideal/index.html",
+    "privacidade.html",
+    "quiz/index.html",
+    "recuperar-carteirinha.html",
+    "sessoes-interativas.html",
+    "sobre.html",
+    "surf-trip/index.html",
+    "temporada/index.html",
+    "termos-de-uso.html",
+    "verificar.html"
+  ],
+  "hubBaseline": "8500864e8f4e132397f545b9938fdb1a34b71076"
+}

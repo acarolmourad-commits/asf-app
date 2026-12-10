@@ -1,0 +1,4121 @@
+{
+  "schema_version": 1,
+  "theme_version": "20261209",
+  "assets": {
+    "css": "https://asf.surf/asf-standard.css?v=20261209",
+    "js": "https://asf.surf/asf-standard.js?v=20261209"
+  },
+  "scope": "public HTML in active ASF satellite repositories",
+  "excluded_repositories": [
+    {
+      "repo": "asf-loja",
+      "reason": "separate approved layout, redirect, archive or preview"
+    },
+    {
+      "repo": "asf-mare",
+      "reason": "separate approved layout, redirect, archive or preview"
+    },
+    {
+      "repo": "asf-swell",
+      "reason": "separate approved layout, redirect, archive or preview"
+    },
+    {
+      "repo": "asf-vento",
+      "reason": "separate approved layout, redirect, archive or preview"
+    }
+  ],
+  "repositories": [
+    {
+      "repo": "asf-achados",
+      "repository": "acarolmourad-commits/asf-achados",
+      "base_sha": "406cede4606dd5b0dd41e2db4ef710da2bbedd56",
+      "tree_sha": "e54913c7f1b13f7f79940de1e9ab502a7dc6e198",
+      "cname": "achados.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "3cf5f9fff464309c7416eadf9f34a176f53d4af2655f6fa6f88a8adcb6682b71",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "achados"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "be5b4bdb96e2adbae338f1950c55b68c11ec15c7",
+          "sha256_before": "7b045b8d58cd0f9a73930c8a68c4d929d65e0bc4439f2192a81f9bb55090addd",
+          "sha256_after": "926b116cb30c673b53138f8002ff3ae117d9dadd9dc8f266b178d50dd99f66ee",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "achados"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-alerta",
+      "repository": "acarolmourad-commits/asf-alerta",
+      "base_sha": "a37b42f8ccd57a46fd927a8686502ae4b4815fe3",
+      "tree_sha": "2d873fd6c93429837fb05804c2ff5989a686a419",
+      "cname": "alerta.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "9cc18c07be8d6ce3d11515a116f008d0afe6fd5372b135b1360c292466e543ab",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "alerta"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "77fff94d87f182761c5b2eca7922e7a4d1335e41",
+          "sha256_before": "1279460c0a2bcfdf97bf9ddb7e28c360792aedc2618a974f4dc6c751ebb3231f",
+          "sha256_after": "393616c09bab1dd2619e732c99df848a982b1b399b36ef351769c078a51b2025",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "alerta"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-apnea",
+      "repository": "acarolmourad-commits/asf-apnea",
+      "base_sha": "15dc9d5fac21740095139dfc07282f1aa1924801",
+      "tree_sha": "d8a3d4e4f9939c42c7879485365fe434bdf7cb72",
+      "cname": "apnea.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "b764527675dd0eba28759aca5959e645d58b5c2738f5ee43805565068d60886d",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "apnea"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "7a43dc81c760223e9ff63dac81c98e1b55f32a20",
+          "sha256_before": "5229836d5fe828fee33e6ef597ac147ec3704a46c97b4bc6374d41cd5dbb9bcf",
+          "sha256_after": "f2d0d821f13402441249f5a1441e161067b83b3177b087746c4bab149092d7cc",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "apnea"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-atlas",
+      "repository": "acarolmourad-commits/asf-atlas",
+      "base_sha": "af16a55b1e5f7b6b90ff154106fc929919598283",
+      "tree_sha": "25d4461980553991b869510bf8f3b4e7ddb4d9af",
+      "cname": "atlas.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "9f6d95773c29926f917b06307da67fe4d400ec21c35749f879c6f6f9615845bb",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "atlas"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "e31c4633e49f976d72334f58f84306ba2ce7a301",
+          "sha256_before": "b8f52ce105ebf3f2b14ac4e6773cd6aefb587ce264a7cccc6eea3ee154837d0c",
+          "sha256_after": "e75206399944361dea165fcb4194f28ddf0b7bc7e0bdb802e84b8c5c6f77f9ff",
+          "coverage_before": {
+            "css": [
+              "https://asf.surf/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://asf.surf/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "atlas"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-bemestar",
+      "repository": "acarolmourad-commits/asf-bemestar",
+      "base_sha": "988d7667dfbf58be709b157964928365bd8aa59e",
+      "tree_sha": "d67a8235914a8cbebd7a464f184c6d1be5169adf",
+      "cname": "bemestar.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "afc91f98f08b41da2e4f518661af3eefc5b3d6e07678fa5e4a1e49ba7da5103c",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "bemestar"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "db430fda7b024da835c69c7d855f00480ec8f262",
+          "sha256_before": "ea6b2d2d1fa3b3e3e773e0bfc6fce634a81472822dff0fa3a2d7f3db8adcf4f7",
+          "sha256_after": "f39f2bbfb1b97a1537d618ac2c2ea75bba7c0f311ac9c4319ed0cbd0d0852a91",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "bemestar"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": [
+        {
+          "path": "google08e65fdfcd0ec5c7.html",
+          "reason": "search-verification"
+        }
+      ]
+    },
+    {
+      "repo": "asf-carona",
+      "repository": "acarolmourad-commits/asf-carona",
+      "base_sha": "9d461e7a29051278ac13429dfc6fc9f1d5281494",
+      "tree_sha": "a2b00779077aa01267452f9ce5f88a506b0271ec",
+      "cname": "carona.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "792989fa61ef5ad3abf5d3b311e1e62bd2a252d276678bad8a604605ac0fdb1b",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "carona"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "a885507e87c28ca858f52e78c12499e89d369a4b",
+          "sha256_before": "89b9d125e3ccfa445ca8346673d8840162ccbe0ba1a485a4252dd54e10b82d95",
+          "sha256_after": "4c9deb594560b109c41e0774cd9c0ba6dba4b1f002250870ba2dfb6741571f01",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "carona"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-checklist",
+      "repository": "acarolmourad-commits/asf-checklist",
+      "base_sha": "72308db102784e582b07331a388ee047e69c4436",
+      "tree_sha": "e05a880f8846b5bd2cc315915fa6fd7500cd383c",
+      "cname": "checklist.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "8c67d65b0fd720ce0459174a09cf639118d67288aeaf6ab4021b85ab5f233c0d",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "checklist"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "03ef48e80310f7997c1bc8a5c05c89b10c899560",
+          "sha256_before": "5c96d36c64bb9e94b4bc1e6bbdb35679babf471b734b17258f8469e8f8ef3643",
+          "sha256_after": "2a435b483cb1d0a8fff017bd0f3832b0021a65bc91d4fc27b23e337839e542da",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "checklist"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-comunidade",
+      "repository": "acarolmourad-commits/asf-comunidade",
+      "base_sha": "3f591f28b1e11c6bc7744370d6bc30856aa7c13f",
+      "tree_sha": "a4a15c4d9a51d204f2b8bb44ddab3ed3a00576f7",
+      "cname": "comunidade.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "fe66b205d55fbe1aa62f50758e14099d505aa7bfa9bf1400a603d994c5339729",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "comunidade"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "2c77aed124b4a3b114f7bf9c18da8c1967a00732",
+          "sha256_before": "8d085930a8b110b3cd1f62a54c58d76501b3d4d38e1122c0b872754042a463f6",
+          "sha256_after": "8bf9ccaa63fc21f2cc86a96f9a80e53245f004bb8975a16c271553d2b06afd39",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "comunidade"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": [
+            {
+              "line": 94,
+              "sha256": "8b63365355378ed67175664198c6939ed7d8e3939c61cd3dc56a4aec70d23f76",
+              "contains_injectNav": true
+            }
+          ]
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-desafio",
+      "repository": "acarolmourad-commits/asf-desafio",
+      "base_sha": "72f2a06d426ad092a06e803624f9aee5be08e4d6",
+      "tree_sha": "c3fb2c3d4fd377d6937297d87cc5d4870318abcb",
+      "cname": "desafio.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "0e25cd32fd985bc07c3d49e7c38053a55304c118b58e376ac17ac70a2cdd40ec",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "desafio"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "dce2813844d80f4f32ffe44db00f4bc3961194b2",
+          "sha256_before": "66e785593877e4f864ae922c8be41703bbdfa52c01f2bb2e4f7745924e8cced9",
+          "sha256_after": "8b4f185f319ab71d916ddfd5fb3906342cf17b6ab2e3631c6bd3205cf9183018",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "desafio"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": [
+        {
+          "path": "google08e65fdfcd0ec5c7.html",
+          "reason": "search-verification"
+        }
+      ]
+    },
+    {
+      "repo": "asf-desafios",
+      "repository": "acarolmourad-commits/asf-desafios",
+      "base_sha": "a2c755f14eff443d107fa00733142c5feb9f05b4",
+      "tree_sha": "887d2660f2de8f8e67ab98553169d1e955c880e4",
+      "cname": "desafios.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "cd1d4f3907b6dcc2e45e13554986554c4e2847fa30b5668ff6d2dc7dd63619ce",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "desafios"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "a1f79f2d32963a5ae403a8889f3637ffde32d474",
+          "sha256_before": "fc5c21e9d94ab1bcd5fd89d6bd5b1f295d3a40b94e74aaf3927d731156397064",
+          "sha256_after": "54fe22c4ff87255abc2358cc220fd984d47a052147b67e524fb0f959670e0fad",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "desafios"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-diario",
+      "repository": "acarolmourad-commits/asf-diario",
+      "base_sha": "cbc4a84eeb4ad2b50493c530838d42370dee8df9",
+      "tree_sha": "f5bac691b2c44a7646a955d370902a23c427d6ec",
+      "cname": "diario.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "60588ec951e981d89a039d2df56a35e32117f7c15461d37e17a42433d1e0d882",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "diario"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "2b1c937858eb6c89451b8015333535a5866782c2",
+          "sha256_before": "684d67687afd873e018d07e3b6a468ddbfad9d5f96bd58da0e3c83b16abb0281",
+          "sha256_after": "e2713b6fa03b31045e09117fa28bbadde1a6c7081ce5a5c3b237b010aa1727dc",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "diario"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-eco",
+      "repository": "acarolmourad-commits/asf-eco",
+      "base_sha": "e15ba8b0a38fa69f938d9eeed19a1e3c6732ee6e",
+      "tree_sha": "21cc4acf23eeea9a38a977fc340170e52a5aafb8",
+      "cname": "eco.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "3858e6e0dafb2ea9fddd583761c547a7cf334612405c88d4576b60d8f5e9ed75",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "eco"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "d3c15fe870dbf87ffecd8284cb87e94492631bbe",
+          "sha256_before": "b2da7ec04b05ada84f79d37102fd9400f7d25c11a4f2dd2675c34cf88dc1bdfc",
+          "sha256_after": "0cef259d49457dcb26af4f9b19adf033c4db9a9f3b20c2bae24bef9682f711ed",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "eco"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": [
+            {
+              "line": 125,
+              "sha256": "fd14e582a6d216b9797a9ab0a0510e26310fc0648cde1bc304667a55612a02e5",
+              "contains_injectNav": true
+            }
+          ]
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-equipamento",
+      "repository": "acarolmourad-commits/asf-equipamento",
+      "base_sha": "51c3ef619220be25ac3d17b01306730334015009",
+      "tree_sha": "07b72b028ff9c6b61535e677adf42ca89868a096",
+      "cname": "equipamento.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "0bcd2c756affe147712da00601c28a68156ce2ebd5c80b1ae8f061d37815a746",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "equipamento"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "a0215705c8b39012b3fba022d3a57d134a4f62ce",
+          "sha256_before": "0b936f83fbde01e9ee42bae2a11101d1741f556acfb6d9d4e501a89b4994592d",
+          "sha256_after": "395f6dfa587d0f92cf42752400039bbd120a10267f75a46d14b2a97b28acf9b1",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "equipamento"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": [
+            {
+              "line": 179,
+              "sha256": "fd14e582a6d216b9797a9ab0a0510e26310fc0648cde1bc304667a55612a02e5",
+              "contains_injectNav": true
+            }
+          ]
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-filmes",
+      "repository": "acarolmourad-commits/asf-filmes",
+      "base_sha": "70534adf4f22caabd69fd476dad537682d03827f",
+      "tree_sha": "db70fe2685f96bf803dc9974922f209c212cbe2b",
+      "cname": "filmes.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "b123a53dc3df1fa22e654db4f719505ab37d646aba372b838b397798b386b96a",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "filmes"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "09a7760abdf2e545d9e912e23f7fdb18f96f24d5",
+          "sha256_before": "81b0cb71a1b21e811adab4a43e98b9d52d1fc5eab4426dbaa5ad01214066cb31",
+          "sha256_after": "30f09531e82966b0b74d32a12f423ae83b13aea44b1a996c4e620daefc69c2e6",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "filmes"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-galeria",
+      "repository": "acarolmourad-commits/asf-galeria",
+      "base_sha": "560feec0e6b77b672096e034f1dad4b203837331",
+      "tree_sha": "5ebe0f0b2093f2038b5f6de8801510dbd59f3c76",
+      "cname": "galeria.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "b16a9d8de3a1e5aa0cf6a8293996c9e7cf9fee60c2f2bc42b45518ee8c82849f",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "galeria"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "5d4a189674c468f2f577d01610e9d63cc759eb28",
+          "sha256_before": "590da2b32134bf6eef58169d74ee871934836968b8a7d55215d933962a5cc100",
+          "sha256_after": "093b5867ffd0bd32f3b448d9d395f7438a4783c82ce729a71a51ffe02ca60bbc",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "galeria"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-glossario",
+      "repository": "acarolmourad-commits/asf-glossario",
+      "base_sha": "58a0383e6aa368207407898e452c1b0423d1705e",
+      "tree_sha": "49cc0fe3ef59ca06077180e462b21e81bd159b20",
+      "cname": "glossario.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "1d3fcfdf04859bbf3afcee79888107308e1191f6cedaaf8c6234c2d3de8878e9",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "glossario"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "7e968f769a2c4920030589450a0655b6a1fa58a0",
+          "sha256_before": "91d053cb51fe1d5d2f3fca98899f2782af419a42502949bc9bd87a6a40b554e3",
+          "sha256_after": "9be47f30922e457a95f891828ce06e4da7c6aafcdd0680c22c2896fd4d8b01d3",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "glossario"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": [
+        {
+          "path": "google08e65fdfcd0ec5c7.html",
+          "reason": "search-verification"
+        }
+      ]
+    },
+    {
+      "repo": "asf-goldenhour",
+      "repository": "acarolmourad-commits/asf-goldenhour",
+      "base_sha": "e8f7c1b780289b931cbf2767f43f9075ce9cbf35",
+      "tree_sha": "0f4feb4fa8f622c01d280af5549a0c4affa497dd",
+      "cname": "goldenhour.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "artigos/golden-hour-melhor-horario-para-surfar.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "e1e5ba2f48d8d62ec661d2f1a3f308b103696ff25f25d57b1bd6ad8a21885d3e",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "goldenhour"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "artigos/golden-hour-melhor-horario-para-surfar.html",
+          "kind": "document",
+          "changed": true,
+          "blob_before": "572ad0f64d9c961b6434d6826f91aec0feae55e2",
+          "sha256_before": "3f9df70a41fe8570aeb3ad925db5f2d4508c3b3644c2e3b936e78d980d642d7c",
+          "sha256_after": "cf83d3e56169b2e5a1f3aba251de18c9f829a6d4df2b67158d3ac30fdc530941",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "document",
+            "theme": "20261209",
+            "app": "goldenhour"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "72f0da0ab30f9e8aac66761a78d17c15548847c5",
+          "sha256_before": "d63838377bbad8ee8ca4a090ca60acc6a076a8689e5054687fdcd706d6a8d082",
+          "sha256_after": "159c09ed71db25a3fa658c1051cb2337662db467f8cf67aeb1d7f480e092ceee",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "goldenhour"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-historia",
+      "repository": "acarolmourad-commits/asf-historia",
+      "base_sha": "d80314bba8f79c1cc17d64552bc69e9997c5cf06",
+      "tree_sha": "4b4c49933ac56f8a4265b878d1043a38e57d361e",
+      "cname": "historia.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "21499c7326bb4b1dd735afbebd0a900d2a06f3dc4aa7eb878774250149aa8711",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "historia"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "10c2241bfe39e367ee15c41a29a50ed077471969",
+          "sha256_before": "d7494dd6fbc325231e88d0b67c00b8abd97f8b95b19af6f740c7063eb2252cd1",
+          "sha256_after": "c6953e4cb445f5188d692c37a0bb1d8d9fb9db5492e3139ca26e475fbb7c8435",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "historia"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": [
+            {
+              "line": 63,
+              "sha256": "fd14e582a6d216b9797a9ab0a0510e26310fc0648cde1bc304667a55612a02e5",
+              "contains_injectNav": true
+            }
+          ]
+        }
+      ],
+      "excluded_paths": [
+        {
+          "path": "google08e65fdfcd0ec5c7.html",
+          "reason": "search-verification"
+        }
+      ]
+    },
+    {
+      "repo": "asf-inspiracao",
+      "repository": "acarolmourad-commits/asf-inspiracao",
+      "base_sha": "e2e9fdd9463d56c18c35be7de5ef60685a5531a9",
+      "tree_sha": "11b5ccf0ee4eac9e9446ab5d7e8f67eb21aa99c1",
+      "cname": "inspiracao.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "39ca2cbcd4a83f007c87defd21d3d77ec23334e5225b363e486f015467ec4209",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "inspiracao"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "47091e2e16a5d964c5e9e6252a94c446fe9a87c6",
+          "sha256_before": "b5106baf427f6765e98b2a8b4269f00a48f39456f583d959c8b0135594400542",
+          "sha256_after": "dd04c08f0ba0b0a843c505c1efd41c628ebb89ac55c82a60dc449d40c9134ca1",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "inspiracao"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-kids",
+      "repository": "acarolmourad-commits/asf-kids",
+      "base_sha": "2a63a335554d8b78040ebd35653a047d73fea1cd",
+      "tree_sha": "303903178ce7353a0132af9909580c8539dddaf6",
+      "cname": "kids.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "5ac8f933d60577386ab0e8548755b584d6fbd7e87c812422b519a0f9d66c08f3",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "kids"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "379e364d867cc54d346c1b98cacf8fb213efc89c",
+          "sha256_before": "22621f1443903ebba8da65e80b868e165c0e7e36df291792fd82c9dd386c16e3",
+          "sha256_after": "684540debd94becfb169c026a5842b186a4c48e57c2b0e1485d0b1df7517bc0e",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "kids"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-leitura",
+      "repository": "acarolmourad-commits/asf-leitura",
+      "base_sha": "003526235ac4b23cecef4a28106b752bb455eebb",
+      "tree_sha": "aee8cd562719d6b9bb2705358ac9c31dd1418796",
+      "cname": "leitura.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "716031adea3aaa200a134e3ac6c4067a1af25f928bc8c6aea8aab9f169621a1e",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "leitura"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "26057865562ec75f324665b4453a97d8a918c3ab",
+          "sha256_before": "7684e73a41c0348d04a2406ac968c1a8a1b3409e848a0b964aee96c451009444",
+          "sha256_after": "69bc17440dd23886bc930bc9201a3dcb4e5e911a63d5b147c36c99fbb0f3830e",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "leitura"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-mala",
+      "repository": "acarolmourad-commits/asf-mala",
+      "base_sha": "a0e6dbf12b112455ce214fb04d1a1992784722cd",
+      "tree_sha": "6d37d994fc4c8adad7d28709ef7f08f9699cda52",
+      "cname": "mala.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "0b42872b3ab879d8f9d2a7150ca88c5dc6b8df169655dff66f3f5912ee4ce99c",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "mala"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "f4a68fb9cbe3b1eee85cbe12ec5e291380a3527f",
+          "sha256_before": "5191f38cd5539ab87833aa095ea04810f192c51d3ffc7e5b6682a7392129583b",
+          "sha256_after": "9cc16a81e9b36211fef49d135548ca7d3dc9c82747871bc217d0e25d885c52e5",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "mala"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-manobras",
+      "repository": "acarolmourad-commits/asf-manobras",
+      "base_sha": "1cba471ee681bd34c22b285e22f50a9d98928b83",
+      "tree_sha": "47697b6f0ca4436a01621e4aba3fc74384c03ea1",
+      "cname": "manobras.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "ab5c9f62e49152564079488524a2ac76fc829feda32c3da0308e6991c4ded740",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "manobras"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "641c7a316549115841c3ff62220cfbd45be9d8e5",
+          "sha256_before": "e741e426ee53be37fc182cf088e90eb46ec82a91c6ef99b2a24383d6fa81c13e",
+          "sha256_after": "84199e464b3eb7a95db84962124196d4e43666a03fffa005565e51b619448775",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "manobras"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-mapa",
+      "repository": "acarolmourad-commits/asf-mapa",
+      "base_sha": "ec32e6b36478e33db4901c8244cc36a1849e4d98",
+      "tree_sha": "469a29dcb58e1769cfbff6818f1946f62898e50e",
+      "cname": "mapa.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "f42490e30b7da46953cb1ab27042491f20ef3f30f0ceb5bc62c85f6e0e55b8fe",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "mapa"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "0a55c86ccf265f664e9f6a79d89251dafc7a8904",
+          "sha256_before": "dadb0b58487b430119db8143dfef6b1df4d86c0a32dc1c9ab5c0e5f2baa62dd9",
+          "sha256_after": "d806fa500e8f5937b11006e6e96f6df0d5e55e606fbda5969535faae0d380fdd",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "mapa"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-matematica",
+      "repository": "acarolmourad-commits/asf-matematica",
+      "base_sha": "1ffb12cbafd99220009344c8dfa15eed56950a4b",
+      "tree_sha": "3064b5f600d32b66300dc1f8262f6d6f283e013c",
+      "cname": "matematica.asf.surf",
+      "changed_paths": [
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "36f7e92b2d6f4649fd2726563f1b2b723b3773fc",
+          "sha256_before": "0ae79ff622f36c032cb96882059d14d31afc1a3859340b47a3ab75f246c98db4",
+          "sha256_after": "79a72c26822ebde695e3df99ada481fcf3c38ece5525ce6ce6c96b4cc4842572",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "matematica"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-memoria",
+      "repository": "acarolmourad-commits/asf-memoria",
+      "base_sha": "5edd2bc13a06f36f2fdf38e02173e643064f59fc",
+      "tree_sha": "63a9ba8807d4101a44b5512739e169f5094967c6",
+      "cname": "memoria.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "66d5fa037c6b77a8f715b118f6101f7f8f04dd2501509f799a8e6e8155c4f39a",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "memoria"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "e5a5f09b343fc967f50ba00b496085bc26416332",
+          "sha256_before": "118e5c89d3df9a8924068253df40815641a4ee4beed57dc9e5786b3520753925",
+          "sha256_after": "50b8fd800088e6f5977db04b7a01cda7cd7c850679b6bdd59c5245732cc8da81",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "memoria"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-mental",
+      "repository": "acarolmourad-commits/asf-mental",
+      "base_sha": "19f4f9f028a6bea1ac433e63f8ab24f006dbfb45",
+      "tree_sha": "6792bba48da3fe8664854893f762f0702b6ef614",
+      "cname": "mental.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "03fd2a4442699167d1834e880b77be40b89680aec40fd3ad5b6e9f959d3a3c1e",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "mental"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "dc278daf2f2338025e93c3bd63feaffcd705f383",
+          "sha256_before": "fa4105dd1344a794cd76fce4bb98c984468802b64c2e1cb7f5f79cf04a01a9d4",
+          "sha256_after": "1792e084b3cc77019235c37dc04c2718b615581d71aae796561b5d100d545516",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "mental"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-mentorias",
+      "repository": "acarolmourad-commits/asf-mentorias",
+      "base_sha": "91fc6dc6d7fc5dcbea35bf04bc8aaf29cf8a72d2",
+      "tree_sha": "741914efb5398f06492de1272a1a2d72fe22db74",
+      "cname": "mentorias.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "9ac1bc5636955ecffa5b9672461bdd473b70a3813be4eceb7aed8e864b34665b",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "mentorias"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "b0a16252f6e76110c04eabfd34c3dfd7af7f370c",
+          "sha256_before": "58f3c5685f78ad8210475da750c25225013b39e425412b30858e2ce67f824201",
+          "sha256_after": "aeccef6084d0941ade4903e24abdb5f29ed2db0489dd5f9c0eb03d89473fc274",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "mentorias"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-mercado",
+      "repository": "acarolmourad-commits/asf-mercado",
+      "base_sha": "ad2efc35dc14626722745763a904c7eb28367108",
+      "tree_sha": "86963b57144eb31646d3105992ff3e85cf41653e",
+      "cname": "mercado.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "bf5b94f713049033928882a4de4e41de6f951cec61de2965e88ed45e2f14e8fe",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "mercado"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "f606e4f56f198508875f2b14dc743d3e77387048",
+          "sha256_before": "7dfc89d40f8ec6d7c0f1786ff4ecdfa631acd64a11f084bc3eeb2513d5c53ee9",
+          "sha256_after": "112a9b256d149e821818dfcf1e236c80f4687eaa6c78e0fc6f5ab2df35a6f526",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "mercado"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-nutricao",
+      "repository": "acarolmourad-commits/asf-nutricao",
+      "base_sha": "eac4c32834a4381aea7baa5ef0b346138075e65c",
+      "tree_sha": "b53a5efc4a79a123a29caac8b4f9982bfeddd8c5",
+      "cname": "nutricao.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "42ef5d7dcac7f6dfa4b92efc2602959d11b97abdaf4a5b7e7f42aec608b58e78",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "nutricao"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "e260a05644c3f56deb54703ecdf1c8d0f6929134",
+          "sha256_before": "9b741cdae12ce3be6fbc7157b0672829a00f7b87226157c7536602f3753bdafb",
+          "sha256_after": "ae9459f0e0c4688fa076e91bae3279bccbf5e728ae0d4ed75530a3f9f28a500d",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "nutricao"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": [
+            {
+              "line": 186,
+              "sha256": "fd14e582a6d216b9797a9ab0a0510e26310fc0648cde1bc304667a55612a02e5",
+              "contains_injectNav": true
+            }
+          ]
+        }
+      ],
+      "excluded_paths": [
+        {
+          "path": "google08e65fdfcd0ec5c7.html",
+          "reason": "search-verification"
+        }
+      ]
+    },
+    {
+      "repo": "asf-parceiras",
+      "repository": "acarolmourad-commits/asf-parceiras",
+      "base_sha": "31558d04bfb86495419e719da6f2fd73303c4841",
+      "tree_sha": "164f9b274d6fb693dd6bcc4d1a54b7cac48f01bf",
+      "cname": "parceiras.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "c976e629cfaf54c05f47a652d9899509f9e27f98fb82b36428b7e8d69625ba32",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "parceiras"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "cdd520f0615f8777e59e9f0c1c5ca16c4c66d1f8",
+          "sha256_before": "9403ee20bc6d7f591b7f2383530e6dcb4228eb55211d0520aa08cb7f2328787c",
+          "sha256_after": "e49ef701333b61f0e79e894c1cbb586533d8820771defad9332ecd095f29d87c",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "parceiras"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-patrocinio",
+      "repository": "acarolmourad-commits/asf-patrocinio",
+      "base_sha": "3d172c9793e1b9d2a34e7595429b679df3fcd376",
+      "tree_sha": "e5fdc2ea3ad40f83b7700c2aafd6b4308fdfaab1",
+      "cname": "patrocinio.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html",
+        "media-kit.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "1b8e808028ae8aa53c08a8bfb8788cc027c1aadfb8d1572b8b4a78365884d0ce",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "patrocinio"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "078fe088b74fa0b57ea89661b47f0a15bf909b71",
+          "sha256_before": "610ad3c07d009fd2e4c9043a8e7813fe77ecc4115de35c3f5566da4f4e5abfd9",
+          "sha256_after": "56a7401f8d88c84589a38e44b69ada91c3158b64db7e097a5061e0245a0355b3",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "patrocinio"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "media-kit.html",
+          "kind": "document",
+          "changed": true,
+          "blob_before": "a5fc79212736467be12a833b1b1f35f78429ce8b",
+          "sha256_before": "40872a1df0bf094d0b40f666ec3041f36deaa10b0227bac85282b746415f393e",
+          "sha256_after": "9d6905a4b884299ad1eacbc0896f44f5a442f6d47d32e2d6cfe4f637024cdf86",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "document",
+            "theme": "20261209",
+            "app": "patrocinio"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": [
+        {
+          "path": "google08e65fdfcd0ec5c7.html",
+          "reason": "search-verification"
+        }
+      ]
+    },
+    {
+      "repo": "asf-podcast",
+      "repository": "acarolmourad-commits/asf-podcast",
+      "base_sha": "360748bc2867bd9e0fbbcef8db61821798409f45",
+      "tree_sha": "5a9f3a595288f9b0bd356fb08586e0c371b7da04",
+      "cname": "podcast.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "553432d10ae29f4867ce40cc4ab2d101a049b1bc1dd13864f9b6af4fc0bf4fe4",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "podcast"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "536c60017c73cff8d672c26a5c89e8a7864ac130",
+          "sha256_before": "9f84f5cb4beaccbdd3a2d1273876e0471202053fb984ca782b8f5a962637eabb",
+          "sha256_after": "567200a78046fb167bb8e30d070805b7b105a6aec0313fe9361fb6aead139aab",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "podcast"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-ponto",
+      "repository": "acarolmourad-commits/asf-ponto",
+      "base_sha": "34629c01c21b6a7e0d7ddd1e218ad47ac54de40d",
+      "tree_sha": "3cee5b42a9fefc0a879970ffd5502d9ab0874db7",
+      "cname": "ponto.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "59f85fe7f4c1df756761ca899aedfd9587c11c1b8419a27c45782424fb188ee1",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "ponto"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "a9a0e840111706b11d611f59fe32d19616978ec4",
+          "sha256_before": "76d290027aa1cc90371f97b752979118ae650e564cddd056b263ef3b70d27c51",
+          "sha256_after": "1b120abb9f3dca066cf45591d80abe15d572ac00c7d879198ac1039424d878b6",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "ponto"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-popup",
+      "repository": "acarolmourad-commits/asf-popup",
+      "base_sha": "ed4163d881be60176f1c1227cb6a2f22ecb0355e",
+      "tree_sha": "1494eeac7541cf0bf81a1dc0a49ace250e472854",
+      "cname": "popup.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "b29baa86fd9cb6105e0848cd7d63ab3e784fe65b90d0a9b76b894e79c59f6111",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "popup"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "f4244fa3f1d77ff9f620582213be5d69dd8f2981",
+          "sha256_before": "fad614df4b229a5654165c9fe67108b31f299bff2425b44f29032b951f435d99",
+          "sha256_after": "b5e6bbf36b623257fb31de1303fb2ae96cf5f1dcabcb938b42f3eaa6b43d6cab",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "popup"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-praias",
+      "repository": "acarolmourad-commits/asf-praias",
+      "base_sha": "e79ce26e732bf38fa79888e8f160f0e0019cde33",
+      "tree_sha": "42882bccbb542b9f38fcf3a71c0100cdf58dd223",
+      "cname": "praias.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "artigos/melhores-praias-surf-perto-de-sao-paulo.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "1134836d3cdcddf1ea48c9b3a0ff2543af31ef0af338394afed8dd05e3048bc4",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "praias"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "artigos/melhores-praias-surf-perto-de-sao-paulo.html",
+          "kind": "document",
+          "changed": true,
+          "blob_before": "c7c9adc18e050dba1386373d0ab7d615c594b5a1",
+          "sha256_before": "2cfa6ac4f009cf02cce2386b56e21cdc05e8ef0ef39f844f44b7641158736624",
+          "sha256_after": "449c3a3749a171f9a049df85773980b228da3daad8914557c774fd6d5f351853",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "document",
+            "theme": "20261209",
+            "app": "praias"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "c6fd50e3705619753e2e5d83645847a5dca22a20",
+          "sha256_before": "0eca72a7d51202dbaac3b392c6b9af6ddd7064c356dab0ba992e09039159a5d8",
+          "sha256_after": "f311196f3215f941fecf81b21dc067c2b3f784c549ae88c2246f9757080b504b",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "praias"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": [
+        {
+          "path": "google08e65fdfcd0ec5c7.html",
+          "reason": "search-verification"
+        }
+      ]
+    },
+    {
+      "repo": "asf-quiz",
+      "repository": "acarolmourad-commits/asf-quiz",
+      "base_sha": "f8286a087931afd9cf6cd43a42160891a95fa07d",
+      "tree_sha": "10cdd74917f72d0313ce73471cfbe61746af182c",
+      "cname": "quiz.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "d6afcf1f53d9a3f757c5b944f37aada50d7793e5332d12ef6d0cb92f905f2012",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "quiz"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "040eca747d49c198d958cbac34009de54e776156",
+          "sha256_before": "fa79fb73968a59243c561a7a6a77f36cdb7c8889309669c3a9f6f0b512d03c0e",
+          "sha256_after": "46ffa8835e965296753a02bb9a582747cb28bfc3a1f324a414f036e6ba1056ad",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "quiz"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": [
+            {
+              "line": 246,
+              "sha256": "fd14e582a6d216b9797a9ab0a0510e26310fc0648cde1bc304667a55612a02e5",
+              "contains_injectNav": true
+            }
+          ]
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-ranking",
+      "repository": "acarolmourad-commits/asf-ranking",
+      "base_sha": "97123e77cbc343e01cacc3e92364daba4de3eaac",
+      "tree_sha": "5bf35c28f04560d8fb7b5c28d1c0a9defa91c5ff",
+      "cname": "ranking.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "60e8d3504e5f99d102ead8b2173839e8da2c4844891a90be7a1e6944f4753f82",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "ranking"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "a9110149aaa383cb85b6d0cab344b9689ce90a23",
+          "sha256_before": "bad36545c07f7ad73ffdd2ff6c6cca5428f2bb03dcbb86fe885439e4544fd1b4",
+          "sha256_after": "c0190fe921f221bce81a7d74a5b994637c4100e0784f36d10463889379239568",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "ranking"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": [
+        {
+          "path": "google08e65fdfcd0ec5c7.html",
+          "reason": "search-verification"
+        }
+      ]
+    },
+    {
+      "repo": "asf-respira",
+      "repository": "acarolmourad-commits/asf-respira",
+      "base_sha": "3d7ea6445cfcc94aa549d8876380e09631518e46",
+      "tree_sha": "2d6147e40c7d0ee283ef1b50f9852da5062ce904",
+      "cname": "respira.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "14f2558f42d686742d67c350faa03228f23f1bbf04d930492b1c889d345ee4e9",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "respira"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "91bca0ad34faeaf3fec5ba62ce87163e1fa2da2b",
+          "sha256_before": "33f8edf4eb0aef78fef597b3036bc0d8f4715b5e8c5deeddf90bc00582943f32",
+          "sha256_after": "3c305bef4b120cd7e7ad770896aa8c46cb26399a01e42e262309ca791134c43e",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "respira"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": [
+        {
+          "path": "google08e65fdfcd0ec5c7.html",
+          "reason": "search-verification"
+        }
+      ]
+    },
+    {
+      "repo": "asf-seguranca",
+      "repository": "acarolmourad-commits/asf-seguranca",
+      "base_sha": "57e03208a8c15655ea692fd7d44d64e815c53e69",
+      "tree_sha": "7eb834b495e96e70be4e12c5227588299037a513",
+      "cname": "seguranca.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "e4bd4f5644be6da26ea965c2f9e0de0fc42ce04f6d7c0bffa8fd4da1e80d3597",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "seguranca"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "7b88e2e5f5ca1c66bb1ca3fc85a16e9cc58b0698",
+          "sha256_before": "0533ceb12a610e47bcce05c8240da22768e2baa372dfe5fc16f91e78cc48cba4",
+          "sha256_after": "680502d20f1e7bc084cdbd9a3c8c344851c325a442972d14f5440f3ab52f9ac7",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "seguranca"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": [
+            {
+              "line": 124,
+              "sha256": "8e4863264eb604cfdafc1d4b5ac1717dbc51bc0e2cf103167dfc2b5f4854d713",
+              "contains_injectNav": true
+            }
+          ]
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-sonhos",
+      "repository": "acarolmourad-commits/asf-sonhos",
+      "base_sha": "7ce79b96554916631d72d60173007c5429f02ce7",
+      "tree_sha": "a58c9882a5e8e42c21a029ddc7ce42584c82827c",
+      "cname": "sonhos.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "df194c8410ed922e5cbfbae6b874502711572c2eaf256210bb769c3cf19a9139",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "sonhos"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "2c755598b68fcf93a8310eed671cfea2076903ae",
+          "sha256_before": "53426bcf498ab14b080d46d3df0bcae1afc8a30f6d5548cf28f6ec4dd1353b7c",
+          "sha256_after": "d4620e994ffef771a639af51622023ff33cb34b41dfe9edc492aff2f9f62c675",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "sonhos"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-sono",
+      "repository": "acarolmourad-commits/asf-sono",
+      "base_sha": "8acfe4eb6a68ef0ec3bd15a4da473852af99f8f0",
+      "tree_sha": "075547a9873211ba0cb600f48a1ed232dae1ff4f",
+      "cname": "sono.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "e50806c3d1dca1841599251eb8526093b506711ed6d8e0c184110a51c91f3312",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "sono"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "451126e80fa24be0fb152803c6549e49633f5084",
+          "sha256_before": "d2bd879ef3546d18d6f578d73d728e1af7934f7f624408639592b657f6035bf1",
+          "sha256_after": "e115e66a43b2476892699f1b65aa13640f42accae1dd3f3b5eda9db075d3a42c",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "sono"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-sos",
+      "repository": "acarolmourad-commits/asf-sos",
+      "base_sha": "58ef199f4f9a39dfc46bdaa969d8aa61a02dd598",
+      "tree_sha": "02267eaae3a67301796678838b913fa0548fe1ee",
+      "cname": "sos.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "3205dccd2cef104d59701a350de9b40b71f874e3598277dc98ab396cbf3d9b2a",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "sos"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "de4aeb2275e292f1acbfd646462db759df2c0d41",
+          "sha256_before": "ae3527e4fcdc44c387f09e194d9e7c93ea01d7f6f61b52fc5cbb3c7e51c25a20",
+          "sha256_after": "3ef5c9d8bc7f0c2d795260f1bdaa23ab200e181d40e1290cc081cfee1aa56233",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "sos"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-tempo",
+      "repository": "acarolmourad-commits/asf-tempo",
+      "base_sha": "f1a82b60b18b8a22996ebb4167024aa35fe0af66",
+      "tree_sha": "cd2f4e4b82907b4a711ecd50d1ca53e6c7784a50",
+      "cname": "tempo.asf.surf",
+      "changed_paths": [
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "1d62519cfce139c0bd913c87b911ad18a4dd4d6b",
+          "sha256_before": "848efcb337188245e235249af79f7ccb1f1435e12704283469f1aa7bc39a4438",
+          "sha256_after": "ae9d9b46ace0c506d4ba1a00abd3b284fb3b11a9c93710288b9f0be1f5e4df12",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "tempo"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    },
+    {
+      "repo": "asf-treino",
+      "repository": "acarolmourad-commits/asf-treino",
+      "base_sha": "e8c253b942d3b47534e9b68b820f48d06b1cdb32",
+      "tree_sha": "2e60fe866061b1952b32f28ecafcf936c33b1f54",
+      "cname": "treino.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "aa5b5e08171b569a7cdf0020375c7b2c47e6a58c462b68e70cb62b690db903ee",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "treino"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "8c7987710aa8b21fd182ee6f9d28c862228e9035",
+          "sha256_before": "a542e34cae96e65f7a0bf788e56f175ac1f9abfb98d2089a6b1d125ef18bbb71",
+          "sha256_after": "c150c761a6c750ad27097b5809018c3f2c56617fc6f5ed3d5dbedae920a8a929",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://asf.surf/asf-redesign.js?v=20261112"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "treino"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": [
+            {
+              "line": 504,
+              "sha256": "b34aef15732741d76f312c9c38c6b620b4c283a2489f0c27ee0d0d2f670c3d81",
+              "contains_injectNav": true
+            }
+          ]
+        }
+      ],
+      "excluded_paths": [
+        {
+          "path": "google08e65fdfcd0ec5c7.html",
+          "reason": "search-verification"
+        }
+      ]
+    },
+    {
+      "repo": "asf-viagens",
+      "repository": "acarolmourad-commits/asf-viagens",
+      "base_sha": "bfa4b46e1a37e47e571b38169543b62d7338be6b",
+      "tree_sha": "83ac998a338d8711d0278a5e69dcc75b273f6768",
+      "cname": "viagens.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "c6b262b22383b7c93f29bcb4862761624ec5a8886d0132e6ffe4a247cd6e3e9c",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "viagens"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "00420406986a12f9e8d2f58c655570fb03002aef",
+          "sha256_before": "9551916f88c1f39fe8954f477825deebb96bb1805cc97753a374fa89ab955944",
+          "sha256_after": "262d209dfa7032cb5540af67cad24b67806bae26d9cac1b00fc601ef7b1fea34",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "viagens"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": [
+            {
+              "line": 61,
+              "sha256": "fd14e582a6d216b9797a9ab0a0510e26310fc0648cde1bc304667a55612a02e5",
+              "contains_injectNav": true
+            }
+          ]
+        }
+      ],
+      "excluded_paths": [
+        {
+          "path": "google08e65fdfcd0ec5c7.html",
+          "reason": "search-verification"
+        }
+      ]
+    },
+    {
+      "repo": "asf-volume",
+      "repository": "acarolmourad-commits/asf-volume",
+      "base_sha": "dec86dd2fed606eeafb9b098af3b61fbedddf05e",
+      "tree_sha": "103da2152fb5de5cf0189462d5b3fe50f55a3928",
+      "cname": "volume.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "8b1fef8ce04d0ad9078bad122fd7dc33ac0406e2cd221cbe4308ef3ba651e4f4",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "volume"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "f96e939eb315d1a021d5177e741991a1583f72cc",
+          "sha256_before": "0f739012fe738bc3d5ec1f1ce28b96084554eb5066e390cbadc66da5fbdd7077",
+          "sha256_after": "c6c936a121e42ee8dfc89e6844263c7444904ee1c6ea7ca8814b4a584c556dae",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "volume"
+          },
+          "legacy_styles_removed": 1,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": [
+            {
+              "line": 121,
+              "sha256": "69c62f063db748f8cda6359288f1a17c056ab0da517dd816843b306936461b6d",
+              "contains_injectNav": true
+            }
+          ]
+        }
+      ],
+      "excluded_paths": [
+        {
+          "path": "google08e65fdfcd0ec5c7.html",
+          "reason": "search-verification"
+        }
+      ]
+    },
+    {
+      "repo": "asf-yoga",
+      "repository": "acarolmourad-commits/asf-yoga",
+      "base_sha": "8bc1fbbdd7b85245701c09d698088cfeab97cb6b",
+      "tree_sha": "e674a2224d2bdc377206c968e39c06caf35259c6",
+      "cname": "yoga.asf.surf",
+      "changed_paths": [
+        "404.html",
+        "index.html"
+      ],
+      "pages": [
+        {
+          "path": "404.html",
+          "kind": "utility",
+          "changed": true,
+          "blob_before": "618decf8cd8fdf6b176921aa3c04f9e6b60847a7",
+          "sha256_before": "fa7e4add741fd41d67a40f64b6bd076d6ce62a2d57e482cde01dbaabbbeb1eef",
+          "sha256_after": "6762e35bbed4542835c96bea52e6fc31e8f5c09e17821d7dc690f580e0df11c9",
+          "coverage_before": {
+            "css": [],
+            "js": [],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "utility",
+            "theme": "20261209",
+            "app": "yoga"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        },
+        {
+          "path": "index.html",
+          "kind": "app",
+          "changed": true,
+          "blob_before": "6df20edde1de09192b7b5a17c5f9c8d63f98ae2a",
+          "sha256_before": "9fca7972b970c595991148ec884d9f1b4fbfc6c29d0471bacba44ea1c6d8a12e",
+          "sha256_after": "7c92cbcdb1f87ebf30c7ae2c19ecedc8499a0c66c57271a3533fa3b30168a0e5",
+          "coverage_before": {
+            "css": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-site-redesign.css"
+            ],
+            "js": [
+              "https://acarolmourad-commits.github.io/asf-app/asf-redesign.js"
+            ],
+            "body_class": "",
+            "layout": null,
+            "theme": null,
+            "app": null
+          },
+          "coverage_after": {
+            "css": [
+              "https://asf.surf/asf-standard.css?v=20261209"
+            ],
+            "js": [
+              "https://asf.surf/asf-standard.js?v=20261209"
+            ],
+            "body_class": "asf-standard",
+            "layout": "app",
+            "theme": "20261209",
+            "app": "yoga"
+          },
+          "legacy_styles_removed": 0,
+          "inline_scripts_preserved": true,
+          "functional_imports_preserved": true,
+          "old_nav_injectors": []
+        }
+      ],
+      "excluded_paths": []
+    }
+  ],
+  "totals": {
+    "repositories": 48,
+    "pages": 97,
+    "changed_pages": 97,
+    "legacy_styles_removed": 29,
+    "pages_with_old_nav_injectors": 10
+  }
+}

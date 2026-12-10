@@ -58,10 +58,11 @@ html[lang="en"] #route-gear-return-pt,html:not([lang="en"]) #route-gear-return-e
 html[lang="en"] .guide-highlights [lang="pt-BR"],html:not([lang="en"]) .guide-highlights [lang="en"]{display:none}
 .guia-nav a:focus-visible,main a:focus-visible{outline:3px solid var(--u);outline-offset:4px;border-radius:4px}
 </style>
-    <link rel="stylesheet" href="/asf-app/asf-site-redesign.css">
     <script src="data/apps-count.js"></script>
+<link rel="stylesheet" href="/asf-standard.css?v=20261209">
+<script src="/asf-standard.js?v=20261209" defer></script>
 </head>
-<body>
+<body class="asf-standard" data-asf-layout="document" data-asf-theme="20261209" data-asf-app="hub">
 <!-- Landmark explícito: preservado pelo dedupeNavs do script compartilhado. -->
 <div class="guia-nav asf-site-nav" role="navigation" aria-label="Navegação principal ASF">
 <a href="https://asf.surf/">🏄 Início ASF</a>
@@ -226,8 +227,7 @@ html[lang="en"] .guide-highlights [lang="pt-BR"],html:not([lang="en"]) .guide-hi
 <footer>ASF — Associação de Surf Feminino · <a href="privacidade.html">Privacidade</a> · <a href="cookies.html">Cookies</a> · <a href="termos-de-uso.html">Termos</a></footer>
 
 <script src="https://asf.surf/asf-network.js?v=0374bb2409" defer></script>
-    <script src="/asf-app/asf-redesign.js" defer></script>
-<script>
+    <script>
 /* Catalog-only counting; search and category filters compose without counting journey shortcuts. */
 (function(){
   const cats=Array.from(document.querySelectorAll('.cat[data-cat]'));
