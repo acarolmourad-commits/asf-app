@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-10",
-  "generated_at": "2026-12-10T11:49:13+00:00",
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T04:12:53+00:00",
   "timezone": "America/Sao_Paulo",
   "catalog_version": "2026-11-05",
   "new_tip": {
-    "id": "cuidar-apos-surf",
-    "category": "Equipamento",
-    "title": "Inclua o equipamento no pós-surf",
-    "summary": "Limpeza, secagem e armazenamento dependem do material. Cuidar da prancha e dos acessórios também faz parte da rotina de surf.",
-    "action": "Consulte as recomendações do fabricante antes de limpar, guardar ou tentar reparar seu equipamento.",
-    "label": "Abrir o guia de pós-surf",
+    "id": "descanso-faz-parte",
+    "category": "Treino",
+    "title": "Descansar também cabe no planejamento",
+    "summary": "Sequências, desafios e pontuações não devem decidir quando você entra no mar. Seu momento e as condições locais vêm antes de uma meta no aplicativo.",
+    "action": "Respeite cansaço e dor. Não force a prática para completar uma meta e busque orientação profissional quando necessário.",
+    "label": "Ler sobre rotina e aprendizado",
     "href": "/guias/pos-surf-e-aprendizado/"
   },
   "new_utility": {
-    "name": "Abrir o guia de pós-surf",
+    "name": "Ler sobre rotina e aprendizado",
     "description": "Conteúdo educativo da ASF",
     "href": "/guias/pos-surf-e-aprendizado/",
     "status": "existing_editorial_content"
