@@ -23,7 +23,98 @@ const requestedFilter = process.env.ASF_LAYOUT_FILTER ? new RegExp(process.env.A
 // Exact editorial link migrations, approved only for the named hub pages.
 const contentLinkMigrations = new Map([
  ['asf-app:mareas/index.html',{from:'https://praia.digital/apps/simulador-roi-temporada/',to:'https://praias.asf.surf/'}],
- ['asf-app:temporada/index.html',{from:'https://praia.digital/',to:'https://asf.surf/surf-trip/#orcamento'}],
+ ['asf-app:aprender/index.html', [
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-previsao/",
+    "to": "https://previsao.asf.surf/"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-praias/",
+    "to": "https://praias.asf.surf/"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-treino/",
+    "to": "https://treino.asf.surf/"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-glossario/",
+    "to": "https://glossario.asf.surf/"
+  }
+]],
+ ['asf-app:quiz/index.html', [
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-app/",
+    "to": "https://asf.surf/"
+  }
+]],
+ ['asf-app:apps-em-destaque.html', [
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-app/guia-apps.html",
+    "to": "https://asf.surf/guia-apps.html"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-app/novidades.html",
+    "to": "https://asf.surf/novidades.html"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-app/",
+    "to": "https://asf.surf/"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-app/sobre.html",
+    "to": "https://asf.surf/sobre.html"
+  }
+]],
+ ['asf-app:temporada/index.html', [
+  {
+    "from": "https://praia.digital/",
+    "to": "https://asf.surf/surf-trip/#orcamento"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-praias/",
+    "to": "https://praias.asf.surf/"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-mapa/",
+    "to": "https://mapa.asf.surf/"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-mala/",
+    "to": "https://mala.asf.surf/"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-checklist/",
+    "to": "https://checklist.asf.surf/"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-viagens/",
+    "to": "https://viagens.asf.surf/"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-treino/",
+    "to": "https://treino.asf.surf/"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-diario/",
+    "to": "https://diario.asf.surf/"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-app/apps/",
+    "to": "https://asf.surf/apps/"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-app/",
+    "to": "https://asf.surf/"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-app/privacidade.html",
+    "to": "https://asf.surf/privacidade.html"
+  },
+  {
+    "from": "https://acarolmourad-commits.github.io/asf-app/termos-de-uso.html",
+    "to": "https://asf.surf/termos-de-uso.html"
+  }
+]],
  ['asf-app:prancha-ideal/index.html',{from:'https://praia.digital/apps/',to:'https://equipamento.asf.surf/'}],
  ['asf-app:apps/index.html',{from:'https://praia.digital/apps/',to:'https://asf.surf/devolucao-equipamento/'}],
  ['asf-app:aprender/primeira-prancha-de-surf.html', [{from:'https://acarolmourad-commits.github.io/asf-volume/',to:'https://volume.asf.surf/'},
@@ -280,9 +371,17 @@ function compare(entry,width,before,after){
   fail(a.catalogGearReturn?.count===1&&a.catalogGearReturn.visible,'Expected one visible gear return card in the ASF catalog');
   fail(a.catalogGearReturn?.contextual===1,'Missing the existing gear return link in the surf session guide');
  }
+ const quizControlFrom="location.href='https://acarolmourad-commits.github.io/asf-app/'";
+ const quizControlTo="location.href='https://asf.surf/'";
+ const isQuizBack=control=>entry.key==='asf-app:quiz/index.html'&&control.tag==='BUTTON'&&control.handler===quizControlFrom;
+ if(entry.key==='asf-app:quiz/index.html'){
+  fail(b.staticControls.filter(isQuizBack).length===1,'Expected one original Quiz return button in the baseline');
+  fail(!a.controls.some(isQuizBack),'Outdated Quiz return button destination remains');
+ }
  for(const control of b.staticControls){
   if(!b.controls.some(c=>JSON.stringify(c)===JSON.stringify(control)))continue;
-  fail(a.controls.some(c=>JSON.stringify(c)===JSON.stringify(control)),'Changed or lost control: '+JSON.stringify(control));
+  const expectedControl=isQuizBack(control)?{...control,handler:quizControlTo}:control;
+  fail(a.controls.some(c=>JSON.stringify(c)===JSON.stringify(expectedControl)),'Changed or lost control: '+JSON.stringify(expectedControl));
  }
  fail(a.canonical===b.canonical,'Canonical URL changed');
  const newErrors=after.errors.filter(error=>!before.errors.includes(error));
