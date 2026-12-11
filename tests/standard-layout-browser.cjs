@@ -22,7 +22,10 @@ const expectedVersion = String(manifest.version || '20261209');
 const requestedFilter = process.env.ASF_LAYOUT_FILTER ? new RegExp(process.env.ASF_LAYOUT_FILTER) : null;
 // Exact editorial link migrations, approved only for the named hub pages.
 const contentLinkMigrations = new Map([
- ['asf-app:mareas/index.html',{from:'https://praia.digital/apps/simulador-roi-temporada/',to:'https://praias.asf.surf/'}],
+ ['asf-app:mareas/index.html', [
+  {from:'https://praia.digital/apps/simulador-roi-temporada/',to:'https://praias.asf.surf/'},
+  {from:'https://asf.surf/previsao-surf/',to:'https://previsao.asf.surf/'}
+ ]],
  ['asf-app:aprender/index.html', [
   {
     "from": "https://acarolmourad-commits.github.io/asf-previsao/",
@@ -115,7 +118,10 @@ const contentLinkMigrations = new Map([
     "to": "https://asf.surf/termos-de-uso.html"
   }
 ]],
- ['asf-app:prancha-ideal/index.html',{from:'https://praia.digital/apps/',to:'https://equipamento.asf.surf/'}],
+ ['asf-app:prancha-ideal/index.html', [
+  {from:'https://praia.digital/apps/',to:'https://equipamento.asf.surf/'},
+  {from:'https://asf.surf/previsao-surf/',to:'https://previsao.asf.surf/'}
+ ]],
  ['asf-app:apps/index.html',{from:'https://praia.digital/apps/',to:'https://asf.surf/devolucao-equipamento/'}],
  ['asf-app:aprender/primeira-prancha-de-surf.html', [{from:'https://acarolmourad-commits.github.io/asf-volume/',to:'https://volume.asf.surf/'},
   {from:'https://acarolmourad-commits.github.io/asf-leitura/',to:'https://leitura.asf.surf/'},
