@@ -40,9 +40,19 @@ function dedupeNavs(){
     if(links.length>=2)n.remove();
   });
 }
+function normalizeLegacySatelliteMenu(){
+  var canonical={"asf-app":HUB,"asf-eventos":HUB+"calendario/"};
+  APPS.forEach(function(app){var key=appKey(app);if(key)canonical[key]=app.u;});
+  document.querySelectorAll(".asf-sat-nav a[href]").forEach(function(link){
+    var href=link.getAttribute("href")||"";
+    var match=/^https:\/\/acarolmourad-commits\.github\.io\/(asf-[a-z]+)\/$/.exec(href);
+    if(match&&Object.prototype.hasOwnProperty.call(canonical,match[1]))link.setAttribute("href",canonical[match[1]]);
+  });
+}
 function mount(){
   if(document.getElementById("asf-network-bar"))return;
   dedupeNavs();
+  normalizeLegacySatelliteMenu();
   var me=here();
   var picks=relatedApps(me);
   var bar=document.createElement("nav");
