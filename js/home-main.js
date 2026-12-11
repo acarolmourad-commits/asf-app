@@ -1911,20 +1911,20 @@ function openAffiliateLink(url, productId) {
   }
 }
 async function subscribeNewsletter(){
+  const endpoint = window.ASF_NEWSLETTER_ENDPOINT || '';
+  if (!endpoint) {
+    return showToast('Inscrições online temporariamente indisponíveis. Tente novamente em breve.', 'error');
+  }
   const emailInput = document.getElementById('newsletter-email');
   const consent = document.getElementById('newsletter-consent');
   const honeypot = document.getElementById('newsletter-website');
   const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
   if (honeypot && honeypot.value) return;
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return showToast('Digite um e-mail válido.', 'error');
   }
   if (!consent || !consent.checked) {
     return showToast('Marque o consentimento para receber a newsletter.', 'error');
-  }
-  const endpoint = window.ASF_NEWSLETTER_ENDPOINT || '';
-  if (!endpoint) {
-    return showToast('Inscrições online temporariamente indisponíveis. Tente novamente em breve.', 'error');
   }
   const button = document.querySelector('#newsletter-destaque button');
   if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
