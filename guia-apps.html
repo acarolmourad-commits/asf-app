@@ -56,6 +56,8 @@ footer{text-align:center;font-size:12.5px;color:var(--g);padding:24px;border-top
 .route-gear-return a{font-weight:700}
 html[lang="en"] #route-gear-return-pt,html:not([lang="en"]) #route-gear-return-en{display:none}
 html[lang="en"] .guide-highlights [lang="pt-BR"],html:not([lang="en"]) .guide-highlights [lang="en"]{display:none}
+.guide-trip-routes{margin-top:8px}
+html[lang="en"] .guide-trip-routes [lang="pt-BR"],html:not([lang="en"]) .guide-trip-routes [lang="en"]{display:none}
 .guia-nav a:focus-visible,main a:focus-visible{outline:3px solid var(--u);outline-offset:4px;border-radius:4px}
 </style>
     <script src="data/apps-count.js"></script>
@@ -78,7 +80,13 @@ html[lang="en"] .guide-highlights [lang="pt-BR"],html:not([lang="en"]) .guide-hi
 <main class="wrap">
 <section class="hero-card" aria-labelledby="viagem-com-asf">
 <h2 id="viagem-com-asf">Vai organizar uma viagem de surf?</h2>
-<p>Comece pelo <a href="parcerias/#parceiros">catálogo de parcerias ativas</a> para escolher uma experiência e consultar as condições com a parceira. Se precisar comprovar seu vínculo, <a href="emitir.html">emita sua carteirinha ASF</a>. No dia de surfar, <a href="https://previsao.asf.surf/" data-en-href="https://previsao.asf.surf/?lang=en">consulte a previsão do local</a>.</p>
+<p>Comece pelo <a href="parcerias/#parceiros">catálogo de parcerias ativas</a> para escolher uma experiência e consultar as condições com a parceira. Se precisar comprovar seu vínculo, <a href="emitir.html">emita sua carteirinha ASF</a>.</p>
+        <p class="guide-trip-routes" data-i18n-skip>
+          <span lang="pt-BR">Quer surfar fora do Brasil? Explore os</span><span lang="en">Planning a trip abroad? Explore the</span>
+          <a href="parcerias/lapoint/" data-en-href="parcerias/lapoint/en/"><span lang="pt-BR">destinos de surf camp da Lapoint</span><span lang="en">Lapoint surf camp destinations</span></a>.
+          <span lang="pt-BR">Para as praias atendidas no litoral paulista,</span><span lang="en">For beaches covered on the São Paulo coast,</span>
+          <a href="https://previsao.asf.surf/" data-en-href="https://previsao.asf.surf/?lang=en"><span lang="pt-BR">consulte ondas e vento na Central de Previsões ASF</span><span lang="en">check waves and wind in ASF Surf Forecast</span></a>.
+        </p>
 </section>
 
 <section class="hero-card" id="buscar-apps" aria-labelledby="titulo-busca">
