@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T22:33:40+00:00",
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T03:59:04+00:00",
   "timezone": "America/Sao_Paulo",
   "catalog_version": "2026-11-05",
   "new_tip": {
-    "id": "descanso-faz-parte",
-    "category": "Treino",
-    "title": "Descansar também cabe no planejamento",
-    "summary": "Sequências, desafios e pontuações não devem decidir quando você entra no mar. Seu momento e as condições locais vêm antes de uma meta no aplicativo.",
-    "action": "Respeite cansaço e dor. Não force a prática para completar uma meta e busque orientação profissional quando necessário.",
-    "label": "Ler sobre rotina e aprendizado",
-    "href": "/guias/pos-surf-e-aprendizado/"
+    "id": "mar-calmo-nao-basta",
+    "category": "Segurança",
+    "title": "Aparência tranquila não garante segurança",
+    "summary": "Uma faixa sem ondas quebrando pode ter corrente de retorno. Não escolha a entrada apenas porque a água parece calma.",
+    "action": "Respeite a sinalização e peça orientação local sobre riscos, entrada e saída. Se não houver condições adequadas, adie a sessão.",
+    "label": "Entender a leitura da previsão",
+    "href": "/guias/previsao-de-ondas/"
   },
   "new_utility": {
-    "name": "Ler sobre rotina e aprendizado",
+    "name": "Entender a leitura da previsão",
     "description": "Conteúdo educativo da ASF",
-    "href": "/guias/pos-surf-e-aprendizado/",
+    "href": "/guias/previsao-de-ondas/",
     "status": "existing_editorial_content"
   },
   "improvements": [],
