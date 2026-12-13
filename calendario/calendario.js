@@ -19,7 +19,7 @@
       }
     }
     doc.getElementById('historico').hidden = !archive.children.length;
-    for (const status of ['confirmed', 'planned']) {
+    for (const status of ['confirmed', 'planned', 'community']) {
       doc.getElementById(status + '-empty').hidden =
         !!doc.getElementById(status + '-events').children.length;
     }
