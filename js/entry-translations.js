@@ -196,7 +196,7 @@ window.ASF_ENTRY_EN = {
   "📍 Mapa": "📍 Map",
   "Picos e pontos de encontro": "Surf spots and meeting places",
   "📸 Golden Hour": "📸 Golden Hour",
-  "Nascer/pôr do sol e contagem para fotos": "Sunrise, sunset and a photography countdown",
+  "Nascer e pôr do sol: horários ilustrativos e contagem de demonstração para fotos": "Example sunrise and sunset times with a demo countdown for photos",
   "👁️ Leitura de Mar": "👁️ Reading the sea",
   "Identifique correntes e canais": "Learn to recognise currents and channels",
   "📌 Ponto": "📌 Check-in",
