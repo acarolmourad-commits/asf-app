@@ -85,3 +85,14 @@ test('authored groups opt out of legacy regrouping and retain the accessibility 
   assert.match(html, /asf-navigation-a11y\.js\?v=/);
   assert.ok(html.indexOf('asf-navigation-a11y.css') > html.indexOf('asf-home-quality.css'));
 });
+
+test('the start journey opens the canonical forecast directly in both languages', () => {
+  const paths = html.match(/<nav\b[^>]*id="comecar"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(paths, 'The existing start journey is present');
+  const surfCards = [...paths.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)]
+    .filter(([, , content]) => />Quero Surfar<\/b>/.test(content));
+  assert.equal(surfCards.length, 1, 'Keep one forecast shortcut in the start journey');
+  const attrs = surfCards[0][1];
+  assert.equal(attrs.match(/\shref="([^"]+)"/)?.[1], 'https://previsao.asf.surf/');
+  assert.equal(attrs.match(/\sdata-en-href="([^"]+)"/)?.[1], 'https://previsao.asf.surf/?lang=en');
+});
