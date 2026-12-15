@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-14",
-  "generated_at": "2026-12-14T23:43:31+00:00",
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T08:20:56+00:00",
   "timezone": "America/Sao_Paulo",
   "catalog_version": "2026-11-05",
   "new_tip": {
-    "id": "planejar-com-orientacao",
-    "category": "Treino",
-    "title": "Planeje a prática com orientação",
-    "summary": "Conteúdos e aplicativos ajudam a organizar ideias, mas não avaliam seu corpo, seu nível ou as condições da praia.",
-    "action": "Leve suas metas a uma profissional habilitada para definir uma progressão adequada, em vez de copiar uma rotina pronta.",
-    "label": "Organizar o próximo aprendizado",
-    "href": "/guias/pos-surf-e-aprendizado/"
+    "id": "previsao-e-observacao",
+    "category": "Segurança",
+    "title": "A previsão é um começo, não uma autorização",
+    "summary": "Altura, período, vento e maré ajudam a planejar. São estimativas e não garantem condições adequadas ao seu nível na praia escolhida.",
+    "action": "Confira a previsão e confirme as condições no local com guarda-vidas ou uma instrutora qualificada. Na dúvida, não entre.",
+    "label": "Consultar a previsão ASF",
+    "href": "/previsao-surf/"
   },
   "new_utility": {
-    "name": "Organizar o próximo aprendizado",
+    "name": "Consultar a previsão ASF",
     "description": "Conteúdo educativo da ASF",
-    "href": "/guias/pos-surf-e-aprendizado/",
+    "href": "/previsao-surf/",
     "status": "existing_editorial_content"
   },
   "improvements": [],
