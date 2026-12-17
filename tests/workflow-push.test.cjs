@@ -48,3 +48,105 @@ test('daily job never pushes when generated evidence regression fails after reba
   assert.doesNotMatch(result.stdout, /UNEXPECTED_PUSH|✅/);
   assert.match(result.stdout, /Generated editorial checks failed/);
 });
+
+const os = require('node:os');
+const auditWorkflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/link-audit.yml'), 'utf8');
+const auditBlock = auditWorkflow.match(/^        run: \|\n((?: {10}[^\n]*\n)+)      - name: Warn if broken links found$/m)?.[1]
+  .replace(/^ {10}/gm, '');
+const reports = ['docs/generated/link-audit-dashboard.html', 'docs/generated/link-audit.json'];
+
+test('link audit protects main and keeps the broken-link warning', () => {
+  assert.match(auditWorkflow, /if: github\.ref == 'refs\/heads\/main'/);
+  assert.doesNotMatch(auditBlock, /--force|reset --hard/);
+  assert.match(auditBlock, /python3 scripts\/link_checker\.py --index index\.html/);
+  assert.match(auditWorkflow, /if: steps\.audit\.outputs\.broken_count != '0'/);
+  assert.match(auditWorkflow, /::warning::.*links quebrados/);
+});
+
+for (const [scenario, races, checks, success] of [
+  ['normal', 0, 1, true],
+  ['main advances before push', 1, 2, true],
+  ['main advances on all attempts', 3, 3, false],
+  ['push denied without a main update', 0, 1, false],
+  ['checker fails', 0, 0, false],
+]) {
+  test('link audit: ' + scenario, () => {
+    const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'asf-audit-workflow-'));
+    try {
+      const gitPath = spawnSync('bash', ['-c', 'command -v git'], {encoding:'utf8'}).stdout.trim();
+      const remote = path.join(temp, 'origin.git'), run = path.join(temp, 'run'), writer = path.join(temp, 'other');
+      const git = (...args) => {
+        const result = spawnSync(gitPath, args, {cwd:temp,encoding:'utf8'});
+        assert.equal(result.status, 0, result.stderr);
+        return result.stdout.trim();
+      };
+      git('init', '--bare', '--initial-branch=main', remote);
+      git('clone', remote, writer);
+      git('-C', writer, 'config', 'user.name', 'Audit fixture');
+      git('-C', writer, 'config', 'user.email', 'fixture@example.com');
+      fs.writeFileSync(path.join(writer, 'index.html'), 'baseline\n');
+      git('-C', writer, 'add', 'index.html');
+      git('-C', writer, 'commit', '-m', 'Base revision');
+      git('-C', writer, 'push', 'origin', 'main');
+      git('clone', remote, run);
+      const outputs = path.join(temp, 'outputs');
+      const fake = [
+        'count=0',
+        'sleep() { :; }',
+        'python3() {',
+        '  [[ "$*" == "scripts/link_checker.py --index index.html" ]] || return 89',
+        '  [[ "$SCENARIO" != "checker fails" ]] || return 90',
+        '  echo "CHECK:$(cat index.html)"',
+        '  mkdir -p docs/generated',
+        '  cat index.html > docs/generated/link-audit.json',
+        '  cat index.html > docs/generated/link-audit-dashboard.html',
+        '  echo must-not-be-staged > unrelated.txt',
+        '  [[ $(cat index.html) == baseline ]] && value=0 || value=2',
+        '  echo "broken_count=$value" >> "$GITHUB_OUTPUT"',
+        '}',
+        'git() {',
+        '  if [[ "$1" == push ]]; then',
+        '    count=$((count+1))',
+        '    echo "PUSH:$count"',
+        '    [[ "$*" == "push origin HEAD:refs/heads/main" ]] || return 91',
+        '    [[ "$SCENARIO" != "push denied without a main update" ]] || return 92',
+        '    if ((count <= RACES)); then',
+        '      "$REAL_GIT" -C "$WRITER" pull --ff-only origin main',
+        '      echo "new-$count" > "$WRITER/index.html"',
+        '      "$REAL_GIT" -C "$WRITER" add index.html',
+        '      "$REAL_GIT" -C "$WRITER" commit -m "Advancing main $count"',
+        '      "$REAL_GIT" -C "$WRITER" push origin main',
+        '    fi',
+        '  fi',
+        '  "$REAL_GIT" "$@"',
+        '}',
+      ].join('\n') + '\n';
+      const result = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', fake + auditBlock], {
+        cwd:run, encoding:'utf8', env:{...process.env, REAL_GIT:gitPath, WRITER:writer,
+          SCENARIO:scenario, RACES:String(races), GITHUB_OUTPUT:outputs},
+      });
+      assert.equal(result.status, success ? 0 : scenario === 'checker fails' ? 90 : 1, result.stderr + result.stdout);
+      assert.equal((result.stdout.match(/CHECK:/g) || []).length, checks, result.stdout);
+      assert.equal((result.stdout.match(/PUSH:/g) || []).length, checks, result.stdout);
+      const tree = git('--git-dir', remote, 'ls-tree', '-r', '--name-only', 'main').split('\n');
+      if (success) {
+        assert.deepEqual(tree, [...reports, 'index.html']);
+        for (const file of reports) assert.equal(git('--git-dir', remote, 'show', 'main:' + file), races ? 'new-1' : 'baseline');
+        assert.equal(fs.readFileSync(outputs, 'utf8').trim().split('\n').at(-1), races ? 'broken_count=2' : 'broken_count=0');
+        if (races) {
+          assert.match(result.stdout, /CHECK:baseline[\s\S]*CHECK:new-1/);
+          assert.match(result.stderr, /non-fast-forward|fetch first/);
+          assert.equal(git('--git-dir', remote, 'log', '-3', '--pretty=%s', 'main').split('\n')[1], 'Advancing main 1');
+        }
+      } else {
+        assert.deepEqual(tree, ['index.html'], 'A failed job must not publish any report or unrelated file');
+        if (races) {
+          assert.match(result.stdout, /::error::Main kept changing/);
+          assert.equal(git('--git-dir', remote, 'show', 'main:index.html'), 'new-3');
+        } else if (checks) assert.match(result.stdout, /::error::Link audit push failed without a concurrent main update/);
+      }
+    } finally {
+      fs.rmSync(temp, {recursive:true,force:true});
+    }
+  });
+}

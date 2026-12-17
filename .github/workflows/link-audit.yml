@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   link-audit:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -17,20 +18,52 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Run real link checker
+      - name: Audit and commit report
         id: audit
-        run: python3 scripts/link_checker.py
-      - name: Commit report
+        shell: bash
         run: |
           git config user.name "ASF Bot"
           git config user.email "bot@asf-app.com"
-          git add docs/generated/link-audit.json docs/generated/link-audit-dashboard.html
-          if git diff --cached --quiet; then
-            echo "Sem alteracoes"
-          else
-            git commit -m "🔍 Link audit - $(date +%Y-%m-%d) (quebrados: ${{ steps.audit.outputs.broken_count }})"
-            git push
-          fi
+          audit_output="$(mktemp)"
+          trap 'rm -f "$audit_output"' EXIT
+          max_attempts=3
+          for ((attempt=1; attempt<=max_attempts; attempt++)); do
+            git fetch --no-tags origin refs/heads/main
+            base="$(git rev-parse FETCH_HEAD)"
+            git checkout --detach "$base"
+            : > "$audit_output"
+            GITHUB_OUTPUT="$audit_output" python3 scripts/link_checker.py --index index.html
+            broken_count="$(sed -n 's/^broken_count=//p' "$audit_output")"
+            if [[ ! "$broken_count" =~ ^[0-9]+$ ]]; then
+              echo "::error::Link audit did not produce a valid broken_count."
+              exit 1
+            fi
+            echo "broken_count=$broken_count" >> "$GITHUB_OUTPUT"
+            git add -- docs/generated/link-audit.json docs/generated/link-audit-dashboard.html
+            if git diff --cached --quiet; then
+              echo "Sem alteracoes"
+              exit 0
+            fi
+            git commit -m "🔍 Link audit - $(date +%Y-%m-%d) (quebrados: $broken_count)"
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            tip="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+            if [[ "$tip" == "$(git rev-parse HEAD)" ]]; then
+              echo "Report commit is already on main."
+              exit 0
+            fi
+            if [[ "$tip" == "$base" ]]; then
+              echo "::error::Link audit push failed without a concurrent main update."
+              exit 1
+            fi
+            if ((attempt == max_attempts)); then
+              echo "::error::Main kept changing; the link audit report was not published."
+              exit 1
+            fi
+            echo "Main advanced; rerunning the audit on a fresh checkout."
+            sleep "$attempt"
+          done
       - name: Warn if broken links found
         if: steps.audit.outputs.broken_count != '0'
         run: |
