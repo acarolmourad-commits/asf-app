@@ -7,10 +7,12 @@ ele e marcado como "skipped", nunca como "ok".
 Saida: docs/generated/link-audit.json + docs/generated/link-audit-dashboard.html
 """
 
+import argparse
 import os
 import re
 import json
 from datetime import datetime, timezone
+from pathlib import Path
 
 import urllib.request
 import urllib.error
@@ -60,9 +62,9 @@ def check(url):
     return "skipped", None
 
 
-def main():
+def main(index_path=None):
     print("ASF Link Checker (real) - Hermes")
-    html = fetch(RAW_INDEX)
+    html = index_path.read_text(encoding="utf-8", errors="replace") if index_path else fetch(RAW_INDEX)
     # Ignora links dentro de comentarios HTML (ex.: form desativado) — nao sao links ativos
     html = re.sub(r"<!--.*?-->", "", html, flags=re.DOTALL)
     hrefs = set(re.findall(r"""href=["']([^"']+)["']""", html)) | set(re.findall(r"""src=["']([^"']+)["']""", html))
@@ -136,4 +138,6 @@ h1{{color:#0E2439}} .link-item{{display:flex;justify-content:space-between;gap:1
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Verifica os links reais da página inicial da ASF.")
+    parser.add_argument("--index", type=Path, help="HTML da revisão auditada; por padrão, consulta main remoto.")
+    main(parser.parse_args().index)
