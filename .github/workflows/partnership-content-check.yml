@@ -5,6 +5,8 @@ on:
       - 'parcerias/**'
       - 'tests/partnerships-en-hub.test.cjs'
       - 'beneficios/index.html'
+      - 'apps/index.html'
+      - 'aprender/como-comecar-a-surfar-mulheres.html'
       - 'tests/surfside-partnership.test.cjs'
       - 'tests/surfmappers-partnership.test.cjs'
       - 'sitemap.xml'
