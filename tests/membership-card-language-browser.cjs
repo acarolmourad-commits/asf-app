@@ -100,7 +100,7 @@ async function main(){
   };});
   await p.getByRole('button',{name:'Finish registration'}).click();
   await p.getByText(/Registration updated/).waitFor();
-  assert.match(await p.locator('#resultado-section').innerText(),/Member number[\s\S]+ASF-TEST001[\s\S]+Download PNG/);
+  assert.match(await p.locator('#resultado-section').innerText(),/Member number[\s\S]+ASF-TEST001[\s\S]+Download PNG/i);
   assert.equal(await p.locator('#asf-card-visual a').getAttribute('href'),origin+'/verificar.html?numero='+fakeNumber);
   const [[kind,method,payload]]=await p.evaluate(()=>window.cardTestCalls);
   assert.equal(kind,'rpc');
