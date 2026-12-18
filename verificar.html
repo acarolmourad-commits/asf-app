@@ -26,10 +26,11 @@
         .status .titulo { font-size: 17px; font-weight: 700; margin: 8px 0 4px; }
         .valida .titulo { color: #1e8449; }
         .invalida .titulo { color: #c0392b; }
-        .pendente .titulo { color: #b7791f; }
-        .status .numero { font-family: monospace; font-size: 16px; font-weight: 700; color: #0E2439; }
+        .pendente .titulo { color: #87520c; }
+        .status .numero { font-family: monospace; font-size: 16px; font-weight: 700; color: #0E2439; overflow-wrap: anywhere; }
         .status .detalhe { font-size: 13px; color: #555; margin-top: 4px; }
-        .nota { font-size: 12px; color: #888; line-height: 1.5; }
+        .nota { font-size: 12px; color: #555; line-height: 1.5; }
+        .card .asf-standard-language { margin: 0 auto 16px; }
         a.voltar { display: inline-block; margin-top: 20px; color: #00A8CC; text-decoration: none; font-size: 14px; font-weight: 600; }
     </style>
     <link rel="stylesheet" href="/asf-standard.css?v=20261209">
@@ -37,12 +38,16 @@
 </head>
 <body class="asf-standard" data-asf-layout="utility" data-asf-theme="20261209" data-asf-app="hub">
     <div class="card">
-        <div class="logo">🏄‍♀️</div>
-        <h1>Verificação de Carteirinha</h1>
-        <p class="sub">ASF — Associação de Surf Feminino</p>
-        <div id="resultado"></div>
-        <p class="nota">Parceiro: confira se o número exibido no app da associada é idêntico ao verificado aqui. Em caso de dúvida, fale com a ASF.</p>
-        <a class="voltar" href="index.html">↖ Voltar para o app</a>
+        <div class="logo" aria-hidden="true">🏄‍♀️</div>
+        <h1 id="verifier-title">Verificação de Carteirinha</h1>
+        <p class="sub" id="verifier-subtitle">ASF — Associação de Surf Feminino</p>
+        <nav class="asf-standard-language" id="verifier-languages" aria-label="Idioma" hidden>
+            <a id="verifier-lang-pt" hreflang="pt-BR" lang="pt-BR" aria-current="page">Português</a>
+            <a id="verifier-lang-en" hreflang="en" lang="en">English</a>
+        </nav>
+        <div id="resultado" role="status" aria-live="polite" aria-atomic="true"></div>
+        <p class="nota" id="verifier-note">Parceiro: confira se o número exibido no app da associada é idêntico ao verificado aqui. Em caso de dúvida, fale com a ASF.</p>
+        <a class="voltar" id="verifier-back" href="index.html">↖ Voltar para o app</a>
     </div>
     <script>
         /* ─── Registro central (Supabase) — chave publishable (pública por design).
@@ -56,15 +61,76 @@
         const formatoOk = /^ASF-[A-Z0-9]{6,12}$/.test(numero);
         const numSeguro = numero.replace(/[<>&]/g, '');
 
-        function bloco(cls, icone, titulo, detalhe) {
-            el.innerHTML =
-                '<div class="status ' + cls + '">' +
-                '<div class="icone">' + icone + '</div>' +
-                '<p class="titulo">' + titulo + '</p>' +
-                '<p class="numero">' + (numSeguro || 'Nenhum número informado') + '</p>' +
-                (detalhe ? '<p class="detalhe">' + detalhe + '</p>' : '') +
-                '</div>';
-        }
+        const messages = {
+            'pt-BR': {
+                pageTitle: 'Verificar Carteirinha — ASF',
+                title: 'Verificação de Carteirinha',
+                subtitle: 'ASF — Associação de Surf Feminino',
+                language: 'Idioma',
+                note: 'Parceiro: confira se o número exibido no app da associada é idêntico ao verificado aqui. Em caso de dúvida, fale com a ASF.',
+                back: '↖ Voltar para o app',
+                backHref: 'index.html',
+                noNumber: 'Nenhum número informado',
+                offlineTitle: 'Não foi possível confirmar online',
+                offlineDetail: 'O número tem formato compatível, mas a situação oficial não foi confirmada. Não considere a carteirinha válida até a consulta central responder.',
+                formatTitle: 'Carteirinha não reconhecida',
+                formatDetail: 'Este número não segue o padrão oficial ASF.',
+                notFoundTitle: 'Carteirinha não encontrada',
+                notFoundDetail: 'Este número não consta no registro oficial ASF. Peça para a associada abrir a carteirinha no app e apresentar o QR novamente.',
+                validTitle: 'Carteirinha válida',
+                expiredTitle: 'Carteirinha expirada',
+                inactiveTitle: 'Carteirinha inativa',
+                level: 'Nível: ',
+                validUntil: 'Válida até ',
+                validNote: '. A situação foi confirmada pelo registro central ASF.',
+                endedOn: 'Validade encerrada em ',
+                endedNote: '. A associada precisa renovar no app.',
+                inactiveDate: 'Data de vencimento registrada: ',
+                inactiveNote: '. Fale com a ASF para esclarecer a situação.',
+            },
+            en: {
+                pageTitle: 'Verify a Membership Card — ASF',
+                title: 'Membership Card Verification',
+                subtitle: 'ASF — Women’s Surfing Association',
+                language: 'Language',
+                note: 'Partners: check that the number shown in the member’s app matches the number verified here. Contact ASF if you are unsure.',
+                back: '↖ Back to the ASF app',
+                backHref: 'index.html?lang=en',
+                noNumber: 'No card number provided',
+                offlineTitle: 'Unable to verify online',
+                offlineDetail: 'This number matches the expected format, but the official status could not be confirmed. Do not accept the card as valid until the central registry responds.',
+                formatTitle: 'Membership card not recognized',
+                formatDetail: 'This number does not follow the official ASF format.',
+                notFoundTitle: 'Membership card not found',
+                notFoundDetail: 'This number is not in the official ASF registry. Ask the member to open their card in the app and show the QR code again.',
+                validTitle: 'Valid membership card',
+                expiredTitle: 'Expired membership card',
+                inactiveTitle: 'Inactive membership card',
+                level: 'Level: ',
+                validUntil: 'Valid until ',
+                validNote: ' (DD/MM/YYYY). The ASF central registry confirmed this status.',
+                endedOn: 'Validity ended on ',
+                endedNote: ' (DD/MM/YYYY). The member needs to renew in the app.',
+                inactiveDate: 'Recorded expiry date: ',
+                inactiveNote: ' (DD/MM/YYYY). Contact ASF to clarify the card’s status.',
+            },
+        };
+
+        // Stored level values stay unchanged. Translate only the three official
+        // values used by the card UI; older or unknown labels are shown verbatim.
+        const englishLevels = new Map([
+            ['Iniciante', 'Beginner'],
+            ['Intermediária', 'Intermediate'],
+            ['Avançada', 'Advanced'],
+        ]);
+
+        const languageNav = document.getElementById('verifier-languages');
+        const languageLinks = {
+            'pt-BR': document.getElementById('verifier-lang-pt'),
+            en: document.getElementById('verifier-lang-en'),
+        };
+        let language = /^en(?:-|$)/i.test(params.get('lang') || '') ? 'en' : 'pt-BR';
+        let state;
 
         function escapeHtml(value) {
             return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
@@ -72,14 +138,96 @@
             })[c]);
         }
 
-        function offline() {
-            if (formatoOk) {
-                bloco('pendente', '⏳', 'Não foi possível confirmar online',
-                      'O número tem formato compatível, mas a situação oficial não foi confirmada. Não considere a carteirinha válida até a consulta central responder.');
+        function bloco(cls, icone, titulo, detalhe, semNumero) {
+            el.innerHTML =
+                '<div class="status ' + cls + '">' +
+                '<div class="icone" aria-hidden="true">' + icone + '</div>' +
+                '<p class="titulo">' + titulo + '</p>' +
+                '<p class="numero">' + (numSeguro || semNumero) + '</p>' +
+                (detalhe ? '<p class="detalhe">' + detalhe + '</p>' : '') +
+                '</div>';
+        }
+
+        function renderStatus() {
+            if (!state) return;
+            const copy = messages[language];
+            if (state.kind === 'offline') {
+                bloco('pendente', '⏳', copy.offlineTitle, copy.offlineDetail, copy.noNumber);
+            } else if (state.kind === 'format') {
+                bloco('invalida', '⚠️', copy.formatTitle, copy.formatDetail, copy.noNumber);
+            } else if (state.kind === 'notFound') {
+                bloco('invalida', '⚠️', copy.notFoundTitle, copy.notFoundDetail, copy.noNumber);
             } else {
-                bloco('invalida', '⚠️', 'Carteirinha não reconhecida',
-                      'Este número não segue o padrão oficial ASF.');
+                const c = state.row;
+                const date = escapeHtml(String(c.validade).split('-').reverse().join('/'));
+                if (state.kind === 'valid') {
+                    const displayedLevel = language === 'en' && englishLevels.has(c.nivel)
+                        ? escapeHtml(englishLevels.get(c.nivel))
+                        : escapeHtml(c.nivel);
+                    bloco('valida', '✅', copy.validTitle,
+                          (c.nivel ? copy.level + displayedLevel + ' · ' : '') +
+                          copy.validUntil + date + copy.validNote, copy.noNumber);
+                } else if (state.kind === 'expired') {
+                    bloco('invalida', '🔴', copy.expiredTitle,
+                          copy.endedOn + date + copy.endedNote, copy.noNumber);
+                } else {
+                    bloco('invalida', '🔴', copy.inactiveTitle,
+                          copy.inactiveDate + date + copy.inactiveNote, copy.noNumber);
+                }
             }
+        }
+
+        function showStatus(kind, row) {
+            state = { kind, row };
+            renderStatus();
+        }
+
+        function localizedUrl(targetLanguage) {
+            const url = new URL(location.href);
+            if (targetLanguage !== language) url.searchParams.set('lang', targetLanguage);
+            return url.pathname + url.search + url.hash;
+        }
+
+        function renderLanguage() {
+            const copy = messages[language];
+            document.documentElement.lang = language;
+            document.title = copy.pageTitle;
+            document.getElementById('verifier-title').textContent = copy.title;
+            document.getElementById('verifier-subtitle').textContent = copy.subtitle;
+            document.getElementById('verifier-note').textContent = copy.note;
+            const back = document.getElementById('verifier-back');
+            back.textContent = copy.back;
+            back.setAttribute('href', copy.backHref);
+            languageNav.setAttribute('aria-label', copy.language);
+            for (const [key, link] of Object.entries(languageLinks)) {
+                link.setAttribute('href', localizedUrl(key));
+                if (key === language) link.setAttribute('aria-current', 'page');
+                else link.removeAttribute('aria-current');
+            }
+            languageNav.hidden = false;
+            renderStatus();
+            window.dispatchEvent(new Event('asf:languagechange'));
+        }
+
+        for (const [key, link] of Object.entries(languageLinks)) {
+            link.addEventListener('click', event => {
+                if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                // Keep native same-page URLs as a fallback. In-place switches rerender
+                // only the result already shown, without an additional registry request.
+                try {
+                    history.replaceState(history.state, '', localizedUrl(key));
+                } catch (error) {
+                    return;
+                }
+                event.preventDefault();
+                language = key;
+                renderLanguage();
+            });
+        }
+        renderLanguage();
+
+        function offline() {
+            showStatus(formatoOk ? 'offline' : 'format');
         }
 
         (async function () {
@@ -99,17 +247,11 @@
                 const rows = await r.json();
                 const c = rows && rows[0];
                 if (!c) {
-                    bloco('invalida', '⚠️', 'Carteirinha não encontrada',
-                          'Este número não consta no registro oficial ASF. Peça para a associada abrir a carteirinha no app e apresentar o QR novamente.');
+                    showStatus('notFound');
                 } else if (c.valida) {
-                    bloco('valida', '✅', 'Carteirinha válida',
-                          (c.nivel ? 'Nível: ' + escapeHtml(c.nivel) + ' · ' : '') +
-                          'Válida até ' + escapeHtml(String(c.validade).split('-').reverse().join('/')) +
-                          '. A situação foi confirmada pelo registro central ASF.');
+                    showStatus('valid', c);
                 } else {
-                    bloco('invalida', '🔴', c.ativo ? 'Carteirinha expirada' : 'Carteirinha inativa',
-                          'Validade encerrada em ' + escapeHtml(String(c.validade).split('-').reverse().join('/')) +
-                          '. A associada precisa renovar no app.');
+                    showStatus(c.ativo ? 'expired' : 'inactive', c);
                 }
             } catch (e) { offline(); }
         })();
