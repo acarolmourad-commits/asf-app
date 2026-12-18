@@ -53,6 +53,55 @@ async function checkGearReturn(page,base,language){
     assert.equal(await page.getByRole('heading',{name:'Conferência de devolução do equipamento',exact:true}).isVisible(),true);
   }
 }
+async function checkJournalEntryLinks(browser,base,width){
+  const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+  const journalOrigin='https://diario.asf.surf';
+  const observed=[];
+  await context.route('**/*',route=>{
+    const request=route.request(),url=new URL(request.url());
+    if(url.origin===base)return route.continue();
+    if(url.origin!==journalOrigin||!request.isNavigationRequest())return route.abort();
+    observed.push([request.method(),url.pathname,url.search,request.postData()]);
+    return route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8"><h1>Offline journal destination fixture</h1>'});
+  });
+  const page=await context.newPage();
+  try {
+    await page.goto(base+'/guia-apps.html?lang=en');
+    for(const language of ['en','pt-BR']){
+      const english=language==='en';
+      await page.getByRole('button',{name:english?'English':'Português',exact:true}).click();
+      const guide=base+'/guia-apps.html?lang='+language;
+      const journal=journalOrigin+'/'+(english?'?lang=en':'');
+      const searchName=english?'Name or activity':'Nome ou atividade';
+      for(const id of ['catalog-surf-journal','quickstart-surf-journal']){
+        await page.locator('html[lang="'+language+'"]').waitFor({state:'attached'});
+        const search=page.getByRole('searchbox',{name:searchName,exact:true});
+        const link=page.locator('#'+id);
+        if(id==='catalog-surf-journal'){
+          await search.fill(english?'journal':'diario');
+          assert.equal(await page.locator('.cat .app:visible').count(),1,'Journal remains searchable in both languages');
+          assert.match(await link.innerText(),english?/Journal/:/Diário/);
+        }else{
+          assert.equal(await page.locator('.cat #quickstart-surf-journal').count(),0);
+          assert.equal(await link.locator('b').innerText(),english?'3️⃣ Surf Journal':'3️⃣ Diário');
+          assert.doesNotMatch(await link.innerText(),/\bXP\b/);
+        }
+        assert.equal(await link.getAttribute('href'),journal);
+        assert.equal(await link.getAttribute('target'),null);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        await link.press('Shift+Tab');
+        await page.keyboard.press('Tab');
+        assert.ok(await link.evaluate(a=>a===document.activeElement&&a.matches(':focus-visible')));
+        await Promise.all([page.waitForURL(journal),page.keyboard.press('Enter')]);
+        await page.getByRole('heading',{name:'Offline journal destination fixture',exact:true}).waitFor();
+        await page.goto(guide);
+      }
+    }
+    assert.deepEqual(observed,[['GET','/','?lang=en',null],['GET','/','?lang=en',null],['GET','/','',null],['GET','/','',null]]);
+  } finally {
+    await context.close();
+  }
+}
 async function checkBenefitsCardRoute(page,base,language){
   const english=language==='en';
   const href=(english?'/beneficios/en/':'/beneficios/')+'#usar-carteirinha';
@@ -209,4 +258,4 @@ async function checkPackingJourney(page,base,language){
   // Restore the caller's language preference before assertions on links without a query.
   await page.getByRole('button',{name:english?'English':'Português',exact:true}).click();
 }
-(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;let browser;try{browser=await chromium.launch({headless:true,...(process.env.ASF_CHROMIUM_PATH?{executablePath:process.env.ASF_CHROMIUM_PATH}:{})});for(const width of [360,1365]){const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});await ctx.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin===base)return r.continue();if(u.hostname==='acarolmourad-commits.github.io'&&u.pathname.startsWith('/asf-app/')){const p=path.join(root,u.pathname.replace('/asf-app/',''));if(fs.existsSync(p)&&fs.statSync(p).isFile())return r.fulfill({path:p,contentType:p.endsWith('.js')?'text/javascript':undefined});}return r.abort();});const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/guia-apps.html');await page.locator('#chips-cat .chip').first().waitFor();await page.locator('#asf-language-control').waitFor();const input=page.getByRole('searchbox',{name:'Nome ou atividade',exact:true});assert.equal(await page.locator('.cat .app:visible').count(),50);await input.fill('previsao');assert.ok(await page.locator('.cat .app:visible').count()>0);const unaccented=await page.locator('#cont').textContent();await input.fill('previsão');assert.equal(await page.locator('#cont').textContent(),unaccented);await page.locator('#chips-cat').getByRole('button',{name:/Treino/}).click();await page.locator('#sem-resultados').waitFor({state:'visible'});assert.equal(await page.locator('#cont').textContent(),'0');await page.getByRole('button',{name:'Limpar busca e categoria',exact:true}).click();assert.equal(await input.inputValue(),'');assert.equal(await input.evaluate(e=>e===document.activeElement),true);assert.equal(await page.locator('.cat .app:visible').count(),50);assert.equal(await page.locator('#chips-cat button[aria-pressed=true]').textContent(),'Todas');assert.equal(await page.locator('#sem-resultados').isVisible(),false);await input.fill('zzzzzzz');assert.equal(await page.locator('#sem-resultados').isVisible(),true);await page.locator('#limpar-busca').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('.cat .app:visible').count(),50);await page.getByRole('button',{name:'English',exact:true}).click();await page.getByRole('searchbox',{name:'Name or activity',exact:true}).fill('zzzzzzz');assert.match(await page.locator('#sem-resultados').textContent(),/^No apps match/);await page.getByRole('button',{name:'Clear search and category',exact:true}).click();assert.equal(await page.locator('.cat .app:visible').count(),50);await page.getByRole('button',{name:'Português',exact:true}).click();assert.equal(await page.getByRole('searchbox',{name:'Nome ou atividade',exact:true}).count(),1);await page.locator('#buscar-apps').scrollIntoViewIfNeeded();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow');await page.screenshot({path:path.join(output,'guide-'+width+'.png')});await checkPackingJourney(page,base,'pt');await checkBenefitsCardRoute(page,base,'pt');await checkNetworkHighlights(page,base,'pt');await checkGearReturn(page,base,'pt');await page.goto(base+'/guia-apps.html#rotas-aprender');await page.getByRole('button',{name:'English',exact:true}).click();assert.equal(await page.locator('.cat .app:visible').count(),50);await checkPackingJourney(page,base,'en');await checkBenefitsCardRoute(page,base,'en');await checkNetworkHighlights(page,base,'en');await checkGearReturn(page,base,'en');await checkBenefitsWithoutJavascript(browser,base,width);await checkEnglishBenefitsWhenStorageIsBlocked(browser,base,width);await checkPartnershipsWithoutJavascript(browser,base,width);assert.deepEqual(errors,[]);console.log(JSON.stringify({width,catalog:50,accentSearch:true,combinedFilters:true,emptyState:true,keyboardReset:true,english:true,gearReturnBothLanguages:true,networkHighlightsBothLanguages:true,packingJourneyBothLanguages:true,errors}));await ctx.close();}}finally{await browser?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;let browser;try{browser=await chromium.launch({headless:true,...(process.env.ASF_CHROMIUM_PATH?{executablePath:process.env.ASF_CHROMIUM_PATH}:{})});for(const width of [360,1365]){const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});await ctx.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin===base)return r.continue();if(u.hostname==='acarolmourad-commits.github.io'&&u.pathname.startsWith('/asf-app/')){const p=path.join(root,u.pathname.replace('/asf-app/',''));if(fs.existsSync(p)&&fs.statSync(p).isFile())return r.fulfill({path:p,contentType:p.endsWith('.js')?'text/javascript':undefined});}return r.abort();});const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/guia-apps.html');await page.locator('#chips-cat .chip').first().waitFor();await page.locator('#asf-language-control').waitFor();const input=page.getByRole('searchbox',{name:'Nome ou atividade',exact:true});assert.equal(await page.locator('.cat .app:visible').count(),50);await input.fill('previsao');assert.ok(await page.locator('.cat .app:visible').count()>0);const unaccented=await page.locator('#cont').textContent();await input.fill('previsão');assert.equal(await page.locator('#cont').textContent(),unaccented);await page.locator('#chips-cat').getByRole('button',{name:/Treino/}).click();await page.locator('#sem-resultados').waitFor({state:'visible'});assert.equal(await page.locator('#cont').textContent(),'0');await page.getByRole('button',{name:'Limpar busca e categoria',exact:true}).click();assert.equal(await input.inputValue(),'');assert.equal(await input.evaluate(e=>e===document.activeElement),true);assert.equal(await page.locator('.cat .app:visible').count(),50);assert.equal(await page.locator('#chips-cat button[aria-pressed=true]').textContent(),'Todas');assert.equal(await page.locator('#sem-resultados').isVisible(),false);await input.fill('zzzzzzz');assert.equal(await page.locator('#sem-resultados').isVisible(),true);await page.locator('#limpar-busca').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('.cat .app:visible').count(),50);await page.getByRole('button',{name:'English',exact:true}).click();await page.getByRole('searchbox',{name:'Name or activity',exact:true}).fill('zzzzzzz');assert.match(await page.locator('#sem-resultados').textContent(),/^No apps match/);await page.getByRole('button',{name:'Clear search and category',exact:true}).click();assert.equal(await page.locator('.cat .app:visible').count(),50);await page.getByRole('button',{name:'Português',exact:true}).click();assert.equal(await page.getByRole('searchbox',{name:'Nome ou atividade',exact:true}).count(),1);await page.locator('#buscar-apps').scrollIntoViewIfNeeded();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow');await page.screenshot({path:path.join(output,'guide-'+width+'.png')});await checkPackingJourney(page,base,'pt');await checkBenefitsCardRoute(page,base,'pt');await checkNetworkHighlights(page,base,'pt');await checkGearReturn(page,base,'pt');await page.goto(base+'/guia-apps.html#rotas-aprender');await page.getByRole('button',{name:'English',exact:true}).click();assert.equal(await page.locator('.cat .app:visible').count(),50);await checkPackingJourney(page,base,'en');await checkBenefitsCardRoute(page,base,'en');await checkNetworkHighlights(page,base,'en');await checkGearReturn(page,base,'en');await checkBenefitsWithoutJavascript(browser,base,width);await checkEnglishBenefitsWhenStorageIsBlocked(browser,base,width);await checkPartnershipsWithoutJavascript(browser,base,width);await checkJournalEntryLinks(browser,base,width);assert.deepEqual(errors,[]);console.log(JSON.stringify({width,catalog:50,accentSearch:true,combinedFilters:true,emptyState:true,keyboardReset:true,english:true,gearReturnBothLanguages:true,networkHighlightsBothLanguages:true,packingJourneyBothLanguages:true,journalCatalogAndQuickStartBothLanguages:true,errors}));await ctx.close();}}finally{await browser?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1});
