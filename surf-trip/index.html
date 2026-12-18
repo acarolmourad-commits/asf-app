@@ -31,6 +31,10 @@
     .check{min-height:44px}
     .check input{width:1.15rem;height:1.15rem;flex-shrink:0}
     #checklist progress:not([hidden]){display:block;width:100%;height:.65rem;accent-color:#116244}
+    #primeira-surf-trip-sozinha{margin:1rem 0;padding:.85rem 1rem;border-inline-start:3px solid #116244;background:#f3faf6;border-radius:.4rem;scroll-margin-top:1rem}
+    #primeira-surf-trip-sozinha h3{font-size:1rem;margin:0 0 .45rem}
+    #primeira-surf-trip-sozinha ul{padding-inline-start:1.25rem;margin:.5rem 0 0}
+    #primeira-surf-trip-sozinha li+li{margin-top:.35rem}
     .dest{background:#F8F9FA;border-radius:12px;padding:14px;margin-bottom:10px}
     .dest b{color:#00A8CC}
     .links{display:grid;gap:10px;margin-top:8px}
@@ -99,6 +103,25 @@
   <section class="card" id="checklist" aria-labelledby="titulo-checklist">
     <h2 id="titulo-checklist">Lista de viagem</h2>
     <p class="planner-note">Comece pelo equipamento que vai usar. Para escolher o que levar para a areia, consulte a <a href="https://mala.asf.surf/">ASF Mala</a>. Antes de sair, anote o horário e o ponto de encontro na <a href="../guias/boletim-das-ondas/#ficha">ficha do boletim</a>.</p>
+    <section id="primeira-surf-trip-sozinha" class="planner-note" data-i18n-skip>
+      <h3><span class="trip-return-pt" lang="pt-BR">Primeira surf trip sozinha</span><span class="trip-return-en" lang="en">Your first solo surf trip</span></h3>
+      <div class="trip-return-pt" lang="pt-BR">
+        <p>Você pode viajar sozinha e surfar com uma turma. Antes de pagar, confirme estes três pontos com a escola ou o surf camp:</p>
+        <ul>
+          <li><strong>Turma por nível:</strong> conte se é sua primeira aula ou o que você já pratica. Pergunte como formam as turmas e se aceitam inscrição individual.</li>
+          <li><strong>Equipamento:</strong> confirme se prancha, leash e roupa de neoprene estão incluídos, se há tamanho adequado e se algo é cobrado à parte.</li>
+          <li><strong>Reserva e remarcação:</strong> peça por escrito o ponto de encontro, o horário e o que acontece se não houver turma mínima ou se a escola mudar a aula por causa das condições do mar. Confira as regras de remarcação, crédito e reembolso.</li>
+        </ul>
+      </div>
+      <div class="trip-return-en" lang="en">
+        <p>You can travel solo and surf with a group. Before you pay, check these three things with the surf school or camp:</p>
+        <ul>
+          <li><strong>Groups by skill level:</strong> say if it’s your first lesson or what you’ve already practised. Ask how groups are formed and whether you can book on your own.</li>
+          <li><strong>Equipment:</strong> check whether a board, leash and wetsuit are included, what sizes are available and whether anything costs extra.</li>
+          <li><strong>Booking and rescheduling:</strong> get the meeting point and start time in writing. Ask what happens if there aren’t enough participants or sea conditions change the lesson, and check the rescheduling, credit and refund terms.</li>
+        </ul>
+      </div>
+    </section>
     <p class="planner-note" id="devolucao-apos-viagem" data-i18n-skip><span class="trip-return-pt" lang="pt-BR">Vai usar prancha ou acessórios emprestados ou alugados? Antes de reservar, confirme quem pode usar o equipamento, quais itens estão incluídos e onde e quando retirá-lo e devolvê-lo. Confira separadamente o que a hospedagem, a aula ou o aluguel incluem. No fim da viagem, use a <a href="../devolucao-equipamento/">conferência de devolução do equipamento</a> como lembrete. Confirme a entrega com quem forneceu o material.</span><span class="trip-return-en" lang="en">Borrowing or renting a board or accessories? Before booking, check who can use the gear, what is included, and where and when to pick it up and return it. Check separately what is included with your accommodation, lesson, or rental. Use the <a href="../devolucao-equipamento/#english">surf gear return checklist</a> as a reminder at the end of the trip. Confirm the return with the person or shop that provided the gear.</span></p>
     <div id="checks">
       <label class="check"><input type="checkbox" value="0"><span>Prancha, leash e parafina</span></label>
