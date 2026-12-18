@@ -28,3 +28,17 @@ test('culture renders native accessible details with sources, no fabricated triv
  assert.ok(!container.innerHTML.includes('**'));
  assert.ok(!source.includes('Maggie Walker'));
 });
+test('beginner beaches guide points to the real forecast without promising safe conditions', () => {
+ const slug = 'melhores-praias-iniciantes-litoral-norte-sp.html';
+ const guide = fs.readFileSync(path.join(root,'praias',slug),'utf8');
+ assert.ok(guide.includes('href="https://previsao.asf.surf/"'));
+ assert.ok(guide.includes('href="/aprender/como-comecar-a-surfar-mulheres.html#acesso-aula"'));
+ assert.ok(guide.includes('href="#antes-de-entrar"'));
+ assert.ok(guide.includes('id="antes-de-entrar" tabindex="-1"'));
+ assert.ok(guide.includes('Não escolha a foz como local de aula'));
+ assert.ok(guide.includes('Não troque de praia para tentar entrar por conta própria.'));
+ assert.ok(!/0[.,]5\s?m|ondas suaves|onde começar com segurança/i.test(guide));
+ for (const parent of ['praias/index.html','aprender/index.html']) {
+  assert.ok(fs.readFileSync(path.join(root,parent),'utf8').includes(slug),parent);
+ }
+});
