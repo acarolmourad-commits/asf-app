@@ -12,6 +12,8 @@ const en = pt + 'en/';
 const hash = '#ficha';
 const forecastPt = '/guias/previsao-de-ondas/';
 const forecastEn = forecastPt+'en/';
+const termsPt = '/guias/surf-forecast/';
+const termsEn = termsPt+'en/';
 const diary = '/diario/?lang=en#da-ficha';
 const clipboardKey = 'asf-ficha-para-diario';
 const journalKey = 'asf-diario-surf';
@@ -83,7 +85,9 @@ async function verifyForecast(page) {
   };
   await assertForecast('en',forecastEn);
   assert.match(await page.locator('main .notice').innerText(),/official advisories.*stay out of the water/);
-  assert.equal(await page.getByRole('link',{name:'surf forecast terms guide (Portuguese)',exact:true}).getAttribute('hreflang'),'pt-BR');
+  const terms = page.getByRole('link',{name:'surf forecast terms guide (EN/PT)',exact:true});
+  assert.equal(await terms.getAttribute('hreflang'),'en');
+  assert.equal(await terms.getAttribute('href'),termsEn);
   for(const name of ['ASF Map (Portuguese)','ASF Reading the Sea (Portuguese)','ASF Surf Safety (Portuguese)']) {
     assert.equal(await page.getByRole('link',{name,exact:true}).getAttribute('hreflang'),'pt-BR');
   }
@@ -94,6 +98,39 @@ async function verifyForecast(page) {
   await keyboardLink(page,languageMenu.getByRole('link',{name:'English',exact:true}),forecastEn);
   await assertForecast('en',forecastEn);
   await keyboardLink(page,page.getByRole('link',{name:'surf session worksheet',exact:true}),en+hash);
+  await assertWorksheet(page,'en');
+}
+async function verifyTerms(page) {
+  assert.equal((await page.goto(origin+en)).status(),200);
+  assert.equal(await page.locator('a[href="'+termsEn+'"][hreflang="en"]').count(),2);
+  await keyboardLink(page,page.getByRole('link',{name:'Surf forecast terms (EN/PT)',exact:true}),termsEn);
+  const check=async(lang,route)=>{
+    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),site+route);
+    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'),site+route);
+    for(const [locale,target] of [['en',termsEn],['pt-BR',termsPt],['x-default',termsPt]]){
+      assert.equal(await page.locator('link[hreflang="'+locale+'"]').getAttribute('href'),site+target);
+    }
+    assert.equal(await page.locator('main table tr').count(),7);
+    assert.equal(await page.locator('main article h3').count(),3);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  };
+  await check('en',termsEn);
+  assert.deepEqual(await page.locator('main table td[lang="pt-BR"]').allTextContents(),
+    ['Altura da ondulação','Período','Direção do swell','Vento','Maré','Temperatura da água']);
+  assert.match(await page.locator('main .notice').innerText(),/model estimates, not guarantees.*official advisories/);
+  for(const label of ['ASF Glossary (Portuguese)','ASF Weather (Portuguese)','ASF Reading the Sea (Portuguese)']){
+    assert.equal(await page.getByRole('link',{name:label,exact:true}).getAttribute('hreflang'),'pt-BR');
+  }
+  await keyboardLink(page,page.locator('.asf-standard-language').getByRole('link',{name:'Português',exact:true}),termsPt);
+  await check('pt-BR',termsPt);
+  assert.match(await page.locator('main .notice').innerText(),/modelo, não garantia.*avisos oficiais/);
+  await keyboardLink(page,page.locator('.asf-standard-language').getByRole('link',{name:'English',exact:true}),termsEn);
+  await check('en',termsEn);
+  await keyboardLink(page,page.locator('main').getByRole('link',{name:'wave forecast guide',exact:true}),forecastEn);
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  await keyboardLink(page,page.getByRole('link',{name:'surf forecast terms guide (EN/PT)',exact:true}),termsEn);
+  await keyboardLink(page,page.getByRole('link',{name:'Surf session worksheet',exact:true}),en+hash);
   await assertWorksheet(page,'en');
 }
 async function verifyTransfer(browser) {
@@ -149,7 +186,7 @@ async function verifyTransfer(browser) {
 (async () => {
   for (const sitemap of ['sitemap.xml','sitemap-rede.xml']) {
     const s = fs.readFileSync(path.join(root,sitemap),'utf8');
-    for (const route of [pt,en,forecastPt,forecastEn]) assert.equal(s.split('<loc>'+site+route+'</loc>').length,2);
+    for (const route of [pt,en,forecastPt,forecastEn,termsPt,termsEn]) assert.equal(s.split('<loc>'+site+route+'</loc>').length,2);
   }
   const browser = await chromium.launch({headless:true});
   try {
@@ -178,8 +215,9 @@ async function verifyTransfer(browser) {
           }
         }
         await verifyForecast(page);
+        await verifyTerms(page);
         assert.deepEqual(ctx.noWrites,[]);
-        console.log('PASS bilingual worksheet and forecast guide: keyboard, layout, metadata and safety labels at',width,'px; JS',js);
+        console.log('PASS bilingual worksheet, forecast guide and terms: keyboard, layout, metadata and safety labels at',width,'px; JS',js);
       } finally { await ctx.close(); }
     }
     await verifyTransfer(browser);
