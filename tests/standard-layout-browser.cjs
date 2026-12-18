@@ -134,7 +134,7 @@ const representativeRepos = new Set(['asf-praias','asf-atlas','asf-volume','asf-
 // These four editorial pages have an existing no-script publishing contract.
 // The exception is a fixed list, never a general opt-out supplied by page markup.
 const staticPages = new Set(['asf-app:parcerias/lapoint/index.html','asf-app:parcerias/lapoint/en/index.html','asf-app:parcerias/surfmappers/index.html','asf-app:parcerias/surfside-maresias/index.html']);
-const documentsAt320 = new Set(['asf-app:praias/melhores-praias-iniciantes-litoral-norte-sp.html','asf-app:parcerias/villa-blu/index.html','asf-patrocinio:media-kit.html']);
+const documentsAt320 = new Set(['asf-app:praias/melhores-praias-iniciantes-litoral-norte-sp.html','asf-app:praias/learn-to-surf-north-coast-sp.html','asf-app:parcerias/villa-blu/index.html','asf-patrocinio:media-kit.html']);
 const captureCases = new Set(['asf-app:index.html:1280','asf-app:parcerias/imagine-surf-school/index.html:1280','asf-praias:index.html:390','asf-volume:index.html:390','asf-atlas:index.html:390','asf-respira:index.html:390','asf-treino:index.html:390','asf-bemestar:index.html:1280']);
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'};
 const report = {version:expectedVersion,createdAt:new Date().toISOString(),isolated:true,externalRequestsAllowed:false,pages:[],functions:[],preexisting:[],failures:[],skipped:[],screenshots:[]};
