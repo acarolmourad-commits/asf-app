@@ -5,6 +5,7 @@ on:
       - '**/*.html'
       - 'js/entry-translations.js'
       - 'tests/guide-search-browser.cjs'
+      - 'tests/surf-trip-guide-language-browser.cjs'
       - 'tests/membership-card-language-browser.cjs'
       - 'assets/js/card-language.js'
       - 'carteirinha.js'
@@ -49,6 +50,8 @@ jobs:
         run: NODE_PATH="$RUNNER_TEMP/asf-navigation/node_modules" node tests/guide-search-browser.cjs
       - name: Verify bilingual membership card issue and recovery with synthetic auth
         run: NODE_PATH="$RUNNER_TEMP/asf-navigation/node_modules" node tests/membership-card-language-browser.cjs
+      - name: Verify the bilingual surf-trip guide from the planner and without JavaScript
+        run: NODE_PATH="$RUNNER_TEMP/asf-navigation/node_modules" node tests/surf-trip-guide-language-browser.cjs
       - name: Prepare the reviewed immutable satellite sources
         env:
           ASF_REPOS_ROOT: ${{ runner.temp }}/asf-layout-sources
