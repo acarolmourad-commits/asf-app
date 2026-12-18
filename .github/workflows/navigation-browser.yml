@@ -5,6 +5,9 @@ on:
       - '**/*.html'
       - 'js/entry-translations.js'
       - 'tests/guide-search-browser.cjs'
+      - 'tests/membership-card-language-browser.cjs'
+      - 'assets/js/card-language.js'
+      - 'carteirinha.js'
       - 'asf-navigation-a11y.*'
       - 'asf-ux.*'
       - 'asf-bottomnav.js'
@@ -44,6 +47,8 @@ jobs:
         run: NODE_PATH="$RUNNER_TEMP/asf-navigation/node_modules" node tests/navigation-browser.cjs
       - name: Verify app search and accessible recovery in Portuguese and English
         run: NODE_PATH="$RUNNER_TEMP/asf-navigation/node_modules" node tests/guide-search-browser.cjs
+      - name: Verify bilingual membership card issue and recovery with synthetic auth
+        run: NODE_PATH="$RUNNER_TEMP/asf-navigation/node_modules" node tests/membership-card-language-browser.cjs
       - name: Prepare the reviewed immutable satellite sources
         env:
           ASF_REPOS_ROOT: ${{ runner.temp }}/asf-layout-sources

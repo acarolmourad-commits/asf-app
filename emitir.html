@@ -12,61 +12,69 @@
 @media(max-width:800px){.layout{grid-template-columns:1fr;gap:24px}.intro-panel{position:static}.mini-card{display:none}.benefits{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.benefits li{grid-template-columns:1fr}.intro-panel h2{font-size:20px}.intro-note{margin-bottom:0}.hero{padding:32px 0 26px}}
 @media(max-width:480px){.page-header,main,footer{padding-left:16px;padding-right:16px}.topbar{padding:16px 0}.brand small{max-width:140px;font-size:10px}.brand img{width:42px;height:42px}.brand strong{font-size:18px}.back-link{padding:9px 11px;font-size:11px}.card{padding:22px 18px;border-radius:20px}.hero p{font-size:14px}.steps{gap:12px;font-size:11px}.intro-panel{padding:22px;border-radius:20px}.benefits{grid-template-columns:1fr;gap:14px}.benefits li{grid-template-columns:30px 1fr}.intro-panel>p{margin-bottom:18px}.row{grid-template-columns:1fr;gap:0}.consent{padding:13px;font-size:11px}#resultado-section{padding:18px}.hint{font-size:11px}.form-caption{margin-bottom:18px}.btn{font-size:13px}#carteirinha-content .btn{padding:10px 8px;font-size:12px!important}#carteirinha-content #asf-card-visual{padding:18px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+#asf-card-language{margin-top:.75rem}#asf-card-language a{display:inline-block;margin-right:.4rem;padding:.48rem .72rem}#asf-card-language a[aria-current]{font-weight:700;text-decoration:underline}
 </style>
 <link rel="stylesheet" href="/asf-standard.css?v=20261209">
+<script src="/assets/js/card-language.js?v=20261218"></script>
 <script src="/asf-standard.js?v=20261209" defer></script>
 </head>
 <body class="asf-standard" data-asf-layout="utility" data-asf-theme="20261209" data-asf-app="hub">
 <header class="page-header">
-<nav class="topbar" aria-label="Navegação ASF"><a class="brand" href="./index.html"><img src="./assets/asf-logo-512.png" alt="Logo ASF" width="52" height="52"><span><strong>ASF</strong><small>Associação Surf Feminino</small></span></a><a class="back-link" href="./index.html">← Voltar ao app</a></nav>
+<nav class="topbar" aria-label="Navegação ASF"><a class="brand" href="./index.html" data-card-en-href="/?lang=en"><img src="./assets/asf-logo-512.png" alt="Logo ASF" width="52" height="52"><span><strong>ASF</strong><small>Associação Surf Feminino</small></span></a><a class="back-link" href="./index.html" data-card-en-href="/?lang=en">← Voltar ao app</a></nav>
+<nav id="asf-card-language" data-asf-card-language aria-label="Idioma" class="language-switch"><a href="/emitir.html?lang=pt" lang="pt-BR" hreflang="pt-BR">Português</a> <a href="/emitir.html?lang=en" lang="en" hreflang="en">English</a></nav>
+<p class="hint">Alterar o idioma recarrega a página. Escolha antes de preencher.</p>
 <div class="hero"><span class="eyebrow">Uma comunidade. Muitas ondas.</span><h1>Sua carteirinha.<br><span>Sua conexão com a ASF.</span></h1><p>Faça parte da nossa rede. Cadastre seus dados e receba sua carteirinha digital para acompanhar os próximos capítulos do surf feminino.</p>
-<p><strong>Carteirinha ASF gratuita — sem taxa de emissão.</strong></p><p style="margin-top:14px;font-size:13px"><strong>Já é associada?</strong> <a href="./recuperar-carteirinha.html">Recupere sua carteirinha aqui</a> se perdeu o arquivo ou esqueceu de salvá-lo. <a href="./#carteirinha">Ver a carteirinha salva neste dispositivo</a>.</p><ol class="steps" aria-label="Etapas do cadastro"><li><b>1</b> Preencha seus dados</li><li><b>2</b> Confirme o cadastro</li><li><b>3</b> Baixe a carteirinha</li></ol></div>
+<p><strong>Carteirinha ASF gratuita — sem taxa de emissão.</strong></p><p style="margin-top:14px;font-size:13px"><strong>Já é associada?</strong> <a href="./recuperar-carteirinha.html" data-card-en-href="/recuperar-carteirinha.html?lang=en">Recupere sua carteirinha aqui</a> se perdeu o arquivo ou esqueceu de salvá-lo. <a href="./#carteirinha" data-card-en-href="/?lang=en#carteirinha">Ver a carteirinha salva neste dispositivo</a>.</p><ol class="steps" aria-label="Etapas do cadastro"><li><b>1</b> Preencha seus dados</li><li><b>2</b> Confirme o cadastro</li><li><b>3</b> Baixe a carteirinha</li></ol></div>
 </header>
 <main class="layout">
 <aside class="intro-panel" aria-labelledby="community-title"><h2 id="community-title">Mais que uma carteirinha.<br>Um mar de conexões.</h2><p>Sua identidade digital na comunidade ASF, com acesso a condições especiais já confirmadas com parceiros.</p>
 <div class="mini-card" aria-hidden="true"><span class="tag">Associação Surf Feminino</span><strong>Sua Carteirinha ASF</strong><small>Digital, pessoal e pronta para baixar</small><div class="card-labels"><span>Primeira validade: 1 ano</span><span>ASF</span></div><svg viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0 45 Q100 5 200 45 T400 45 V80 H0Z" fill="#7ac8d5" fill-opacity=".16"/><path d="M0 65 Q110 22 220 55 T400 55" fill="none" stroke="#c0dfe7" stroke-opacity=".4"/></svg></div>
-<ul class="benefits"><li><span class="symbol" aria-hidden="true">✓</span><div><strong>Cadastro sem lista pública</strong><p>Seus dados ficam no controle interno da associação.</p></div></li><li><span class="symbol" aria-hidden="true">↓</span><div><strong>Carteirinha digital</strong><p>Baixe o PNG e leve sua identidade ASF com você.</p></div></li><li><span class="symbol" aria-hidden="true">◇</span><div><strong>Benefícios para associadas</strong><p>Consulte condições confirmadas e regras de utilização em <a href="/beneficios/" style="color:#d7f2f4">benefícios ASF</a>.</p></div></li></ul><p class="intro-note">O cadastro é confirmado no Supabase antes da emissão. A página não publica registros de outras usuárias.</p></aside>
+<ul class="benefits"><li><span class="symbol" aria-hidden="true">✓</span><div><strong>Cadastro sem lista pública</strong><p>Seus dados ficam no controle interno da associação.</p></div></li><li><span class="symbol" aria-hidden="true">↓</span><div><strong>Carteirinha digital</strong><p>Baixe o PNG e leve sua identidade ASF com você.</p></div></li><li><span class="symbol" aria-hidden="true">◇</span><div><strong>Benefícios para associadas</strong><p>Consulte condições confirmadas e regras de utilização em <a href="/beneficios/" data-card-en-href="/beneficios/en/" style="color:#d7f2f4">benefícios ASF</a>.</p></div></li></ul><p class="intro-note">O cadastro é confirmado no Supabase antes da emissão. A página não publica registros de outras usuárias.</p></aside>
 <div class="workspace">
 <section id="cadastro-section" class="card" aria-labelledby="cadastro-title">
 <div class="form-heading"><span class="icon" aria-hidden="true">✦</span><div><h2 id="cadastro-title">Crie seu cadastro</h2><span class="required-note">Campos com * são obrigatórios</span></div></div>
 <p class="form-caption">Preencha com atenção. Seu cadastro é destinado ao controle interno da ASF — sem lista pública de usuárias.</p>
 <form id="cadastro-form">
-<fieldset><legend><span class="section-index">01</span> Identificação</legend>
+<fieldset disabled><legend><span class="section-index">01</span> Identificação</legend>
 <label for="cad-nome">Nome completo *</label><input id="cad-nome" name="nome" required minlength="2" maxlength="40" autocomplete="name">
 <label for="cad-email">E-mail *</label><input id="cad-email" name="email" type="email" required maxlength="120" autocomplete="email">
 <p class="hint">Use sempre o mesmo e-mail. Enviaremos um link de confirmação para comprovar que você controla esse endereço antes de emitir ou renovar sua carteirinha.</p>
 </fieldset>
-<fieldset><legend><span class="section-index">02</span> Sua conexão com o surf</legend>
-<div class="row"><div><label for="cad-apelido">Nome de surfista / apelido</label><input id="cad-apelido" name="apelido" maxlength="30"></div><div><label for="cad-nivel">Nível no surf *</label><select id="cad-nivel" name="nivel" required><option value="">Selecione</option><option>Iniciante</option><option>Intermediária</option><option>Avançada</option></select></div></div>
+<fieldset disabled><legend><span class="section-index">02</span> Sua conexão com o surf</legend>
+<div class="row"><div><label for="cad-apelido">Nome de surfista / apelido</label><input id="cad-apelido" name="apelido" maxlength="30"></div><div><label for="cad-nivel">Nível no surf *</label><select id="cad-nivel" name="nivel" required><option value="">Selecione</option><option value="Iniciante">Iniciante</option><option value="Intermediária">Intermediária</option><option value="Avançada">Avançada</option></select></div></div>
 <label for="cad-praia">Praia do coração</label><input id="cad-praia" name="praia" maxlength="40">
 <div class="row"><div><label for="cad-cidade">Cidade / UF</label><input id="cad-cidade" name="cidade" maxlength="40" autocomplete="address-level2"></div><div><label for="cad-insta">Instagram</label><input id="cad-insta" name="insta" maxlength="30" placeholder="@seuperfil"></div></div>
 </fieldset>
-<fieldset><legend><span class="section-index">03</span> Consentimento e emissão</legend>
-<label class="consent" for="cad-consent"><input id="cad-consent" type="checkbox" required><span>Autorizo o armazenamento dos dados preenchidos, número e validade da carteirinha no cadastro interno ASF, conforme a <a href="./privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>. Meu e-mail será representado por um hash no registro de carteirinhas. Os dados não serão publicados em uma lista de usuárias.</span></label>
+<fieldset disabled><legend><span class="section-index">03</span> Consentimento e emissão</legend>
+<label class="consent" for="cad-consent"><input id="cad-consent" type="checkbox" required><span>Autorizo o armazenamento dos dados preenchidos, número e validade da carteirinha no cadastro interno ASF, conforme a <a href="./privacidade.html" hreflang="pt-BR" target="_blank" rel="noopener">Política de Privacidade</a>. Meu e-mail será representado por um hash no registro de carteirinhas. Os dados não serão publicados em uma lista de usuárias.</span></label>
 <button id="cad-submit" class="btn btn-primary" type="submit">Cadastrar e emitir minha carteirinha</button>
 <p class="hint submission-note">Primeira emissão válida por 1 ano. Se já houver cadastro com o mesmo e-mail, o servidor mantém o número e a validade vigente; a renovação segue a regra existente da ASF.</p>
 </fieldset>
 </form>
 </section>
 <div id="cadastro-status" role="status" aria-live="polite"></div>
-<section id="resultado-section" hidden aria-labelledby="resultado-title"><h2 id="resultado-title">Sua carteirinha</h2><div id="carteirinha-content"></div><p class="hint">A foto opcional fica somente neste dispositivo. Consulte os <a href="/beneficios/">benefícios confirmados para associadas ASF</a>. O QR verifica situação e validade, sem nome ou contatos.</p><button id="novo-cadastro" class="btn btn-secondary" type="button">Voltar ao cadastro</button></section>
-<noscript><p>Ative o JavaScript para registrar seu cadastro e emitir a carteirinha.</p></noscript>
+<section id="resultado-section" hidden aria-labelledby="resultado-title"><h2 id="resultado-title">Sua carteirinha</h2><div id="carteirinha-content"></div><p class="hint">A foto opcional fica somente neste dispositivo. Consulte os <a href="/beneficios/" data-card-en-href="/beneficios/en/">benefícios confirmados para associadas ASF</a>. O QR verifica situação e validade, sem nome ou contatos.</p><button id="novo-cadastro" class="btn btn-secondary" type="button">Voltar ao cadastro</button></section>
+<noscript><p>Ative o JavaScript para registrar seu cadastro e emitir a carteirinha. <span lang="en">Enable JavaScript to register and get your membership card.</span></p></noscript>
 </div>
 </main>
-<footer><span>ASF — Associação Surf Feminino</span><span>Controle de cadastros reservado à equipe interna · <a href="./privacidade.html">Privacidade</a></span></footer>
+<footer><span>ASF — Associação Surf Feminino</span><span>Controle de cadastros reservado à equipe interna · <a href="./privacidade.html" hreflang="pt-BR">Privacidade</a></span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>let toastTimer;function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.className='show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.className='',6500);}</script>
+<script>window.ASF_CARD_LANGUAGE?.drawPage();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/vendor/qrcode-generator-1.4.4.js?v=18ae399f81"></script>
 <script src="/assets/js/card-qr.js?v=227677d7a7"></script>
-<script src="./carteirinha.js?v=a382ee57f5"></script>
+<script src="./carteirinha.js?v=20261218-card-en"></script>
 <script>
 (function(){
 'use strict';
 const form=document.getElementById('cadastro-form'),section=document.getElementById('cadastro-section'),result=document.getElementById('resultado-section'),status=document.getElementById('cadastro-status'),button=document.getElementById('cad-submit');
+const {t}=window.ASF_CARD_LANGUAGE||{t:key=>key};
 let currentCard=null,busy=false;
 const feedback=(message,error)=>{status.textContent=message;status.className=error?'error':'';};
-if(typeof ASF_CARD==='undefined'){button.disabled=true;feedback('Não foi possível carregar a emissão. Atualize a página para tentar novamente.',true);return;}
+if(typeof ASF_CARD==='undefined'){button.disabled=true;feedback(t('Não foi possível carregar a emissão. Atualize a página para tentar novamente.'),true);return;}
+form.querySelectorAll('fieldset').forEach(fieldset=>{fieldset.disabled=false;});
 // A emissão oficial gera o QR no dispositivo, a partir do endereço público de verificação.
 ASF_CARD.qrUrl=function(numero){
   return typeof qrcode==='function' && typeof asfCardQrCanvas==='function'
@@ -82,29 +90,29 @@ try {
   ['nome','email','apelido','nivel','praia','cidade','insta'].forEach(k=>{const el=document.getElementById('cad-'+k);if(el&&pending[k]!=null)el.value=pending[k];});
   const consent=document.getElementById('cad-consent');if(consent)consent.checked=true;
   if(!authLinkNeedsRetry){
-  feedback('Seus dados foram recuperados com segurança. A confirmação do e-mail foi concluída? Toque em “Concluir emissão” para finalizar o cadastro.',false);
-  button.textContent='Concluir emissão';
+  feedback(t('Seus dados foram recuperados com segurança. A confirmação do e-mail foi concluída? Toque em “Concluir emissão” para finalizar o cadastro.'),false);
+  button.textContent=t('Concluir emissão');
   // O retorno do Magic Link pode abrir uma nova aba; aguarde a sessão ser restaurada pelo Supabase.
   ASF_CARD.getAuthSession().then(session=>{
    if(session && String(session.user?.email||'').toLowerCase()===String(pending.email||'').toLowerCase()){
-    feedback('E-mail confirmado! Seus dados estão preservados. Toque em “Concluir emissão” para gerar sua carteirinha.',false);
-    button.textContent='Concluir emissão';
+    feedback(t('E-mail confirmado! Seus dados estão preservados. Toque em “Concluir emissão” para gerar sua carteirinha.'),false);
+    button.textContent=t('Concluir emissão');
    }else if(session){
-    feedback('A sessão autenticada pertence a outro e-mail. Use o mesmo endereço informado no cadastro.',true);
+    feedback(t('A sessão autenticada pertence a outro e-mail. Use o mesmo endereço informado no cadastro.'),true);
    }
   }).catch(()=>{});
   }
  }else if(pending){localStorage.removeItem(pendingKey);}
 }catch(e){}
 if(authLinkNeedsRetry){
- feedback('Este link de confirmação expirou ou não pôde ser validado. Confira os dados e solicite um novo link com o mesmo e-mail. Abra o link mais recente neste mesmo navegador.',true);
+ feedback(t('Este link de confirmação expirou ou não pôde ser validado. Confira os dados e solicite um novo link com o mesmo e-mail. Abra o link mais recente neste mesmo navegador.'),true);
 }
 // Não exibir a carteirinha de outro cadastro salvo anteriormente neste navegador.
 ASF_CARD.load=()=>currentCard;
-ASF_CARD.save=function(d){currentCard=d;try{originalSave(d);}catch(e){showToast('Cadastro confirmado. Baixe o PNG: este navegador não permitiu salvar a cópia local.');}};
+ASF_CARD.save=function(d){currentCard=d;try{originalSave(d);}catch(e){showToast(t('Cadastro confirmado. Baixe o PNG: este navegador não permitiu salvar a cópia local.'));}};
 ASF_CARD.init=function(){if(currentCard)this.renderCard(document.getElementById('carteirinha-content'),currentCard);};
 ASF_CARD.render=function(){this.init();};
-ASF_CARD.editar=function(){result.hidden=true;section.hidden=false;feedback('Confira seus dados e envie novamente. O servidor mantém a mesma carteirinha para o e-mail informado.');document.getElementById('cad-nome').focus();};
+ASF_CARD.editar=function(){result.hidden=true;section.hidden=false;feedback(t('Confira seus dados e envie novamente. O servidor mantém a mesma carteirinha para o e-mail informado.'));document.getElementById('cad-nome').focus();};
 document.getElementById('novo-cadastro').addEventListener('click',()=>{currentCard=null;result.hidden=true;section.hidden=false;form.reset();try{localStorage.removeItem(pendingKey);}catch(e){}feedback('');document.getElementById('cad-nome').focus();});
 async function issue(payload){
   // A RPC só aceita sessão autenticada cujo e-mail foi confirmado pelo Supabase.
@@ -119,8 +127,8 @@ form.addEventListener('submit',async event=>{
  event.preventDefault();if(busy||!form.reportValidity())return;
  const value=id=>document.getElementById(id).value.trim();
  const nome=value('cad-nome'),email=value('cad-email').toLowerCase(),nivel=value('cad-nivel');
- if(nome.length<2||!ASF_CARD.niveis.includes(nivel)){feedback('Confira seu nome e selecione seu nível.',true);return;}
- busy=true;button.disabled=true;button.textContent='Registrando no Supabase…';feedback('Aguarde a confirmação do cadastro.');
+ if(nome.length<2||!ASF_CARD.niveis.includes(nivel)){feedback(t('Confira seu nome e selecione seu nível.'),true);return;}
+ busy=true;button.disabled=true;button.textContent=t('Registrando no Supabase…');feedback(t('Aguarde a confirmação do cadastro.'));
  try{
   const emailHash=await ASF_CARD.sha256(email);
   const payload={numero:ASF_CARD.gerarNumero(),email:email,email_hash:emailHash,nome:nome,apelido:value('cad-apelido'),nivel:nivel,praia:value('cad-praia'),cidade:value('cad-cidade'),insta:value('cad-insta'),validade:new Date(new Date().getFullYear()+1,new Date().getMonth(),new Date().getDate()).toISOString().split('T')[0]};
@@ -135,22 +143,22 @@ form.addEventListener('submit',async event=>{
   const d={nome,nivel,praia:payload.praia,apelido:payload.apelido,cidade:payload.cidade,insta:payload.insta,numero:r.numero,validade:r.validade.split('-').reverse().join('/'),desde:same&&old.desde?old.desde:new Date().toLocaleDateString('pt-BR'),foto:same?old.foto||null:null,emailHash,lgpdConsent:new Date().toISOString(),registrada:new Date().toISOString()};
   try{localStorage.removeItem(pendingKey);}catch(e){}
   ASF_CARD.save(d);section.hidden=true;result.hidden=false;ASF_CARD.init();
-  feedback(r.status==='existente'?'Cadastro atualizado. Mesma carteirinha, com validade mantida até '+d.validade+'.':r.status==='renovada'?'Cadastro confirmado e carteirinha renovada até '+d.validade+'.':'Cadastro confirmado no Supabase. Carteirinha emitida até '+d.validade+'.');
+  feedback(r.status==='existente'?t('Cadastro atualizado. Mesma carteirinha, com validade mantida até ')+d.validade+'.':r.status==='renovada'?t('Cadastro confirmado e carteirinha renovada até ')+d.validade+'.':t('Cadastro confirmado no Supabase. Carteirinha emitida até ')+d.validade+'.');
   result.scrollIntoView({behavior:'smooth',block:'start'});
  }catch(e){
   result.hidden=true;section.hidden=false;currentCard=null;
   if(e && e.code==='PENDING_STORAGE_UNAVAILABLE'){
-    feedback('Este navegador não conseguiu guardar seus dados temporariamente. Não solicitamos um novo e-mail de confirmação nesta tentativa. Abra a página no Safari ou Chrome, fora do navegador de outro aplicativo e do modo anônimo, e tente com o mesmo e-mail.',true);
+    feedback(t('Este navegador não conseguiu guardar seus dados temporariamente. Não solicitamos um novo e-mail de confirmação nesta tentativa. Abra a página no Safari ou Chrome, fora do navegador de outro aplicativo e do modo anônimo, e tente com o mesmo e-mail.'),true);
   }else if(e && e.code==='EMAIL_VERIFICATION_SENT'){
-    feedback('Enviamos um link de confirmação para '+email+'. Abra sua caixa de entrada, clique no link e volte a esta página para concluir o cadastro.',false);
+    feedback(t('Enviamos um link de confirmação para ')+email+t('. Abra sua caixa de entrada, clique no link e volte a esta página para concluir o cadastro.'),false);
   }else if(e && (e.code==='over_email_send_rate_limit' || e.code==='over_request_rate_limit')){
-    feedback('O limite temporário de tentativas foi atingido. Aguarde antes de pedir outro link. Se já recebeu um e-mail da ASF, tente usar o link mais recente.',true);
+    feedback(t('O limite temporário de tentativas foi atingido. Aguarde antes de pedir outro link. Se já recebeu um e-mail da ASF, tente usar o link mais recente.'),true);
   }else if(e && e.message==='AUTH_EMAIL_MISMATCH'){
-    feedback('A sessão autenticada pertence a outro e-mail. Entre com o mesmo endereço informado no cadastro.',true);
+    feedback(t('A sessão autenticada pertence a outro e-mail. Entre com o mesmo endereço informado no cadastro.'),true);
   }else{
-    feedback('Não foi possível confirmar o cadastro. Nenhuma carteirinha será exibida sem confirmação do Supabase. Tente novamente com o mesmo e-mail.',true);
+    feedback(t('Não foi possível confirmar o cadastro. Nenhuma carteirinha será exibida sem confirmação do Supabase. Tente novamente com o mesmo e-mail.'),true);
   }
- }finally{busy=false;button.disabled=false;button.textContent='Cadastrar e emitir minha carteirinha';}
+ }finally{busy=false;button.disabled=false;button.textContent=t('Cadastrar e emitir minha carteirinha');}
 });
 })();
 </script>

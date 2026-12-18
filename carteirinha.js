@@ -406,7 +406,8 @@ const ASF_CARD = {
   },
 
   renderCard(el, d) {
-    d = Object.assign({}, d);
+    const {t,level} = window.ASF_CARD_LANGUAGE || {t:key=>key,level:key=>key};
+    d = Object.assign({}, d, {nivel:level(d.nivel)});
     ['nome','nivel','praia','cidade','numero','desde','validade'].forEach(k => d[k] = this.escape(d[k]));
     if (d.foto && !/^data:image\/(jpeg|png|webp);base64,/.test(d.foto)) d.foto = null;
     el.innerHTML =
@@ -418,27 +419,27 @@ const ASF_CARD = {
       '<div><p style="font-size:18px;font-weight:800;margin:0">' + d.nome + '</p>' +
       '<p style="font-size:12px;opacity:0.8;margin:2px 0 0">' + d.nivel + (d.praia ? ' · 📍 ' + d.praia : '') + (d.cidade ? ' · ' + d.cidade : '') + '</p></div></div>' +
       '<div style="display:flex;justify-content:space-between;align-items:flex-end;position:relative">' +
-      '<div><p style="font-size:10px;opacity:0.6;margin:0;letter-spacing:2px;text-transform:uppercase">Nº da associada</p>' +
+      '<div><p style="font-size:10px;opacity:0.6;margin:0;letter-spacing:2px;text-transform:uppercase">' + t('Nº da associada') + '</p>' +
       '<p style="font-size:17px;font-weight:800;letter-spacing:1px;margin:2px 0 8px;font-family:monospace">' + d.numero + '</p>' +
-      '<p style="font-size:11px;opacity:0.75;margin:0">Associada desde ' + d.desde + ' · Válida até ' + d.validade + '</p></div>' +
-      (d.registrada ? '<a href="' + this.verificacaoUrl(d.numero) + '" target="_blank" rel="noopener"><img src="' + this.qrUrl(d.numero) + '" alt="QR de verificação ASF confirmada" style="width:76px;height:76px;border-radius:10px;background:white;padding:4px"></a>' : '<div style="width:76px;height:76px;border-radius:10px;background:#ffffff20;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;padding:5px">QR após confirmação</div>') +
+      '<p style="font-size:11px;opacity:0.75;margin:0">' + t('Associada desde ') + d.desde + t(' · Válida até ') + d.validade + '</p></div>' +
+      (d.registrada ? '<a href="' + this.verificacaoUrl(d.numero) + '" target="_blank" rel="noopener"><img src="' + this.qrUrl(d.numero) + '" alt="' + t('QR de verificação ASF confirmada') + '" style="width:76px;height:76px;border-radius:10px;background:white;padding:4px"></a>' : '<div style="width:76px;height:76px;border-radius:10px;background:#ffffff20;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;padding:5px">' + t('QR após confirmação') + '</div>') +
       '</div></div>' +
       '<div style="text-align:center;margin:0 0 12px;font-size:13px;font-weight:700">' +
       (!d.registrada
-        ? '<span style="background:#5B6470;color:#fff;padding:6px 14px;border-radius:20px">⚪ Carteirinha local — ainda não confirmada pela ASF</span>'
+        ? '<span style="background:#5B6470;color:#fff;padding:6px 14px;border-radius:20px">' + t('⚪ Carteirinha local — ainda não confirmada pela ASF') + '</span>'
         : this.expirada(d)
-          ? '<span style="background:#E74C3C;color:#fff;padding:6px 14px;border-radius:20px">🔴 Expirada — clique em ✏️ Editar e salve para renovar</span>'
+          ? '<span style="background:#E74C3C;color:#fff;padding:6px 14px;border-radius:20px">' + t('🔴 Expirada — clique em ✏️ Editar e salve para renovar') + '</span>'
           : this.diasParaExpirar(d) <= 30
-            ? '<span style="background:#F39C12;color:#fff;padding:6px 14px;border-radius:20px">🟡 Expira em ' + this.diasParaExpirar(d) + ' dias — já pode renovar em ✏️ Editar</span>'
-            : '<span style="background:#27AE60;color:#fff;padding:6px 14px;border-radius:20px">🟢 ASF confirmou validade até ' + d.validade + '</span>') +
+            ? '<span style="background:#F39C12;color:#fff;padding:6px 14px;border-radius:20px">' + t('🟡 Expira em ') + this.diasParaExpirar(d) + t(' dias — já pode renovar em ✏️ Editar') + '</span>'
+            : '<span style="background:#27AE60;color:#fff;padding:6px 14px;border-radius:20px">' + t('🟢 ASF confirmou validade até ') + d.validade + '</span>') +
       '</div>' +
       '<div style="display:flex;gap:8px;margin-bottom:16px">' +
-      '<button onclick="ASF_CARD.baixar()" class="btn btn-secondary" style="flex:1;font-size:13px">⬇️ Baixar PNG</button>' +
-      '<button onclick="document.getElementById(\'card-foto-input\').click()" class="btn btn-secondary" style="flex:1;font-size:13px">📷 ' + (d.foto ? 'Trocar foto' : 'Adicionar foto') + '</button>' +
-      '<button onclick="ASF_CARD.editar()" class="btn btn-secondary" style="flex:1;font-size:13px">✏️ Editar</button>' +
+      '<button onclick="ASF_CARD.baixar()" class="btn btn-secondary" style="flex:1;font-size:13px">' + t('⬇️ Baixar PNG') + '</button>' +
+      '<button onclick="document.getElementById(\'card-foto-input\').click()" class="btn btn-secondary" style="flex:1;font-size:13px">📷 ' + t(d.foto ? 'Trocar foto' : 'Adicionar foto') + '</button>' +
+      '<button onclick="ASF_CARD.editar()" class="btn btn-secondary" style="flex:1;font-size:13px">' + t('✏️ Editar') + '</button>' +
       '<input id="card-foto-input" type="file" accept="image/*" style="display:none" onchange="ASF_CARD.uploadFoto(this)">' +
       '</div>' +
-      '<p style="font-size:12px;text-align:center">' + (d.registrada ? 'Registro ASF confirmado. O QR verifica a situação sem mostrar nome ou contatos.' : 'Esta é uma versão local e não comprova associação ativa. Para obter confirmação e QR verificável, edite e autorize o registro ASF; é necessária conexão.') + '</p>' +
+      '<p style="font-size:12px;text-align:center">' + t(d.registrada ? 'Registro ASF confirmado. O QR verifica a situação sem mostrar nome ou contatos.' : 'Esta é uma versão local e não comprova associação ativa. Para obter confirmação e QR verificável, edite e autorize o registro ASF; é necessária conexão.') + '</p>' +
       '</div>';
   },
 
@@ -473,6 +474,7 @@ const ASF_CARD = {
   },
 
   baixar() {
+    const {t,level} = window.ASF_CARD_LANGUAGE || {t:key=>key,level:key=>key};
     const d = this.load();
     if (!d) return;
     const c = document.createElement('canvas');
@@ -487,7 +489,7 @@ const ASF_CARD = {
       x.font = '800 40px Outfit, sans-serif';
       x.fillText(d.nome, 220, 120);
       x.font = '400 26px Outfit, sans-serif';
-      x.fillText(d.nivel + (d.praia ? '  ·  ' + d.praia : ''), 220, 165);
+      x.fillText(level(d.nivel) + (d.praia ? '  ·  ' + d.praia : ''), 220, 165);
       if (img) { x.save(); x.beginPath(); x.arc(120, 130, 75, 0, 7); x.clip(); x.drawImage(img, 45, 55, 150, 150); x.restore(); }
       else {
         x.fillStyle = 'rgba(255,255,255,0.2)'; x.beginPath(); x.arc(120, 130, 75, 0, 7); x.fill();
@@ -495,19 +497,19 @@ const ASF_CARD = {
         x.textAlign = 'center'; x.fillText(this.initials(d.nome), 120, 150); x.textAlign = 'left';
       }
       x.fillStyle = 'rgba(255,255,255,0.7)'; x.font = '400 20px Outfit, sans-serif';
-      x.fillText('Nº DA ASSOCIADA', 60, 420);
+      x.fillText(t('Nº DA ASSOCIADA'), 60, 420);
       x.fillStyle = 'white'; x.font = '800 34px monospace';
       x.fillText(d.numero, 60, 465);
       x.fillStyle = 'rgba(255,255,255,0.7)'; x.font = '400 20px Outfit, sans-serif';
-      x.fillText('Desde ' + d.desde + '  ·  Válida até ' + d.validade, 60, 510);
+      x.fillText(t('Desde ') + d.desde + t('  ·  Válida até ') + d.validade, 60, 510);
       if (qr) x.drawImage(qr, 720, 400, 130, 130);
       x.fillStyle = 'white'; x.font = '800 28px Outfit, sans-serif';
-      x.fillText('ASF — Associação de Surf Feminino', 60, 60);
+      x.fillText(t('ASF — Associação de Surf Feminino'), 60, 60);
       const a = document.createElement('a');
       a.download = 'carteirinha-asf.png';
       a.href = c.toDataURL('image/png');
       a.click();
-      showToast('Carteirinha baixada! 🪪');
+      showToast(t('Carteirinha baixada! 🪪'));
     };
     const foto = d.foto ? new Image() : null;
     const qr = d.registrada ? new Image() : null;
