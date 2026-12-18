@@ -4,11 +4,12 @@ const fs = require('node:fs');
 const { JSDOM } = require('jsdom');
 
 const html = fs.readFileSync('recuperar-carteirinha.html', 'utf8');
-const script = html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+const language = fs.readFileSync('assets/js/card-language.js', 'utf8');
+const scripts = [...html.matchAll(/<script>\s*([\s\S]*?)<\/script>/g)].map(match => match[1]);
 const url = 'https://asf.surf/recuperar-carteirinha.html';
 const row = { nome: 'Associada de teste', numero: 'ASF-EXEMPLO2', ativo: true, validade: '2030-12-31' };
 
-async function page(suffix, session, card = row) {
+async function page(suffix, session, card = row, savedLanguage) {
   const dom = new JSDOM(html, { url: url + suffix, runScripts: 'outside-only' });
   const { window } = dom;
   const document = window.document;
@@ -24,7 +25,9 @@ async function page(suffix, session, card = row) {
       async rpc(...args) { calls.push(args); return { data: card ? [card] : [] }; }
     };
   }};
-  window.eval(script);
+  if (savedLanguage) window.localStorage.setItem('asf-card-ui-language', savedLanguage);
+  window.eval(language);
+  for (const script of scripts) window.eval(script);
   await new Promise(resolve => setImmediate(resolve));
   return { document, window, calls };
 }
@@ -68,4 +71,14 @@ test('requesting a link calls the provider once with the supplied email', async 
   assert.equal(calls.length, 1);
   assert.equal(calls[0].email, 'teste@example.invalid');
   assert.equal(calls[0].options.emailRedirectTo, url);
+});
+
+test('a saved English preference survives the real callback route without sending another link', async () => {
+  const signed = { user: { email: 'teste@example.invalid' } };
+  const { document, calls } = await page('?code=fixture', signed, {...row, nivel:'Intermediária'}, 'en');
+  assert.equal(document.documentElement.lang, 'en');
+  assert.deepEqual(calls, [['recuperar_carteirinha']]);
+  assert.equal(document.querySelector('#member-level').textContent, 'Intermediate');
+  assert.equal(document.querySelector('#member-validity').textContent, 'Valid until: 31/12/2030');
+  assert.match(document.querySelector('#status').textContent, /Your card was recovered/);
 });

@@ -11,20 +11,26 @@
 main{max-width:560px;margin:5vh auto}.panel{background:#fff;border:1px solid #dce8ed;border-radius:24px;padding:clamp(22px,5vw,36px);box-shadow:0 18px 50px #102d4510}
 .brand{font-size:12px;letter-spacing:.15em;font-weight:800;color:var(--teal)}h1{font-size:clamp(27px,6vw,36px);line-height:1.15;margin:12px 0}p{color:var(--muted)}label{display:block;font-size:13px;font-weight:700;margin:22px 0 7px}input{width:100%;padding:14px;border:1px solid #cbdbe3;border-radius:12px;font:inherit}button,.link{display:inline-block;border:0;border-radius:12px;padding:13px 18px;font:700 14px system-ui;cursor:pointer;text-decoration:none}.primary{width:100%;margin-top:14px;background:var(--teal);color:white}.secondary{background:#e8f1f5;color:var(--navy)}#status{margin-top:16px;padding:13px;border-radius:12px;background:var(--pale);font-size:14px}#status.error{background:#fff0f0;color:#9c2638}#card{margin-top:22px;border-radius:18px;padding:22px;background:linear-gradient(135deg,#102d45,#087e96);color:white}#card[hidden]{display:none}#card p{color:#e1f0f3;margin:5px 0}#card .number{font:800 19px ui-monospace,monospace;letter-spacing:1px;margin:16px 0}#qr{display:block;width:116px;height:116px;background:white;padding:6px;border-radius:10px;margin:14px 0}#card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.notice{font-size:12px;margin-top:14px}footer{font-size:12px;text-align:center;margin:18px;color:var(--muted)}a{color:var(--teal)}
 #card{overflow-wrap:anywhere}#qr[hidden]{display:none}#verify-link{color:#fff}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #bc6300;outline-offset:3px}
+
+#asf-card-language{margin-top:.75rem}#asf-card-language a{display:inline-block;margin-right:.4rem;padding:.48rem .72rem}#asf-card-language a[aria-current]{font-weight:700;text-decoration:underline}
 </style>
 <link rel="stylesheet" href="/asf-standard.css?v=20261209">
+<script src="/assets/js/card-language.js?v=20261218"></script>
 <script src="/asf-standard.js?v=20261209" defer></script>
 </head>
 <body class="asf-standard" data-asf-layout="utility" data-asf-theme="20261209" data-asf-app="hub">
 <main><section class="panel">
+<nav id="asf-card-language" data-asf-card-language aria-label="Idioma" class="language-switch"><a href="/recuperar-carteirinha.html?lang=pt" lang="pt-BR" hreflang="pt-BR">Português</a> <a href="/recuperar-carteirinha.html?lang=en" lang="en" hreflang="en">English</a></nav>
+<p class="hint">Alterar o idioma recarrega a página. Escolha antes de preencher.</p>
 <div class="brand">ASF · ASSOCIAÇÃO SURF FEMININO</div>
 <h1>Recupere sua carteirinha 🪪</h1>
 <p>Esqueceu de salvar ou perdeu a imagem? Confirme o e-mail cadastrado na ASF para localizar sua carteirinha original. Nenhuma nova emissão será criada.</p>
 <form id="recover-form">
 <label for="email">E-mail cadastrado na ASF</label>
-<input id="email" type="email" autocomplete="email" maxlength="120" required placeholder="voce@exemplo.com">
-<button class="primary" id="submit" type="submit">Enviar link seguro</button>
+<input id="email" type="email" autocomplete="email" maxlength="120" required placeholder="voce@exemplo.com" disabled>
+<button class="primary" id="submit" type="submit" disabled>Enviar link seguro</button>
 </form>
+<noscript><p>Ative o JavaScript para recuperar sua carteirinha. <span lang="en">Enable JavaScript to recover your membership card.</span></p></noscript>
 <div id="status" role="status" aria-live="polite">Você receberá um link de confirmação. A recuperação só será liberada após validar o endereço de e-mail.</div>
 <section id="card" hidden aria-live="polite">
 <div style="font-size:11px;letter-spacing:2px;opacity:.8">ASSOCIAÇÃO SURF FEMININO</div>
@@ -32,14 +38,15 @@ main{max-width:560px;margin:5vh auto}.panel{background:#fff;border:1px solid #dc
 <p id="member-level"></p>
 <p class="number" id="member-number"></p>
 <p id="member-validity"></p>
-<a id="verify-link">Verificar a situação da carteirinha</a>
+<a id="verify-link" hreflang="pt-BR">Verificar a situação da carteirinha</a>
 <img id="qr" alt="QR Code de verificação da carteirinha">
 <div id="card-status" style="font-weight:800;margin-top:12px"></div>
-<div id="card-actions"><button class="secondary" id="download" type="button">Baixar carteirinha PNG</button><a class="link secondary" href="/beneficios/">Ver benefícios</a></div>
+<div id="card-actions"><button class="secondary" id="download" type="button">Baixar carteirinha PNG</button><a class="link secondary" href="/beneficios/" data-card-en-href="/beneficios/en/">Ver benefícios</a></div>
 <p class="notice">Esta é a carteirinha já registrada na ASF. O número e o histórico foram preservados.</p>
 </section>
 <p class="notice">Não tem mais acesso ao e-mail cadastrado? <a href="mailto:asf.surffeminino@gmail.com?subject=Ajuda%20para%20recuperar%20carteirinha">Fale com a equipe ASF</a> para uma recuperação assistida.</p>
-</section><footer><a href="/emitir.html">Voltar à página da carteirinha</a> · <a href="/">Início</a></footer></main>
+</section><footer><a href="/emitir.html" data-card-en-href="/emitir.html?lang=en">Voltar à página da carteirinha</a> · <a href="/" data-card-en-href="/?lang=en">Início</a></footer></main>
+<script>window.ASF_CARD_LANGUAGE?.drawPage();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/assets/vendor/qrcode-generator-1.4.4.js?v=18ae399f81"></script>
 <script src="/assets/js/card-qr.js?v=227677d7a7"></script>
@@ -54,25 +61,34 @@ const query=new URLSearchParams(location.search);
 const fromEmail=fragment.has('access_token') || query.has('code');
 const failedLink=fragment.has('error') || query.has('error');
 const form=document.getElementById('recover-form'),email=document.getElementById('email'),button=document.getElementById('submit'),status=document.getElementById('status'),card=document.getElementById('card');
+const {english,t,level}=window.ASF_CARD_LANGUAGE||{english:false,t:key=>key,level:key=>key};
 let recovered=null,qrCanvas=null;
 if(!window.supabase){
  button.disabled=true;
- message('Não foi possível carregar a confirmação por e-mail. Atualize a página para tentar novamente.',true);
+ message(t('Não foi possível carregar a confirmação por e-mail. Atualize a página para tentar novamente.'),true);
  return;
 }
 const client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+email.disabled=false;
+button.disabled=false;
+function recoveryError(err, fallback){
+ if(!english) return err.message||fallback;
+ if(err.code==='over_email_send_rate_limit' || err.code==='over_request_rate_limit') return t('O limite temporário de tentativas foi atingido. Aguarde antes de pedir outro link.');
+ if(err.code==='ASF_CARD_NOT_FOUND') return t('Nenhuma carteirinha foi localizada para este e-mail.');
+ return t(fallback);
+}
 function message(text,error){status.textContent=text;status.className=error?'error':'';}
 function dateBR(value){return value?String(value).split('-').reverse().join('/'):'—';}
 async function recover(){
  const {data,error}=await client.rpc('recuperar_carteirinha');
  if(error)throw error;
  const row=Array.isArray(data)?data[0]:data;
- if(!row)throw new Error('Nenhuma carteirinha foi localizada para este e-mail.');
+ if(!row){const missing=new Error('Nenhuma carteirinha foi localizada para este e-mail.');missing.code='ASF_CARD_NOT_FOUND';throw missing;}
  recovered=row;
- document.getElementById('member-name').textContent=row.nome||'Associada ASF';
- document.getElementById('member-level').textContent=[row.nivel,row.praia].filter(Boolean).join(' · ');
+ document.getElementById('member-name').textContent=row.nome||t('Associada ASF');
+ document.getElementById('member-level').textContent=[level(row.nivel),row.praia].filter(Boolean).join(' · ');
  document.getElementById('member-number').textContent=row.numero;
- document.getElementById('member-validity').textContent='Validade: '+dateBR(row.validade);
+ document.getElementById('member-validity').textContent=t('Validade: ')+dateBR(row.validade);
  const qrUrl=location.origin+'/verificar.html?numero='+encodeURIComponent(row.numero);
  document.getElementById('verify-link').href=qrUrl;
  const qrImage=document.getElementById('qr');
@@ -83,16 +99,16 @@ async function recover(){
  }
  qrImage.hidden=!qrCanvas;
  const active=!!row.ativo && String(row.validade)>=new Date().toISOString().slice(0,10);
- document.getElementById('card-status').textContent=active?'✓ Carteirinha ativa':'Carteirinha localizada · regularização necessária';
+ document.getElementById('card-status').textContent=active?t('✓ Carteirinha ativa'):t('Carteirinha localizada · regularização necessária');
  document.getElementById('card-status').style.color=active?'#b8f1d0':'#ffe1a8';
  card.hidden=false;
  form.hidden=true;
- message(qrCanvas?'Carteirinha recuperada. Você pode baixar a imagem com o QR de verificação.':'Carteirinha recuperada. A imagem está disponível sem QR. Para consultar a situação, use o link de verificação.');
+ message(qrCanvas?t('Carteirinha recuperada. Você pode baixar a imagem com o QR de verificação.'):t('Carteirinha recuperada. A imagem está disponível sem QR. Para consultar a situação, use o link de verificação.'));
  return true;
 }
 form.addEventListener('submit',async e=>{
  e.preventDefault();const address=email.value.trim().toLowerCase();if(!address)return;
- button.disabled=true;button.textContent='Enviando…';
+ button.disabled=true;button.textContent=t('Enviando…');
  try{
   const {data:{session},error:sessionError}=await client.auth.getSession();
   if(sessionError)throw sessionError;
@@ -105,20 +121,20 @@ form.addEventListener('submit',async e=>{
   }
   const {error}=await client.auth.signInWithOtp({email:address,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
   if(error)throw error;
-  message('Abra o link de confirmação enviado ao e-mail informado. A carteirinha aparecerá na página aberta pelo link.');
- }catch(err){message(err.message||'Não foi possível iniciar a recuperação. Tente novamente.',true);}
- finally{button.disabled=false;button.textContent='Enviar link seguro';}
+  message(t('Abra o link de confirmação enviado ao e-mail informado. A carteirinha aparecerá na página aberta pelo link.'));
+ }catch(err){message(recoveryError(err,'Não foi possível iniciar a recuperação. Tente novamente.'),true);}
+ finally{button.disabled=false;button.textContent=t('Enviar link seguro');}
 });
 document.getElementById('download').addEventListener('click',()=>{
  if(!recovered)return;
  const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=620;
  const c=canvas.getContext('2d'),g=c.createLinearGradient(0,0,1000,620);
  g.addColorStop(0,'#102d45');g.addColorStop(1,'#087e96');c.fillStyle=g;c.fillRect(0,0,1000,620);
- c.fillStyle='#fff';c.font='bold 30px system-ui';c.fillText('ASF — ASSOCIAÇÃO SURF FEMININO',55,70);
- c.font='bold 44px system-ui';c.fillText(recovered.nome||'Associada ASF',55,180,890);
- c.font='26px system-ui';c.fillText([recovered.nivel,recovered.praia].filter(Boolean).join(' · '),55,230,890);
+ c.fillStyle='#fff';c.font='bold 30px system-ui';c.fillText(t('ASF — ASSOCIAÇÃO SURF FEMININO'),55,70);
+ c.font='bold 44px system-ui';c.fillText(recovered.nome||t('Associada ASF'),55,180,890);
+ c.font='26px system-ui';c.fillText([level(recovered.nivel),recovered.praia].filter(Boolean).join(' · '),55,230,890);
  c.font='bold 38px monospace';c.fillText(recovered.numero,55,390);
- c.font='24px system-ui';c.fillText('Válida até '+dateBR(recovered.validade),55,445);
+ c.font='24px system-ui';c.fillText(t('Válida até ')+dateBR(recovered.validade),55,445);
  if(qrCanvas){
   c.imageSmoothingEnabled=false;
   c.drawImage(qrCanvas,740,320,205,205);
@@ -130,20 +146,20 @@ document.getElementById('download').addEventListener('click',()=>{
 });
 (async()=>{
  if(failedLink){
-  message('Este link de confirmação expirou ou já foi usado. Solicite outro link com seu e-mail cadastrado.',true);
+  message(t('Este link de confirmação expirou ou já foi usado. Solicite outro link com seu e-mail cadastrado.'),true);
   return;
  }
  if(!fromEmail)return;
  try{
   const {data:{session},error}=await client.auth.getSession();
   if(error || !session){
-   message('Não foi possível confirmar este link. Solicite outro link com seu e-mail cadastrado.',true);
+   message(t('Não foi possível confirmar este link. Solicite outro link com seu e-mail cadastrado.'),true);
    return;
   }
   email.value=session.user.email||'';
   await recover();
  }catch(err){
-  message(err.message||'Não foi possível recuperar a carteirinha.',true);
+  message(recoveryError(err,'Não foi possível recuperar a carteirinha.'),true);
  }
 })();
 })();
