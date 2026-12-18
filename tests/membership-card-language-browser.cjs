@@ -153,6 +153,29 @@ async function main(){
   await go(b.page,recovery+'?lang=en');await checkSelection(b.page,'en');
   b.assertNoOutbound();await b.context.close();
 
+  const partners=['lapoint','stoke-travel','imagine-surf-school','surfside-maresias','villa-blu','surfmappers'];
+  for(const slug of partners){
+   for(const storageDenied of [false,true]){
+    const entry=await contextFor(browser,{storageDenied});
+    try {
+     await go(entry.page,'/parcerias/'+slug+'/en/');
+     const links=entry.page.locator('a[href^="/emitir.html"]');
+     assert(await links.count()>0, slug+': no card link');
+     for(const href of await links.evaluateAll(anchors=>anchors.map(a=>[a.getAttribute('href'),a.hreflang,a.textContent.trim()]))) {
+      assert.deepEqual(href.slice(0,2),[issue+'?lang=en','en'],slug);
+      assert.doesNotMatch(href[2],/in Portuguese/i,slug);
+     }
+     await links.first().press('Enter');
+     assert.equal(entry.page.url(),origin+issue+'?lang=en',slug);
+     await checkSelection(entry.page,'en');
+     assert.match(await entry.page.locator('h1').innerText(),/Your membership card/);
+     assert.equal(await entry.page.locator('#cad-email').inputValue(),'');
+     assert.deepEqual(await entry.page.evaluate(()=>window.cardTestCalls),[]);
+     entry.assertNoOutbound();
+    } finally {await entry.context.close();}
+   }
+  }
+
   const n=await contextFor(browser,{noJs:true,width:390});
   await go(n.page,issue+'?lang=en');assert(await n.page.locator('#cad-email').isDisabled());
   await go(n.page,recovery+'?lang=en');assert(await n.page.locator('#email').isDisabled());
