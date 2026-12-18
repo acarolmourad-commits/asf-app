@@ -378,11 +378,12 @@ async function menuFocusVisible(page) {
           await page.waitForURL(expected);
         }
         if (width === 390 || width === 1365) {
-          const benefitPath='/beneficios/#usar-carteirinha';
           for (const [lang, label] of [
             ['pt-BR','Como usar a carteirinha nos benefícios'],
-            ['en','How to use your card for benefits (in Portuguese)']
+            ['en','How to use your card for benefits']
           ]) {
+            const benefitBase=lang==='en'?'/beneficios/en/':'/beneficios/';
+            const benefitPath=benefitBase+'#usar-carteirinha';
             await home();
             await page.locator('#asf-language-control button[data-asf-lang="'+lang+'"]').press('Enter');
             await waitFor(()=>page.locator('html').getAttribute('lang').then(value=>value===lang),'Saved card uses the selected language');
@@ -395,15 +396,14 @@ async function menuFocusVisible(page) {
             const link=section.getByRole('link',{name:label,exact:true});
             assert(await link.isVisible());
             assert.equal(await link.getAttribute('href'),benefitPath);
-            assert.equal(await link.getAttribute('hreflang'),'pt-BR');
             assert.equal(await section.locator('a#asf-saved-card-benefits').count(),1);
             await section.locator('a[href="recuperar-carteirinha.html"]').focus();
             await page.keyboard.press('Tab');
             assert(await link.evaluate(a=>a===document.activeElement),'Keyboard reaches benefits after recovery');
             await Promise.all([page.waitForURL(origin+benefitPath),page.keyboard.press('Enter')]);
             assert(await page.locator('h2#usar-carteirinha:target').isVisible());
-            assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
-            assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://asf.surf/beneficios/');
+            assert.equal(await page.locator('html').getAttribute('lang'),lang);
+            assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://asf.surf'+benefitBase);
           }
           await home();
           await page.locator('#asf-language-control button[data-asf-lang="pt-BR"]').press('Enter');
