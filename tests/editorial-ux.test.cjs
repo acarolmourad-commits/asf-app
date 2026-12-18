@@ -42,3 +42,10 @@ test('beginner beaches guide points to the real forecast without promising safe 
   assert.ok(fs.readFileSync(path.join(root,parent),'utf8').includes(slug),parent);
  }
 });
+
+test('beach landing separates forecast, community and home shortcuts', () => {
+ const page = fs.readFileSync(path.join(root,'praias/index.html'),'utf8');
+ assert.match(page, /<a class="cta" href="https:\/\/previsao\.asf\.surf\/">[^<]*Ver previsão de ondas/);
+ assert.ok(page.includes('href="../index.html#comunidade"'));
+ assert.ok(page.includes('href="../index.html"'));
+});
