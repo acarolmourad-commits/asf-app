@@ -85,6 +85,8 @@
                 validNote: '. A situação foi confirmada pelo registro central ASF.',
                 endedOn: 'Validade encerrada em ',
                 endedNote: '. A associada precisa renovar no app.',
+                inactiveDate: 'Data de vencimento registrada: ',
+                inactiveNote: '. Fale com a ASF para esclarecer a situação.',
             },
             en: {
                 pageTitle: 'Verify a Membership Card — ASF',
@@ -109,8 +111,18 @@
                 validNote: ' (DD/MM/YYYY). The ASF central registry confirmed this status.',
                 endedOn: 'Validity ended on ',
                 endedNote: ' (DD/MM/YYYY). The member needs to renew in the app.',
+                inactiveDate: 'Recorded expiry date: ',
+                inactiveNote: ' (DD/MM/YYYY). Contact ASF to clarify the card’s status.',
             },
         };
+
+        // Stored level values stay unchanged. Translate only the three official
+        // values used by the card UI; older or unknown labels are shown verbatim.
+        const englishLevels = new Map([
+            ['Iniciante', 'Beginner'],
+            ['Intermediária', 'Intermediate'],
+            ['Avançada', 'Advanced'],
+        ]);
 
         const languageNav = document.getElementById('verifier-languages');
         const languageLinks = {
@@ -149,12 +161,18 @@
                 const c = state.row;
                 const date = escapeHtml(String(c.validade).split('-').reverse().join('/'));
                 if (state.kind === 'valid') {
+                    const displayedLevel = language === 'en' && englishLevels.has(c.nivel)
+                        ? escapeHtml(englishLevels.get(c.nivel))
+                        : escapeHtml(c.nivel);
                     bloco('valida', '✅', copy.validTitle,
-                          (c.nivel ? copy.level + escapeHtml(c.nivel) + ' · ' : '') +
+                          (c.nivel ? copy.level + displayedLevel + ' · ' : '') +
                           copy.validUntil + date + copy.validNote, copy.noNumber);
-                } else {
-                    bloco('invalida', '🔴', state.kind === 'expired' ? copy.expiredTitle : copy.inactiveTitle,
+                } else if (state.kind === 'expired') {
+                    bloco('invalida', '🔴', copy.expiredTitle,
                           copy.endedOn + date + copy.endedNote, copy.noNumber);
+                } else {
+                    bloco('invalida', '🔴', copy.inactiveTitle,
+                          copy.inactiveDate + date + copy.inactiveNote, copy.noNumber);
                 }
             }
         }

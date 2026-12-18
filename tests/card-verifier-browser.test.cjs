@@ -72,9 +72,12 @@ const oldPayload = {endpoint:'/rest/v1/rpc/verificar_carteirinha',method:'POST',
 const longFixture = '?numero=%20asf-qatest01%20&origin=qr&origin=test#fixture';
 
 const cases = [
-  ['valid', {rows:[{valida:true,ativo:true,nivel:'Fixture tier',validade:'2035-12-31'}]}, 'Carteirinha válida', 'Valid membership card','valida',/Nível: Fixture tier.*31\/12\/2035/, /Level: Fixture tier.*31\/12\/2035/],
+  ['valid', {rows:[{valida:true,ativo:true,nivel:'Intermediária',validade:'2035-12-31'}]}, 'Carteirinha válida', 'Valid membership card','valida',/Nível: Intermediária.*31\/12\/2035/, /Level: Intermediate.*31\/12\/2035/],
+  ['valid beginner', {rows:[{valida:true,ativo:true,nivel:'Iniciante',validade:'2035-12-31'}]}, 'Carteirinha válida', 'Valid membership card','valida',/Nível: Iniciante/, /Level: Beginner/],
+  ['valid advanced', {rows:[{valida:true,ativo:true,nivel:'Avançada',validade:'2035-12-31'}]}, 'Carteirinha válida', 'Valid membership card','valida',/Nível: Avançada/, /Level: Advanced/],
+  ['valid unknown level', {rows:[{valida:true,ativo:true,nivel:'Fixture tier',validade:'2035-12-31'}]}, 'Carteirinha válida', 'Valid membership card','valida',/Nível: Fixture tier/, /Level: Fixture tier/],
   ['expired', {rows:[{valida:false,ativo:true,validade:'2020-12-31'}]}, 'Carteirinha expirada', 'Expired membership card','invalida',/Validade encerrada em 31\/12\/2020/, /Validity ended on 31\/12\/2020/],
-  ['inactive', {rows:[{valida:false,ativo:false,validade:'2020-12-31'}]}, 'Carteirinha inativa', 'Inactive membership card','invalida',/Validade encerrada em 31\/12\/2020/, /Validity ended on 31\/12\/2020/],
+  ['inactive', {rows:[{valida:false,ativo:false,validade:'2099-12-31'}]}, 'Carteirinha inativa', 'Inactive membership card','invalida',/Data de vencimento registrada: 31\/12\/2099. Fale com a ASF/, /Recorded expiry date: 31\/12\/2099 .* Contact ASF/],
   ['not found', {rows:[]}, 'Carteirinha não encontrada', 'Membership card not found','invalida',/não consta no registro oficial ASF/, /not in the official ASF registry/],
   ['HTTP error', {httpError:true}, 'Não foi possível confirmar online', 'Unable to verify online','pendente',/Não considere a carteirinha válida/, /Do not accept the card as valid/],
   ['network error', {reject:true}, 'Não foi possível confirmar online', 'Unable to verify online','pendente',/Não considere a carteirinha válida/, /Do not accept the card as valid/],
@@ -84,12 +87,14 @@ for (const [name,fixture,pt,en,cls,ptText,enText] of cases) {
     const {context,page,errors,unexpected} = await openVerifier(fixture,routeURL+longFixture);
     try {
       await status(page,pt,cls,ptText);
+      if (name==='inactive') assert.doesNotMatch(await page.getByRole('status').innerText(),/validade encerrada|renovar/i);
       assert.equal(await page.locator('#verifier-lang-pt').getAttribute('aria-current'),'page');
       assert.equal(await page.locator('#resultado .numero').innerText(),code);
       assert.deepEqual(await page.evaluate(()=>window.__lookups),[oldPayload]);
       const input = new URL(page.url());
       await page.getByRole('link',{name:'English',exact:true}).press('Enter');
       await status(page,en,cls,enText);
+      if (name==='inactive') assert.doesNotMatch(await page.getByRole('status').innerText(),/validity ended|renew/i);
       const translated = new URL(page.url());
       assert.equal(translated.pathname,input.pathname);
       assert.equal(translated.hash,input.hash);
