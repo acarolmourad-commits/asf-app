@@ -1,13 +1,10 @@
 {
-  "date": "2026-12-17T21:35:17.670793+00:00",
-  "total": 157,
-  "ok": 147,
+  "date": "2026-12-18T02:57:02.822782+00:00",
+  "total": 158,
+  "ok": 150,
   "skipped": 8,
-  "broken_count": 2,
-  "broken": [
-    "https://memoria.asf.surf/",
-    "https://previsao.asf.surf/"
-  ],
+  "broken_count": 0,
+  "broken": [],
   "results": [
     {
       "url": "https://achados.asf.surf/",
@@ -181,8 +178,8 @@
     },
     {
       "url": "https://memoria.asf.surf/",
-      "status": "broken",
-      "http": 503
+      "status": "ok",
+      "http": 200
     },
     {
       "url": "https://mental.asf.surf/",
@@ -246,8 +243,8 @@
     },
     {
       "url": "https://previsao.asf.surf/",
-      "status": "broken",
-      "http": 503
+      "status": "ok",
+      "http": 200
     },
     {
       "url": "https://previsao.asf.surf/#comparar-previsao",
@@ -433,6 +430,12 @@
     },
     {
       "url": "/asf-standard.js",
+      "status": "ok",
+      "http": 200,
+      "local": true
+    },
+    {
+      "url": "/beneficios/",
       "status": "ok",
       "http": 200,
       "local": true
