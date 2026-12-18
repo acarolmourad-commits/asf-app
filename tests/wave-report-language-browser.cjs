@@ -10,7 +10,7 @@ const site = 'https://asf.surf';
 const pt = '/guias/boletim-das-ondas/';
 const en = pt + 'en/';
 const hash = '#ficha';
-const diary = '/diario/#da-ficha';
+const diary = '/diario/?lang=en#da-ficha';
 const clipboardKey = 'asf-ficha-para-diario';
 const journalKey = 'asf-diario-surf';
 const types = {'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml'};
@@ -66,7 +66,7 @@ async function verifyTransfer(browser) {
   try {
     const page = await ctx.newPage();
     await page.goto(origin+en+hash);
-    const transfer = page.getByRole('button',{name:'Take my notes to the Surf Journal (Portuguese)'});
+    const transfer = page.getByRole('button',{name:'Take my notes to the Surf Journal'});
     assert(await transfer.isVisible());
     await transfer.press('Enter');
     assert.match(await page.locator('#aviso-ficha').innerText(),/Fill in at least one field/);
@@ -84,13 +84,14 @@ async function verifyTransfer(browser) {
     assert(!await transfer.isVisible());
     await page.emulateMedia({media:'screen'});
     await Promise.all([page.waitForURL(origin+diary),transfer.press('Enter')]);
+    assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.equal(await page.locator('#fNotas').inputValue(),'Beach and landmark: Synthetic beach A\nWhat you observed from the sand: '+literal);
     assert.deepEqual(await page.evaluate(([session,local])=>[sessionStorage.getItem(session),localStorage.getItem(local)],[clipboardKey,journalKey]),[null,null]);
     await page.reload();
     assert.equal(await page.locator('#fNotas').inputValue(),'');
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),journalKey),null);
     assert.deepEqual(ctx.noWrites,[]);
-    console.log('PASS English worksheet: focus on empty, printable literal notes, hand-off once to the unchanged PT journal, no persistence or HTTP writes');
+    console.log('PASS English worksheet: focus on empty, printable literal notes, hand-off once to the EN journal, no persistence or HTTP writes');
   } finally { await ctx.close(); }
 
   const blocked = await browserContext(browser,390,true);
@@ -102,7 +103,7 @@ async function verifyTransfer(browser) {
     const page=await blocked.newPage();
     await page.goto(origin+en+hash);
     await page.getByLabel('Beach and landmark',{exact:true}).fill('Synthetic beach B');
-    await page.getByRole('button',{name:'Take my notes to the Surf Journal (Portuguese)'}).press('Enter');
+    await page.getByRole('button',{name:'Take my notes to the Surf Journal'}).press('Enter');
     assert.match(await page.locator('#aviso-ficha').innerText(),/blocked the transfer.*print the worksheet/);
     assert.equal(page.url(),origin+en+hash);
     assert.equal(await page.getByLabel('Beach and landmark',{exact:true}).inputValue(),'Synthetic beach B');

@@ -46,79 +46,139 @@
     footer{text-align:center;color:#9A9A9A;font-size:12px;padding:20px}
     .empty{color:#9A9A9A;text-align:center;padding:16px;font-size:14px}
     .priv{font-size:12px;color:#666;background:#DCFCE7;padding:10px 14px;border-radius:10px;margin-top:10px}
+    .diario-idioma{display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem;margin-top:.8rem}
+    .diario-idioma a{color:#0e2439;background:#fff;padding:.35rem .55rem;border-radius:.4rem;text-decoration:underline}
+    .diario-idioma a[aria-current="page"]{outline:2px solid currentColor;outline-offset:2px}
   </style>
     <link rel="stylesheet" href="/asf-standard.css?v=20261209">
 <script src="/asf-standard.js?v=20261209" defer></script>
 </head>
 <body class="asf-standard" data-asf-layout="document" data-asf-theme="20261209" data-asf-app="hub">
 <header>
-  <h1>🏄‍♀️ Diário de Surf</h1>
-  <p>Registre suas sessões, mantenha a sequência e evolua no mar • ASF</p>
+  <h1 data-en="🏄‍♀️ Surf Journal">🏄‍♀️ Diário de Surf</h1>
+  <p data-en="Record your sessions, keep your streak and see your progress in the water · ASF">Registre suas sessões, mantenha a sequência e evolua no mar • ASF</p>
+  <nav class="asf-standard-language diario-idioma" aria-label="Idioma"><a href="/diario/" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português</a><a href="/diario/?lang=en" lang="en" hreflang="en">English</a></nav>
 </header>
 <main class="wrap">
+  <noscript><p lang="pt-BR">O Diário precisa de JavaScript para mostrar e guardar sessões.</p><p lang="en">The Surf Journal needs JavaScript to show and save sessions.</p></noscript>
   <div class="card">
-    <h2>📊 Sua evolução</h2>
+    <h2 data-en="📊 Your progress">📊 Sua evolução</h2>
     <div class="stats">
-      <div class="stat"><div class="v" id="sTotal">0</div><div class="l">Sessões</div></div>
-      <div class="stat"><div class="v" id="sHoras">0h</div><div class="l">Horas no mar</div></div>
-      <div class="stat"><div class="v" id="sStreak">0</div><div class="l">Semanas seguidas</div></div>
-      <div class="stat"><div class="v" id="sPraias">0</div><div class="l">Praias diferentes</div></div>
+      <div class="stat"><div class="v" id="sTotal">0</div><div class="l" data-en="Sessions">Sessões</div></div>
+      <div class="stat"><div class="v" id="sHoras">0h</div><div class="l" data-en="Hours in the water">Horas no mar</div></div>
+      <div class="stat"><div class="v" id="sStreak">0</div><div class="l" data-en="Consecutive weeks">Semanas seguidas</div></div>
+      <div class="stat"><div class="v" id="sPraias">0</div><div class="l" data-en="Different beaches">Praias diferentes</div></div>
     </div>
   </div>
 
   <div class="card">
-    <h2>🏆 Badges</h2>
+    <h2 data-en="🏆 Badges">🏆 Badges</h2>
     <div class="badges" id="badges"></div>
   </div>
 
   <form class="card" id="registrar" aria-labelledby="titulo-registro">
-    <h2 id="titulo-registro">Registrar sessão</h2>
-    <label for="fData">Data</label><input type="date" id="fData" required>
-    <label for="fPraia">Praia</label>
+    <h2 id="titulo-registro" data-en="Log a session">Registrar sessão</h2>
+    <label for="fData" data-en="Date">Data</label><input type="date" id="fData" required>
+    <label for="fPraia" data-en="Beach">Praia</label>
     <select id="fPraia">
       <option>Bertioga</option><option>Santos</option><option>São Vicente</option><option>Praia Grande</option>
-      <option>Guarujá</option><option>São Sebastião</option><option>Maresias</option><option>Ubatuba</option><option>Outra</option>
+      <option>Guarujá</option><option>São Sebastião</option><option>Maresias</option><option>Ubatuba</option><option value="Outra" data-en="Other">Outra</option>
     </select>
-    <label for="fDur">Duração (minutos)</label><input type="number" id="fDur" value="60" min="5" step="1" required>
-    <label for="fMar">Como estava o mar?</label>
-    <select id="fMar"><option>🌱 Pequeno e tranquilo</option><option>🌊 Perfeito</option><option>⚡ Grande e desafiador</option><option>💨 Ventando</option></select>
-    <label for="fNotas">Notas (manobras, sensações, aprendizados)</label>
-    <textarea id="fNotas" rows="2" placeholder="Ex: consegui ficar em pé 3x, drop na esquerda..."></textarea>
-    <button type="submit">Salvar sessão</button>
+    <label for="fDur" data-en="Duration (minutes)">Duração (minutos)</label><input type="number" id="fDur" value="60" min="5" step="1" required>
+    <label for="fMar" data-en="What were the sea conditions?">Como estava o mar?</label>
+    <select id="fMar"><option value="🌱 Pequeno e tranquilo" data-en="🌱 Small and calm">🌱 Pequeno e tranquilo</option><option value="🌊 Perfeito" data-en="🌊 Perfect">🌊 Perfeito</option><option value="⚡ Grande e desafiador" data-en="⚡ Big and challenging">⚡ Grande e desafiador</option><option value="💨 Ventando" data-en="💨 Windy">💨 Ventando</option></select>
+    <label for="fNotas" data-en="Notes (skills, how it felt, what you learned)">Notas (manobras, sensações, aprendizados)</label>
+    <textarea id="fNotas" rows="2" placeholder="Ex: consegui ficar em pé 3x, drop na esquerda..." data-en-placeholder="Example: stood up three times, took off to the left…"></textarea>
+    <button type="submit" data-en="Save session">Salvar sessão</button>
     <p id="aviso-diario" role="status" aria-live="polite"></p>
-    <p class="priv">O diário guarda suas sessões neste navegador. Você pode voltar para reler as notas. Limpar os dados do site apaga os registros.</p>
+    <p class="priv" data-en="The journal keeps your sessions in this browser. You can come back to read your notes. Clearing site data deletes your entries.">O diário guarda suas sessões neste navegador. Você pode voltar para reler as notas. Limpar os dados do site apaga os registros.</p>
   </form>
 
   <div class="card">
-    <h2 id="historico" tabindex="-1">Sessões recentes</h2>
+    <h2 id="historico" tabindex="-1" data-en="Recent sessions">Sessões recentes</h2>
     <div id="entries"></div>
     <details id="sessoes-anteriores" hidden>
-      <summary>Sessões anteriores</summary>
+      <summary data-en="Earlier sessions">Sessões anteriores</summary>
       <div id="entries-anteriores"></div>
     </details>
   </div>
 
   <div class="card">
-    <h2>🔗 Explore mais</h2>
+    <h2 data-en="🔗 Explore more">🔗 Explore mais</h2>
     <div class="links">
-      <a href="../">🏄‍♀️ <span>ASF App</span> — home da comunidade</a>
-      <a href="https://glossario.asf.surf/">Procurar no Glossário um termo da aula</a>
-      <a href="../apps/#roteiro">Planejar a próxima sessão com os apps ASF</a>
-      <a href="../guias/boletim-das-ondas/#ficha">Preparar a ficha do boletim antes de sair</a>
-      <a href="../guias/pos-surf-e-aprendizado/#rever-sessao">Usar as notas para planejar a próxima aula</a>
-      <a href="https://previsao.asf.surf/">Consultar a previsão de ondas</a>
-      <a href="../mareas/">🌙 Guia de marés e fases da lua</a>
-      <a href="../bem-estar/surf-saude-mental-mulheres.html">💆 Surf e saúde mental</a>
-      <a href="https://praia.digital/apps/" target="_blank" rel="noopener">🧮 <span>Praia Digital Apps</span> — simuladores imobiliários do litoral</a>
+      <a href="../" data-en-href="/?lang=en">🏄‍♀️ <span>ASF App</span><span data-en=" — community home"> — home da comunidade</span></a>
+      <a href="https://glossario.asf.surf/" data-en="Look up a term from your lesson in the surf glossary (Portuguese)">Procurar no Glossário um termo da aula</a>
+      <a href="../apps/#roteiro" data-en="Plan your next session with ASF apps (Portuguese)">Planejar a próxima sessão com os apps ASF</a>
+      <a href="../guias/boletim-das-ondas/#ficha" data-en="Prepare the surf session worksheet before you leave" data-en-href="/guias/boletim-das-ondas/en/#ficha">Preparar a ficha do boletim antes de sair</a>
+      <a href="../guias/pos-surf-e-aprendizado/#rever-sessao" data-en="Use your notes to plan the next lesson (Portuguese)">Usar as notas para planejar a próxima aula</a>
+      <a href="https://previsao.asf.surf/" data-en="Check the surf forecast" data-en-href="https://previsao.asf.surf/?lang=en">Consultar a previsão de ondas</a>
+      <a href="../mareas/" data-en="🌙 Tide and moon phase guide (Portuguese)">🌙 Guia de marés e fases da lua</a>
+      <a href="../bem-estar/surf-saude-mental-mulheres.html" data-en="💆 Surfing and mental health (Portuguese)">💆 Surf e saúde mental</a>
+      <a href="https://praia.digital/apps/" target="_blank" rel="noopener">🧮 <span>Praia Digital Apps</span><span data-en=" — coastal property tools (Portuguese)"> — simuladores imobiliários do litoral</span></a>
     </div>
   </div>
 </main>
-<footer>ASF — Associação de Surf Feminino • <a href="../" style="color:#00A8CC">Voltar ao app</a></footer>
+<footer><span data-en="ASF · Associação de Surf Feminino (Women’s Surfing Association) · ">ASF — Associação de Surf Feminino • </span><a href="../" data-en-href="/?lang=en" data-en="Back to ASF" style="color:#00A8CC">Voltar ao app</a></footer>
 <script>
 const KEY = 'asf-diario-surf';
 const form = document.getElementById('registrar');
 const statusDiario = document.getElementById('aviso-diario');
 const notes = document.getElementById('fNotas');
+
+const englishText = new Map([["Primeira sessão","First session"],["3 sessões","3 sessions"],["10 sessões","10 sessions"],["25 sessões","25 sessions"],["5 horas no mar","5 hours in the water"],["Exploradora (3 praias)","Explorer (3 beaches)"],["4 semanas seguidas","4 consecutive weeks"],["Nenhuma sessão ainda. Registre a primeira!","No sessions yet. Log your first one!"],["Excluir","Delete"],["O histórico mudou. Confira a lista antes de excluir.","The journal changed. Check the list before deleting."],["Sessão excluída.","Session deleted."],["O navegador não conseguiu excluir a sessão.","The browser could not delete the session."],["O navegador não conseguiu abrir o histórico. Seus registros foram preservados.","The browser could not open your history. Your entries were kept."],["O navegador não conseguiu salvar. Suas notas continuam no campo acima.","The browser could not save the session. Your notes are still in the field above."],["Sessão salva neste navegador.","Session saved in this browser."],["Notas da ficha adicionadas. Revise a data, a praia e a duração antes de salvar.","Worksheet notes added. Check the date, beach and duration before saving."],["Não foi possível trazer a ficha. Você pode copiar as notas manualmente.","The worksheet notes could not be transferred. You can copy the notes manually."],["Outra","Other"],["🌱 Pequeno e tranquilo","🌱 Small and calm"],["🌊 Perfeito","🌊 Perfect"],["⚡ Grande e desafiador","⚡ Big and challenging"],["💨 Ventando","💨 Windy"],["Pequeno","Small"],["Médio","Medium"],["Grande","Big"]]);
+const originalTitle = document.title;
+const description = document.querySelector('meta[name="description"]');
+const originalDescription = description.content;
+const languageNav = document.querySelector('.diario-idioma');
+const texts = [...document.querySelectorAll('[data-en]')].map(node => [node, node.textContent]);
+const placeholders = [...document.querySelectorAll('[data-en-placeholder]')].map(node => [node, node.placeholder]);
+const destinations = [...document.querySelectorAll('[data-en-href]')].map(node => [node, node.getAttribute('href')]);
+let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'pt-BR';
+let statusText = '';
+const t = value => lang === 'en' ? englishText.get(value) || value : value;
+function setStatus(value) {
+  statusText = value;
+  statusDiario.textContent = t(value);
+}
+function targetOf(next) {
+  const target = new URL(location.href);
+  if (next === 'en') target.searchParams.set('lang', 'en');
+  else target.searchParams.delete('lang');
+  return target;
+}
+function showLanguage() {
+  const en = lang === 'en';
+  document.documentElement.lang = lang;
+  document.title = en ? 'ASF Surf Journal | Record your sessions' : originalTitle;
+  description.content = en ? 'Log your surf sessions, review your notes and follow your progress. Your records stay in this browser.' : originalDescription;
+  languageNav.setAttribute('aria-label', en ? 'Language' : 'Idioma');
+  for (const [node, pt] of texts) node.textContent = en ? node.dataset.en : pt;
+  for (const [node, pt] of placeholders) node.placeholder = en ? node.dataset.enPlaceholder : pt;
+  for (const [node, pt] of destinations) node.setAttribute('href', en ? node.dataset.enHref : pt);
+  for (const link of languageNav.querySelectorAll('a[hreflang]')) {
+    link.href = targetOf(link.hreflang).href;
+    if (link.hreflang === lang) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  setStatus(statusText);
+}
+languageNav.addEventListener('click', event => {
+  const link = event.target.closest('a[hreflang]');
+  if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (link.hreflang === lang) return;
+  const target = targetOf(link.hreflang);
+  // Switching language must not reload the form or move notes to a new storage key.
+  try { history.replaceState(history.state, '', target.href); } catch {}
+  lang = link.hreflang;
+  showLanguage();
+  render();
+  window.dispatchEvent(new CustomEvent('asf:languagechange', {detail:{lang}}));
+});
+window.addEventListener('hashchange', () => {
+  for (const link of languageNav.querySelectorAll('a[hreflang]')) link.href = targetOf(link.hreflang).href;
+});
+showLanguage();
 const today = new Date();
 const pad = n => String(n).padStart(2, '0');
 document.getElementById('fData').value = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
@@ -160,43 +220,43 @@ function showRecent(entries) {
   if (!sorted.length) {
     const empty = document.createElement('p');
     empty.className = 'empty';
-    empty.textContent = 'Nenhuma sessão ainda. Registre a primeira!';
+    empty.textContent = t('Nenhuma sessão ainda. Registre a primeira!');
     container.append(empty);
     return;
   }
   for (const [position, {entry, index}] of sorted.entries()) {
     const row = document.createElement('article');
     row.className = 'entry';
-    const date = new Date(entry.data + 'T12:00:00').toLocaleDateString('pt-BR');
+    const date = new Date(entry.data + 'T12:00:00').toLocaleDateString(lang);
     const location = document.createElement('b');
-    location.textContent = entry.praia;
+    location.textContent = lang === 'en' && entry.praia === 'Outra' ? 'Other' : entry.praia;
     const details = document.createElement('div');
     details.className = 'meta';
     details.textContent = [date, entry.dur + ' min', entry.notas].filter(Boolean).join(' • ');
     const remove = document.createElement('button');
     remove.className = 'del';
     remove.type = 'button';
-    remove.textContent = 'Excluir';
-    remove.setAttribute('aria-label', 'Excluir sessão de ' + date + ' em ' + entry.praia);
+    remove.textContent = t('Excluir');
+    remove.setAttribute('aria-label', lang === 'en' ? 'Delete session on ' + date + ' at ' + location.textContent : 'Excluir sessão de ' + date + ' em ' + entry.praia);
     remove.addEventListener('click', () => {
-      if (!confirm('Excluir a sessão de ' + date + ' em ' + entry.praia + '?')) return;
+      if (!confirm(lang === 'en' ? 'Delete the session on ' + date + ' at ' + location.textContent + '?' : 'Excluir a sessão de ' + date + ' em ' + entry.praia + '?')) return;
       try {
         const current = readEntries();
         if (JSON.stringify(current) !== JSON.stringify(entries)) {
           render();
-          statusDiario.textContent = 'O histórico mudou. Confira a lista antes de excluir.';
+          setStatus('O histórico mudou. Confira a lista antes de excluir.');
           return;
         }
         current.splice(index, 1);
         localStorage.setItem(KEY, JSON.stringify(current));
         render();
-        statusDiario.textContent = 'Sessão excluída.';
+        setStatus('Sessão excluída.');
         document.getElementById('historico').focus();
       } catch {
-        statusDiario.textContent = 'O navegador não conseguiu excluir a sessão.';
+        setStatus('O navegador não conseguiu excluir a sessão.');
       }
     });
-    row.append(remove, location, ' — ' + entry.mar, details);
+    row.append(remove, location, ' — ' + t(entry.mar), details);
     const list = position < 10 ? container : olderEntries;
     list.append(row);
   }
@@ -210,10 +270,10 @@ function render() {
     document.getElementById('sStreak').textContent = streak(entries);
     document.getElementById('sPraias').textContent = new Set(entries.map(e => e.praia)).size;
     document.getElementById('badges').innerHTML = BADGES.map(b =>
-      `<span class="badge ${b.test(entries) ? 'on' : ''}">${b.icon} ${b.name}</span>`).join('');
+      `<span class="badge ${b.test(entries) ? 'on' : ''}">${b.icon} ${t(b.name)}</span>`).join('');
     showRecent(entries);
   } catch {
-    statusDiario.textContent = 'O navegador não conseguiu abrir o histórico. Seus registros foram preservados.';
+    setStatus('O navegador não conseguiu abrir o histórico. Seus registros foram preservados.');
   }
 }
 
@@ -231,12 +291,12 @@ form.addEventListener('submit', event => {
     });
     localStorage.setItem(KEY, JSON.stringify(entries));
   } catch {
-    statusDiario.textContent = 'O navegador não conseguiu salvar. Suas notas continuam no campo acima.';
+    setStatus('O navegador não conseguiu salvar. Suas notas continuam no campo acima.');
     return;
   }
   notes.value = '';
   render();
-  statusDiario.textContent = 'Sessão salva neste navegador.';
+  setStatus('Sessão salva neste navegador.');
 });
 
 window.addEventListener('storage', event => {
@@ -250,11 +310,11 @@ if (location.hash === '#da-ficha') {
     if (draft) {
       notes.value = [notes.value, draft].filter(Boolean).join('\n\n');
       sessionStorage.removeItem('asf-ficha-para-diario');
-      statusDiario.textContent = 'Notas da ficha adicionadas. Revise a data, a praia e a duração antes de salvar.';
+      setStatus('Notas da ficha adicionadas. Revise a data, a praia e a duração antes de salvar.');
       notes.focus();
     }
   } catch {
-    statusDiario.textContent = 'Não foi possível trazer a ficha. Você pode copiar as notas manualmente.';
+    setStatus('Não foi possível trazer a ficha. Você pode copiar as notas manualmente.');
   }
 }
 </script>
