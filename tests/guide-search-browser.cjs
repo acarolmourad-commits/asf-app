@@ -78,7 +78,7 @@ async function checkJournalEntryLinks(browser,base,width){
         const search=page.getByRole('searchbox',{name:searchName,exact:true});
         const link=page.locator('#'+id);
         if(id==='catalog-surf-journal'){
-          await search.fill(english?'journal':'diario');
+          await search.fill(english?'journal':'registro de sessoes');
           assert.equal(await page.locator('.cat .app:visible').count(),1,'Journal remains searchable in both languages');
           assert.match(await link.innerText(),english?/Journal/:/Diário/);
         }else{
