@@ -64,6 +64,11 @@ async function menuFocusVisible(page) {
     assert.equal(await fallbackInclusion.getByRole('link',{name:'Acesso à praia e ao surfe adaptado',exact:true}).getAttribute('href'),'apps/#inclusao-no-surfe');
     assert(await fallbackInclusion.locator('#asf-mar-de-acessos-note [lang="pt-BR"]').isVisible());
     assert(await fallbackInclusion.locator('#asf-mar-de-acessos-note [lang="en"]').isHidden());
+    const fallbackWorksheet=fallbackPage.locator('#forecast-journey-home').getByRole('link',{name:'ficha do boletim',exact:true});
+    assert.equal(await fallbackWorksheet.getAttribute('href'),'guias/boletim-das-ondas/#ficha');
+    await Promise.all([fallbackPage.waitForURL(origin+'/guias/boletim-das-ondas/#ficha'),fallbackWorksheet.press('Enter')]);
+    assert.equal(await fallbackPage.locator('#ficha:target').count(),1);
+    await fallbackPage.goto(origin+'/');
     const fallbackCompare=fallbackPage.locator('#forecast-journey-home + #forecast-compare-home').getByRole('link',{name:'Como comparar duas previsões de ondas',exact:true});
     assert.equal(await fallbackCompare.getAttribute('href'),forecastComparePt);
     await fallbackPage.locator('#forecast-journey-home a').last().focus();
@@ -104,7 +109,20 @@ async function menuFocusVisible(page) {
           assert.equal(await card.count(),1,'Only the existing forecast card is promoted');
           assert.equal(await page.getByText(/os avisos oficiais da Marinha/).count(),1);
           const journey=page.locator('#forecast-journey-home');
-          const journeyLink=journey.locator('a[data-en-href]');
+          const journeyLink=journey.locator('a[data-en-href^="https://previsao.asf.surf/"]');
+          const worksheet=journey.locator('a[data-en-href="guias/boletim-das-ondas/en/#ficha"]');
+          const worksheetPt='guias/boletim-das-ondas/#ficha', worksheetEn='guias/boletim-das-ondas/en/#ficha';
+          const followWorksheet=async(label,dest,lang)=>{
+            await waitFor(()=>worksheet.getAttribute('href').then(x=>x===dest),'localized worksheet URL');
+            assert.equal(await worksheet.innerText(),label);
+            await journeyLink.focus();
+            await page.keyboard.press('Tab');
+            assert(await worksheet.evaluate(link=>link===document.activeElement),'worksheet remains next in the journey');
+            await Promise.all([page.waitForURL(origin+'/'+dest),page.keyboard.press('Enter')]);
+            assert.equal(await page.locator('html').getAttribute('lang'),lang);
+            await page.locator('#ficha:target').waitFor();
+            await home();
+          };
           const compare=page.locator('#forecast-journey-home + #forecast-compare-home > a');
           const followCompare=async (label,dest) => {
             await waitFor(()=>compare.getAttribute('href').then(href=>href===dest),'localized comparison URL');
@@ -118,8 +136,10 @@ async function menuFocusVisible(page) {
           const registry=JSON.parse(fs.readFileSync(path.join(root,'data/apps.json'),'utf8'));
           assert.equal(registry.apps.find(app=>app.slug==='asf-previsao').url,pt);
           const otherJourneyLinks=()=>journey.locator('a:not([data-en-href])').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
-          const otherExpected=['guias/boletim-das-ondas/#ficha','surf-trip/#bate-volta','surf-trip/','surf-trip/#checklist','diario/#registrar'];
-          assert.equal(await journeyLink.count(),1,'only the existing forecast link changes destination in this journey');
+          const otherExpected=['surf-trip/#bate-volta','surf-trip/','surf-trip/#checklist','diario/#registrar'];
+          assert.equal(await journeyLink.count(),1);
+          assert.equal(await journey.locator('a[data-en-href]').count(),2,'only the forecast and its worksheet have explicit localized destinations');
+          await followWorksheet('ficha do boletim',worksheetPt,'pt-BR');
           assert.equal(await journeyLink.getAttribute('href'),pt);
           assert.equal(await journeyLink.innerText(),'previsão de ondas');
           assert.match(await journey.innerText(),/não como garantia de segurança/);
@@ -142,6 +162,7 @@ async function menuFocusVisible(page) {
           assert.equal(await page.evaluate(()=>localStorage.getItem('asf-language')),'en');
           await page.reload();
           await waitFor(()=>journeyLink.getAttribute('href').then(x=>x===en),'English contextual forecast preference survives reload');
+          await followWorksheet('forecast worksheet',worksheetEn,'en');
           await followCompare('How to compare two wave forecasts',forecastCompareEn);
           await journeyLink.press('Enter');
           await page.waitForURL(en);
@@ -159,6 +180,7 @@ async function menuFocusVisible(page) {
           assert.deepEqual(await otherJourneyLinks(),otherExpected);
           assert.equal(await page.evaluate(()=>localStorage.getItem('asf-language')),'pt-BR');
           assert.equal(await compare.getAttribute('href'),forecastComparePt);
+          await waitFor(()=>worksheet.getAttribute('href').then(x=>x===worksheetPt),'Restored Portuguese worksheet URL');
           assert.equal(await compare.innerText(),'Como comparar duas previsões de ondas');
           console.log(`${width}px: comparação sai da jornada por teclado em PT/EN; card e orientação de segurança preservados`);
           const inclusionBlock=page.locator('#asf-voluntariado-link');
