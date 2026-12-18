@@ -188,6 +188,12 @@ function sourceFile(repo,relative,variant){
  if(data===null&&fs.existsSync(file)&&fs.statSync(file).isFile())data=fs.readFileSync(file);
  sourceCache.set(key,data);return data;
 }
+// Keep the verified English partner routes in the same language as the catalog.
+for(const entry of ["asf-app:parcerias/lapoint/en/index.html","asf-app:parcerias/stoke-travel/en/index.html"]){
+ const configured=contentLinkMigrations.get(entry);
+ const previous=configured?(Array.isArray(configured)?configured:[configured]):[];
+ contentLinkMigrations.set(entry,[...previous,{from:'https://asf.surf/parcerias/',to:'https://asf.surf/parcerias/en/'}]);
+}
 function inventories(){
  const pinned=new Map((manifest.repositories||[]).map(item=>[item.name,item]));
  const names=pinned.size?[...pinned.keys()]:fs.readdirSync(reposRoot).filter(name=>/^asf-/.test(name)&&fs.existsSync(path.join(reposRoot,name,'index.html')));
