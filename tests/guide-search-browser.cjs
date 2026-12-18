@@ -55,15 +55,14 @@ async function checkGearReturn(page,base,language){
 }
 async function checkBenefitsCardRoute(page,base,language){
   const english=language==='en';
-  const href='/beneficios/#usar-carteirinha';
+  const href=(english?'/beneficios/en/':'/beneficios/')+'#usar-carteirinha';
   const guide=page.url();
   const hero=page.locator('section[aria-labelledby="viagem-com-asf"]');
-  const label=english?'See how to use it in the Benefits Centre (in Portuguese)':'Veja como usá-la na Central de Benefícios';
+  const label=english?'See how to use it in the Benefits Centre':'Veja como usá-la na Central de Benefícios';
   const link=hero.getByRole('link',{name:label,exact:true});
   assert.equal(await hero.locator('a[href="'+href+'"]').count(),1);
   assert.equal(await page.locator('.cat a[href="'+href+'"]').count(),0);
   assert.equal(await link.getAttribute('href'),href);
-  assert.equal(await link.getAttribute('hreflang'),'pt-BR');
   assert.equal(await link.locator('span:visible').count(),1);
   assert.equal(await link.locator('span:visible').getAttribute('lang'),english?'en':'pt-BR');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no overflow near the benefits shortcut');
@@ -72,11 +71,55 @@ async function checkBenefitsCardRoute(page,base,language){
   await Promise.all([page.waitForURL(base+href),page.keyboard.press('Enter')]);
   const title=page.locator('h2#usar-carteirinha:target');
   await title.waitFor({state:'visible'});
-  assert.equal(await title.innerText(),'Como usar a carteirinha em uma viagem');
-  assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
+  assert.equal(await title.innerText(),english?'How to use your membership card when travelling':'Como usar a carteirinha em uma viagem');
+  assert.equal(await page.locator('html').getAttribute('lang'),english?'en':'pt-BR');
   await page.goBack();
   await page.waitForURL(guide);
   await link.waitFor({state:'visible'});
+}
+async function checkBenefitsWithoutJavascript(browser,base,width){
+  const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false,serviceWorkers:'block'});
+  await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+  const page=await context.newPage();
+  try {
+    await page.goto(base+'/beneficios/#usar-carteirinha');
+    const ptSwitch=page.getByRole('link',{name:'Read these instructions in English',exact:true});
+    await ptSwitch.focus();
+    await Promise.all([page.waitForURL(base+'/beneficios/en/#usar-carteirinha'),page.keyboard.press('Enter')]);
+    assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    await page.getByRole('heading',{name:'How to use your membership card when travelling',exact:true}).waitFor();
+    assert.equal(await page.getByText('Confirmed benefit',{exact:true}).count(),4);
+    assert.equal(await page.locator('a[href="/parcerias/lapoint/en/#beneficio"]').count(),2);
+    assert.equal(await page.locator('a[href="/parcerias/stoke-travel/en/#beneficio"]').count(),2);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    const enSwitch=page.getByRole('link',{name:'Leia estas orientações em português',exact:true});
+    await enSwitch.focus();
+    await Promise.all([page.waitForURL(base+'/beneficios/#usar-carteirinha'),page.keyboard.press('Enter')]);
+    assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
+    assert.equal(await page.getByText('Benefício confirmado',{exact:true}).count(),4);
+  } finally {
+    await context.close();
+  }
+}
+async function checkEnglishBenefitsWhenStorageIsBlocked(browser,base,width){
+  const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+  await context.addInitScript(()=>{
+    for (const method of ['getItem','setItem','removeItem']) {
+      Storage.prototype[method]=()=>{throw new DOMException('Storage disabled for this test','SecurityError');};
+    }
+  });
+  await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+  const page=await context.newPage();
+  try {
+    await page.goto(base+'/guia-apps.html?lang=en#viagem-com-asf');
+    const link=page.getByRole('link',{name:'See how to use it in the Benefits Centre',exact:true});
+    await link.focus();
+    await Promise.all([page.waitForURL(base+'/beneficios/en/#usar-carteirinha'),page.keyboard.press('Enter')]);
+    await page.getByRole('heading',{name:'How to use your membership card when travelling',exact:true}).waitFor();
+    assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  } finally {
+    await context.close();
+  }
 }
 async function checkPackingJourney(page,base,language){
   const english=language==='en';
@@ -125,4 +168,4 @@ async function checkPackingJourney(page,base,language){
   // Restore the caller's language preference before assertions on links without a query.
   await page.getByRole('button',{name:english?'English':'Português',exact:true}).click();
 }
-(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;let browser;try{browser=await chromium.launch({headless:true,...(process.env.ASF_CHROMIUM_PATH?{executablePath:process.env.ASF_CHROMIUM_PATH}:{})});for(const width of [360,1365]){const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});await ctx.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin===base)return r.continue();if(u.hostname==='acarolmourad-commits.github.io'&&u.pathname.startsWith('/asf-app/')){const p=path.join(root,u.pathname.replace('/asf-app/',''));if(fs.existsSync(p)&&fs.statSync(p).isFile())return r.fulfill({path:p,contentType:p.endsWith('.js')?'text/javascript':undefined});}return r.abort();});const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/guia-apps.html');await page.locator('#chips-cat .chip').first().waitFor();await page.locator('#asf-language-control').waitFor();const input=page.getByRole('searchbox',{name:'Nome ou atividade',exact:true});assert.equal(await page.locator('.cat .app:visible').count(),50);await input.fill('previsao');assert.ok(await page.locator('.cat .app:visible').count()>0);const unaccented=await page.locator('#cont').textContent();await input.fill('previsão');assert.equal(await page.locator('#cont').textContent(),unaccented);await page.locator('#chips-cat').getByRole('button',{name:/Treino/}).click();await page.locator('#sem-resultados').waitFor({state:'visible'});assert.equal(await page.locator('#cont').textContent(),'0');await page.getByRole('button',{name:'Limpar busca e categoria',exact:true}).click();assert.equal(await input.inputValue(),'');assert.equal(await input.evaluate(e=>e===document.activeElement),true);assert.equal(await page.locator('.cat .app:visible').count(),50);assert.equal(await page.locator('#chips-cat button[aria-pressed=true]').textContent(),'Todas');assert.equal(await page.locator('#sem-resultados').isVisible(),false);await input.fill('zzzzzzz');assert.equal(await page.locator('#sem-resultados').isVisible(),true);await page.locator('#limpar-busca').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('.cat .app:visible').count(),50);await page.getByRole('button',{name:'English',exact:true}).click();await page.getByRole('searchbox',{name:'Name or activity',exact:true}).fill('zzzzzzz');assert.match(await page.locator('#sem-resultados').textContent(),/^No apps match/);await page.getByRole('button',{name:'Clear search and category',exact:true}).click();assert.equal(await page.locator('.cat .app:visible').count(),50);await page.getByRole('button',{name:'Português',exact:true}).click();assert.equal(await page.getByRole('searchbox',{name:'Nome ou atividade',exact:true}).count(),1);await page.locator('#buscar-apps').scrollIntoViewIfNeeded();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow');await page.screenshot({path:path.join(output,'guide-'+width+'.png')});await checkPackingJourney(page,base,'pt');await checkBenefitsCardRoute(page,base,'pt');await checkNetworkHighlights(page,base,'pt');await checkGearReturn(page,base,'pt');await page.goto(base+'/guia-apps.html#rotas-aprender');await page.getByRole('button',{name:'English',exact:true}).click();assert.equal(await page.locator('.cat .app:visible').count(),50);await checkPackingJourney(page,base,'en');await checkBenefitsCardRoute(page,base,'en');await checkNetworkHighlights(page,base,'en');await checkGearReturn(page,base,'en');assert.deepEqual(errors,[]);console.log(JSON.stringify({width,catalog:50,accentSearch:true,combinedFilters:true,emptyState:true,keyboardReset:true,english:true,gearReturnBothLanguages:true,networkHighlightsBothLanguages:true,packingJourneyBothLanguages:true,errors}));await ctx.close();}}finally{await browser?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;let browser;try{browser=await chromium.launch({headless:true,...(process.env.ASF_CHROMIUM_PATH?{executablePath:process.env.ASF_CHROMIUM_PATH}:{})});for(const width of [360,1365]){const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});await ctx.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin===base)return r.continue();if(u.hostname==='acarolmourad-commits.github.io'&&u.pathname.startsWith('/asf-app/')){const p=path.join(root,u.pathname.replace('/asf-app/',''));if(fs.existsSync(p)&&fs.statSync(p).isFile())return r.fulfill({path:p,contentType:p.endsWith('.js')?'text/javascript':undefined});}return r.abort();});const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/guia-apps.html');await page.locator('#chips-cat .chip').first().waitFor();await page.locator('#asf-language-control').waitFor();const input=page.getByRole('searchbox',{name:'Nome ou atividade',exact:true});assert.equal(await page.locator('.cat .app:visible').count(),50);await input.fill('previsao');assert.ok(await page.locator('.cat .app:visible').count()>0);const unaccented=await page.locator('#cont').textContent();await input.fill('previsão');assert.equal(await page.locator('#cont').textContent(),unaccented);await page.locator('#chips-cat').getByRole('button',{name:/Treino/}).click();await page.locator('#sem-resultados').waitFor({state:'visible'});assert.equal(await page.locator('#cont').textContent(),'0');await page.getByRole('button',{name:'Limpar busca e categoria',exact:true}).click();assert.equal(await input.inputValue(),'');assert.equal(await input.evaluate(e=>e===document.activeElement),true);assert.equal(await page.locator('.cat .app:visible').count(),50);assert.equal(await page.locator('#chips-cat button[aria-pressed=true]').textContent(),'Todas');assert.equal(await page.locator('#sem-resultados').isVisible(),false);await input.fill('zzzzzzz');assert.equal(await page.locator('#sem-resultados').isVisible(),true);await page.locator('#limpar-busca').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('.cat .app:visible').count(),50);await page.getByRole('button',{name:'English',exact:true}).click();await page.getByRole('searchbox',{name:'Name or activity',exact:true}).fill('zzzzzzz');assert.match(await page.locator('#sem-resultados').textContent(),/^No apps match/);await page.getByRole('button',{name:'Clear search and category',exact:true}).click();assert.equal(await page.locator('.cat .app:visible').count(),50);await page.getByRole('button',{name:'Português',exact:true}).click();assert.equal(await page.getByRole('searchbox',{name:'Nome ou atividade',exact:true}).count(),1);await page.locator('#buscar-apps').scrollIntoViewIfNeeded();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow');await page.screenshot({path:path.join(output,'guide-'+width+'.png')});await checkPackingJourney(page,base,'pt');await checkBenefitsCardRoute(page,base,'pt');await checkNetworkHighlights(page,base,'pt');await checkGearReturn(page,base,'pt');await page.goto(base+'/guia-apps.html#rotas-aprender');await page.getByRole('button',{name:'English',exact:true}).click();assert.equal(await page.locator('.cat .app:visible').count(),50);await checkPackingJourney(page,base,'en');await checkBenefitsCardRoute(page,base,'en');await checkNetworkHighlights(page,base,'en');await checkGearReturn(page,base,'en');await checkBenefitsWithoutJavascript(browser,base,width);await checkEnglishBenefitsWhenStorageIsBlocked(browser,base,width);assert.deepEqual(errors,[]);console.log(JSON.stringify({width,catalog:50,accentSearch:true,combinedFilters:true,emptyState:true,keyboardReset:true,english:true,gearReturnBothLanguages:true,networkHighlightsBothLanguages:true,packingJourneyBothLanguages:true,errors}));await ctx.close();}}finally{await browser?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1});

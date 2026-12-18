@@ -22,6 +22,8 @@ const expectedVersion = String(manifest.version || '20261209');
 const requestedFilter = process.env.ASF_LAYOUT_FILTER ? new RegExp(process.env.ASF_LAYOUT_FILTER) : null;
 // Exact editorial link migrations, approved only for the named hub pages.
 const contentLinkMigrations = new Map([
+ ['asf-app:parcerias/lapoint/en/index.html',{from:'https://asf.surf/beneficios/',to:'https://asf.surf/beneficios/en/'}],
+ ['asf-app:parcerias/stoke-travel/en/index.html',{from:'https://asf.surf/beneficios/',to:'https://asf.surf/beneficios/en/'}],
  ['asf-app:mareas/index.html', [
   {from:'https://praia.digital/apps/simulador-roi-temporada/',to:'https://praias.asf.surf/'},
   {from:'https://asf.surf/previsao-surf/',to:'https://previsao.asf.surf/'}
