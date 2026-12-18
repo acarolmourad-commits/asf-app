@@ -55,7 +55,7 @@ test('sends English readers to real translations or accurately labeled summaries
   assert.match(benefits, /<html lang="en">/);
   assert.match(benefits, /href="\/parcerias\/en\/" hreflang="en">Partnerships<\/a>/);
   assert.doesNotMatch(benefits, /href="\/parcerias\/"[^>]*>Partnerships \(in Portuguese\)/);
-  assert.match(en, /href="\/emitir\.html" hreflang="pt-BR">My membership card \(in Portuguese\)/);
+  assert.match(en, /href="\/emitir\.html\?lang=en" hreflang="en">My membership card<\/a>/);
 });
 
 test('sitemaps list each published catalog language exactly once', () => {
