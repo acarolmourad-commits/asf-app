@@ -57,6 +57,8 @@ async function contextFor(browser, options={}){
 }
 const go=(page,url)=>page.goto(origin+url,{waitUntil:'domcontentloaded'});
 async function checkSelection(page,lang){
+ // Click may reach the new document before the boot script has set its locale.
+ await page.locator(`#asf-card-language a[lang="${lang}"][aria-current]`).waitFor({state:'attached'});
  assert.equal(await page.locator('html').getAttribute('lang'),lang);
  const active=page.locator('#asf-card-language a[aria-current]');
  assert.equal(await active.count(),1);

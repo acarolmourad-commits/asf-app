@@ -124,7 +124,11 @@ const contentLinkMigrations = new Map([
   {from:'https://praia.digital/apps/',to:'https://equipamento.asf.surf/'},
   {from:'https://asf.surf/previsao-surf/',to:'https://previsao.asf.surf/'}
  ]],
- ['asf-app:apps/index.html',{from:'https://praia.digital/apps/',to:'https://asf.surf/devolucao-equipamento/'}],
+ ['asf-app:apps/index.html',[
+  {from:'https://praia.digital/apps/',to:'https://asf.surf/devolucao-equipamento/'},
+  {from:'https://asf.surf/parcerias/surfside-maresias/#english',to:'https://asf.surf/parcerias/surfside-maresias/en/#reserva'},
+  {from:'https://asf.surf/parcerias/surfmappers/#english',to:'https://asf.surf/parcerias/surfmappers/en/#apresentacao'}
+ ]],
  ['asf-app:aprender/primeira-prancha-de-surf.html', [{from:'https://acarolmourad-commits.github.io/asf-volume/',to:'https://volume.asf.surf/'},
   {from:'https://acarolmourad-commits.github.io/asf-leitura/',to:'https://leitura.asf.surf/'},
   {from:'https://acarolmourad-commits.github.io/asf-manobras/',to:'https://manobras.asf.surf/'},

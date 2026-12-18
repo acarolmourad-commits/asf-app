@@ -162,3 +162,28 @@ test('English Benefits links go to the right deep sections instead of Portuguese
     assert.ok(!benefits.includes('/parcerias/' + slug + '/#english'));
   }
 });
+
+
+test('both authorized ParaSurf editorials offer the same complete English volunteering guidance', () => {
+  for (const file of ['apps/index.html','aprender/como-comecar-a-surfar-mulheres.html']) {
+    const html = read(file);
+    const original = html.match(/<section[^>]+aria-labelledby="voluntariado-parasurf">[\s\S]*?<\/section>/)?.[0];
+    const translated = html.match(/<section[^>]+lang="en" aria-labelledby="volunteer-parasurf"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.match(original, /Depois dessa visita, você conversa com o time sobre como contribuir de acordo com sua experiência e disponibilidade/);
+    assert.match(original, /href="#volunteer-parasurf" lang="en"/);
+    assert.match(translated, /visit the initiative at the beach\. After that visit, you can talk to the team about how to help based on your experience and availability/);
+    assert.match(translated, /href="#voluntariado-parasurf" lang="pt-BR"/);
+    assert.doesNotMatch(translated, /discount|membership|card benefit/i);
+    for (const href of ['https://www.instagram.com/institutoparasurf/','mailto:institutoparasurf@gmail.com']) {
+      assert.ok(original.includes('href="' + href + '"'));
+      assert.ok(translated.includes('href="' + href + '"'));
+    }
+  }
+});
+
+test('the apps’ English journeys use the English volunteering block and the published partner pages', () => {
+  const html = read('apps/index.html');
+  assert.match(html, /href="#volunteer-parasurf">Instituto ParaSurf’s guidance/);
+  assert.match(html, /href="\.\.\/parcerias\/surfside-maresias\/en\/#reserva" hreflang="en"/);
+  assert.match(html, /href="\.\.\/parcerias\/surfmappers\/en\/#apresentacao" hreflang="en"/);
+});
