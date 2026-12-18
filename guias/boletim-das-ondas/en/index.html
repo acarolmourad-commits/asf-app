@@ -88,8 +88,8 @@
       <label>What the forecast showed<textarea rows="3" placeholder="Note the source, when it was updated and the readings available for this time."></textarea></label>
       <label>What you observed from the sand<textarea rows="3" placeholder="What differed from the forecast? What will you ask at your next lesson?"></textarea></label>
     </fieldset>
-    <p>Use your browser’s print option for a paper copy. To continue in the <a href="/diario/" hreflang="pt-BR">Surf Journal (Portuguese)</a>, transfer your notes in this tab and review the session before saving.</p>
-    <button type="button" id="transferir-ficha" hidden>Take my notes to the Surf Journal (Portuguese)</button>
+    <p>Use your browser’s print option for a paper copy. To continue in the <a href="/diario/?lang=en" hreflang="en">Surf Journal</a>, transfer your notes in this tab and review the session before saving.</p>
+    <button type="button" id="transferir-ficha" hidden>Take my notes to the Surf Journal</button>
     <p id="aviso-ficha" role="status"></p>
     <p><a href="/apps/#roteiro" hreflang="pt-BR">Continue with the session plan (Portuguese)</a></p>
   </section>
@@ -112,7 +112,7 @@
       message.textContent = 'Your browser blocked the transfer. Copy your notes or print the worksheet.';
       return;
     }
-    location.assign('/diario/#da-ficha');
+    location.assign('/diario/?lang=en#da-ficha');
   });
   window.addEventListener('beforeprint', () => {
     for (const campo of document.querySelectorAll('.ficha-campos input, .ficha-campos textarea')) {
