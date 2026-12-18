@@ -187,3 +187,20 @@ test('the apps’ English journeys use the English volunteering block and the pu
   assert.match(html, /href="\.\.\/parcerias\/surfside-maresias\/en\/#reserva" hreflang="en"/);
   assert.match(html, /href="\.\.\/parcerias\/surfmappers\/en\/#apresentacao" hreflang="en"/);
 });
+
+test('Stoke introduces the operator and both destinations before the benefit', () => {
+  for (const [dir, operator, local, travel] of [
+    ['', 'A Stoke Travel organiza viagens de surfe', 'Torres Vedras · surfe, ioga e convivência', 'Casa rural em Aia · surfe em Zarautz'],
+    ['en/', 'Stoke Travel runs surf trips', 'Torres Vedras · surf, yoga and a social stay', 'Farmhouse in Aia · surfing in Zarautz']
+  ]) {
+    const html = read('parcerias/stoke-travel/' + dir + 'index.html');
+    const hero = html.match(/<header class="partner-hero">([\s\S]*?)<\/header>/)?.[1];
+    assert.ok(hero?.includes(operator));
+    assert.ok(hero.includes(local) && hero.includes(travel));
+    const destinations = hero.indexOf('class="button" href="#destinos"');
+    const benefit = hero.indexOf('href="#beneficio"');
+    assert.ok(destinations >= 0 && destinations < benefit, dir);
+    assert.equal(count(html, 'id="destinos" tabindex="-1"'), 1);
+    assert.ok(html.indexOf('id="destinos"') < html.indexOf('id="beneficio"'), dir);
+  }
+});
