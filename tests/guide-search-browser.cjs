@@ -142,6 +142,7 @@ async function checkPartnershipsWithoutJavascript(browser,base,width){
     for(const [name,relative] of [
       ['Explore the Lapoint destination guide','/parcerias/lapoint/en/'],
       ['Explore the Stoke Travel partnership','/parcerias/stoke-travel/en/'],
+      ['Explore the Imagine Surf School partnership','/parcerias/imagine-surf-school/en/'],
       ['Member benefits','/beneficios/en/'],
     ]){
       await go(page.getByRole('link',{name,exact:true}),relative);
