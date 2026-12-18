@@ -38,18 +38,14 @@ test('translates the same six active cards without promoting any previews', () =
   assert.match(active(en), /ASF has not announced a benefit for individual members/);
 });
 
-test('sends English readers to real translations or accurately labeled summaries', () => {
-  for (const slug of ['lapoint', 'stoke-travel', 'imagine-surf-school']) {
+test('sends English readers to full versions for all six active partners', () => {
+  for (const slug of ['lapoint', 'stoke-travel', 'imagine-surf-school', 'surfside-maresias', 'villa-blu', 'surfmappers']) {
     assert.ok(active(en).includes('href="/parcerias/' + slug + '/en/" hreflang="en"'));
     const details = read('parcerias/' + slug + '/en/index.html');
     assert.match(details, /<html lang="en">/);
     assert.ok(details.includes('href="/parcerias/en/" hreflang="en">Partnerships'));
   }
-  for (const slug of ['surfside-maresias', 'villa-blu', 'surfmappers']) {
-    assert.ok(active(en).includes('href="/parcerias/' + slug + '/#english"'));
-    assert.match(read('parcerias/' + slug + '/index.html'), /id="english"/);
-  }
-  assert.equal(count(en, 'The rest of the page is in Portuguese.'), 3);
+  assert.doesNotMatch(active(en), /The rest of the page is in Portuguese|\/#english/);
   assert.match(en, /href="\/beneficios\/en\/">Member benefits/);
   const benefits = read('beneficios/en/index.html');
   assert.match(benefits, /<html lang="en">/);
@@ -99,4 +95,70 @@ test('Imagine preserves the approved first-lesson benefit and offers a full, sou
     for (const id of ['escola', 'beneficio', 'marcacao', 'perguntas']) assert.equal(count(doc, 'id="' + id + '"'), 1);
   }
   for (const f of ['sitemap.xml', 'sitemap-rede.xml']) assert.equal(count(read(f), '<loc>' + origin + enRoute + '</loc>'), 1);
+});
+
+
+test('remaining partner pages preserve their old English anchors and add two-way full languages', () => {
+  const specs = {
+    'surfside-maresias': ['conhecer', 'descontos', 'reserva', 'cancelamento', 'parceria'],
+    'villa-blu': ['conhecer', 'secao-1', 'secao-2', 'secao-3', 'secao-4', 'secao-5'],
+    surfmappers: ['conhecer', 'apresentacao', 'experience-parceiros', 'duvidas']
+  };
+  for (const [slug, sections] of Object.entries(specs)) {
+    const pt = '/parcerias/' + slug + '/', en = pt + 'en/';
+    const routes = {'pt-BR': pt, 'en': en, 'x-default': pt};
+    for (const [r, l, alt] of [[pt,'pt-BR','en'],[en,'en','pt-BR']]) {
+      const html = read(r.slice(1) + 'index.html');
+      assert.match(html, new RegExp('<html lang="' + l + '">'));
+      assert.equal(count(html, '<link rel="canonical" href="' + origin + r + '">'), 1);
+      assert.equal(count(html, '<meta property="og:url" content="' + origin + r + '">'), 1);
+      for (const [lang, route] of Object.entries(routes)) {
+        assert.equal(count(html, '<link rel="alternate" hreflang="' + lang + '" href="' + origin + route + '">'), 1);
+      }
+      assert.ok(html.includes('href="' + routes[alt] + '" lang="' + alt + '" hreflang="' + alt + '"'));
+      for (const id of ['english', 'conteudo', 'planejar', ...sections]) {
+        assert.equal(count(html, 'id="' + id + '"'), 1, r + '#' + id);
+      }
+      for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes('id="' + id + '"'), r + '#' + id);
+      for (const f of ['sitemap.xml','sitemap-rede.xml']) assert.equal(count(read(f), '<loc>' + origin + r + '</loc>'), 1);
+    }
+  }
+});
+
+test('full English partner pages preserve eligibility, procedures, contacts and licences', () => {
+  const side = read('parcerias/surfside-maresias/en/index.html');
+  assert.match(side, /contact the property by phone or through its official website and mention that you’re an ASF member/);
+  assert.match(side, /confirm the terms for your dates and explain how to show your membership card privately/);
+  assert.doesNotMatch(side, /\b\d+\s*%|coupon|promo code/);
+  assert.match(side, /CC BY-SA 2\.0/);
+  const villa = read('parcerias/villa-blu/en/index.html');
+  assert.match(villa, /ASF5OFF<\/code> offers <strong>5% off all rates on any date<\/strong> for bookings of <strong>two nights or more/);
+  assert.match(villa, /valid only on the guesthouse’s official website or through its booking engine/);
+  assert.match(villa, /If you do not show your card or if it has expired, the guesthouse will adjust the reservation to the undiscounted rate/);
+  assert.match(villa, /The exact end date is still awaiting confirmation/);
+  assert.match(villa, /benefit can be combined with all promotions/);
+  assert.match(villa, /Cancellation follows the rules of the selected rate/);
+  for (const href of ['mailto:contato@villablumaresias.com.br','https://wa.me/5512991660955','tel:+551238655074','https://hbook.hsystem.com.br/Booking?companyId=5b9fe035c19a3b23905dd42f']) {
+    assert.ok(villa.includes('href="' + href + '"'), href);
+  }
+  assert.match(villa, /CC BY 4\.0/);
+  const photo = read('parcerias/surfmappers/en/index.html');
+  assert.match(photo, /No benefit for individual ASF members has been announced/);
+  assert.match(photo, /ASF partners who activate their pages on Surfmappers Experience receive an <strong>extra 10% discount on the annual plan<\/strong>/);
+  assert.match(photo, /discount does not apply to photo purchases and is not an offer for individual ASF members/);
+  assert.match(photo, /enter and apply the code <strong>ASF10<\/strong> manually/);
+  assert.match(photo, /href="https:\/\/experience.surfmappers.com\/\?ref=ASF10"/);
+  assert.match(photo, /CC0/);
+});
+
+test('English Benefits links go to the right deep sections instead of Portuguese summaries', () => {
+  const benefits = read('beneficios/en/index.html');
+  for (const [slug, id] of [
+    ['surfside-maresias','reserva'], ['villa-blu','secao-1'], ['surfmappers','apresentacao'],
+    ['imagine-surf-school','beneficio'], ['imagine-surf-school','marcacao']
+  ]) {
+    assert.ok(benefits.includes('href="/parcerias/' + slug + '/en/#' + id + '" hreflang="en"'));
+    assert.ok(read('parcerias/' + slug + '/en/index.html').includes('id="' + id + '"'));
+    assert.ok(!benefits.includes('/parcerias/' + slug + '/#english'));
+  }
 });
