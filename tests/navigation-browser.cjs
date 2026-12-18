@@ -377,6 +377,38 @@ async function menuFocusVisible(page) {
           const expected=target.href==='previsao-surf/'?'https://previsao.asf.surf/':new URL(target.href,origin+'/').href;
           await page.waitForURL(expected);
         }
+        if (width === 390 || width === 1365) {
+          const benefitPath='/beneficios/#usar-carteirinha';
+          for (const [lang, label] of [
+            ['pt-BR','Como usar a carteirinha nos benefícios'],
+            ['en','How to use your card for benefits (in Portuguese)']
+          ]) {
+            await home();
+            await page.locator('#asf-language-control button[data-asf-lang="'+lang+'"]').press('Enter');
+            await waitFor(()=>page.locator('html').getAttribute('lang').then(value=>value===lang),'Saved card uses the selected language');
+            assert.equal(await page.locator('#asf-saved-card-benefits').isVisible(),false,'The shortcut stays hidden until the saved-card panel is open');
+            await click(page.locator('#menu-toggle'));
+            const openSavedCard=page.locator('#header-menu #asf-open-saved-card');
+            assert.equal(await openSavedCard.count(),1,'Reuse the existing saved-card action');
+            await click(openSavedCard);
+            const section=page.locator('#carteirinha');
+            const link=section.getByRole('link',{name:label,exact:true});
+            assert(await link.isVisible());
+            assert.equal(await link.getAttribute('href'),benefitPath);
+            assert.equal(await link.getAttribute('hreflang'),'pt-BR');
+            assert.equal(await section.locator('a#asf-saved-card-benefits').count(),1);
+            await section.locator('a[href="recuperar-carteirinha.html"]').focus();
+            await page.keyboard.press('Tab');
+            assert(await link.evaluate(a=>a===document.activeElement),'Keyboard reaches benefits after recovery');
+            await Promise.all([page.waitForURL(origin+benefitPath),page.keyboard.press('Enter')]);
+            assert(await page.locator('h2#usar-carteirinha:target').isVisible());
+            assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
+            assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://asf.surf/beneficios/');
+          }
+          await home();
+          await page.locator('#asf-language-control button[data-asf-lang="pt-BR"]').press('Enter');
+          await waitFor(()=>page.locator('html').getAttribute('lang').then(value=>value==='pt-BR'),'Restore the default language for unrelated checks');
+        }
         const destinations=[['Início','/index.html'],['Previsão','https://previsao.asf.surf/'],['Mural','/mural/'],['Diário','/diario/'],['Carteirinha','/emitir.html']];
         for(const [label,target] of destinations) {
           await home();
