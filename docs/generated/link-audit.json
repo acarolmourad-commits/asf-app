@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-18T11:42:24.932598+00:00",
-  "total": 158,
-  "ok": 150,
+  "date": "2026-12-18T16:39:09.849491+00:00",
+  "total": 159,
+  "ok": 151,
   "skipped": 8,
   "broken_count": 0,
   "broken": [],
@@ -436,6 +436,12 @@
     },
     {
       "url": "/beneficios/",
+      "status": "ok",
+      "http": 200,
+      "local": true
+    },
+    {
+      "url": "/beneficios/en/",
       "status": "ok",
       "http": 200,
       "local": true
