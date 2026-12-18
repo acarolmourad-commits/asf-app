@@ -196,7 +196,11 @@ function sourceFile(repo,relative,variant){
 for(const entry of ["asf-app:parcerias/lapoint/en/index.html","asf-app:parcerias/stoke-travel/en/index.html"]){
  const configured=contentLinkMigrations.get(entry);
  const previous=configured?(Array.isArray(configured)?configured:[configured]):[];
- contentLinkMigrations.set(entry,[...previous,{from:'https://asf.surf/parcerias/',to:'https://asf.surf/parcerias/en/'}]);
+ contentLinkMigrations.set(entry,[
+  ...previous,
+  {from:'https://asf.surf/parcerias/',to:'https://asf.surf/parcerias/en/'},
+  {from:'https://asf.surf/emitir.html',to:'https://asf.surf/emitir.html?lang=en'}
+ ]);
 }
 function inventories(){
  const pinned=new Map((manifest.repositories||[]).map(item=>[item.name,item]));
