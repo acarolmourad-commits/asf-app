@@ -163,22 +163,26 @@ async function checkPackingJourney(page,base,language){
   const heading=english?'Packing list':'Lista de viagem';
   const list=english?'surf-trip/?lang=en#checklist':'surf-trip/#checklist';
   const links=[
-    [english?'ASF Packing (in Portuguese)':'ASF Mala','https://mala.asf.surf/'],
-    [english?'log the session in ASF Journal (in Portuguese)':'registre a sessão no Diário','https://diario.asf.surf/'],
-    [english?'trip packing list':'Lista de viagem',list],
-    [english?'get an ASF membership card (in Portuguese)':'emita a carteirinha ASF','emitir.html'],
+    [english?'ASF Packing (in Portuguese)':'ASF Mala','https://mala.asf.surf/',english?'pt-BR':null],
+    [english?'log the session in the ASF Surf Journal':'registre a sessão no Diário',english?'https://diario.asf.surf/?lang=en':'https://diario.asf.surf/',english?'en':null],
+    [english?'trip packing list':'Lista de viagem',list,null],
+    [english?'get an ASF membership card (in Portuguese)':'emita a carteirinha ASF','emitir.html',english?'pt-BR':null],
   ];
   const journey=page.locator('#rota-mala');
   assert.equal(await page.locator('.cat #rota-mala').count(),0,'the shortcut is not added as a catalog entry');
   assert.equal(await journey.locator('span:visible').count(),1);
   assert.equal(await journey.getByRole('link').count(),links.length,'only active-language links are focusable');
-  for(const [name,href] of links){
+  for(const [name,href,hreflang] of links){
     const link=journey.getByRole('link',{name,exact:true});
     assert.equal(await link.getAttribute('href'),href);
-    if(english && href!==list) assert.equal(await link.getAttribute('hreflang'),'pt-BR');
+    assert.equal(await link.getAttribute('hreflang'),hreflang);
   }
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no overflow from the new journey');
-  await journey.getByRole('link',{name:links[1][0],exact:true}).press('Tab');
+  const journalLink=journey.getByRole('link',{name:links[1][0],exact:true});
+  await journalLink.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  assert.ok(await journalLink.evaluate(a=>a===document.activeElement&&a.matches(':focus-visible')));
+  await page.keyboard.press('Tab');
   const tripLink=journey.getByRole('link',{name:links[2][0],exact:true});
   assert.ok(await tripLink.evaluate(a=>a===document.activeElement && a.matches(':focus-visible')));
   await Promise.all([page.waitForURL(base+'/'+list),page.keyboard.press('Enter')]);
