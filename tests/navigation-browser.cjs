@@ -386,8 +386,9 @@ async function menuFocusVisible(page) {
             await home();
             await page.locator('#asf-language-control button[data-asf-lang="'+lang+'"]').press('Enter');
             await waitFor(()=>page.locator('html').getAttribute('lang').then(value=>value===lang),'Saved card uses the selected language');
+            assert.equal(await page.locator('#asf-saved-card-benefits').isVisible(),false,'The shortcut stays hidden until the saved-card panel is open');
             await click(page.locator('#menu-toggle'));
-            const openSavedCard=page.locator('#header-menu .menu-item[onclick*="showSection(\'carteirinha\')"]');
+            const openSavedCard=page.locator('#header-menu #asf-open-saved-card');
             assert.equal(await openSavedCard.count(),1,'Reuse the existing saved-card action');
             await click(openSavedCard);
             const section=page.locator('#carteirinha');
@@ -404,6 +405,9 @@ async function menuFocusVisible(page) {
             assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
             assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://asf.surf/beneficios/');
           }
+          await home();
+          await page.locator('#asf-language-control button[data-asf-lang="pt-BR"]').press('Enter');
+          await waitFor(()=>page.locator('html').getAttribute('lang').then(value=>value==='pt-BR'),'Restore the default language for unrelated checks');
         }
         const destinations=[['Início','/index.html'],['Previsão','https://previsao.asf.surf/'],['Mural','/mural/'],['Diário','/diario/'],['Carteirinha','/emitir.html']];
         for(const [label,target] of destinations) {
