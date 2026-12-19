@@ -11,6 +11,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const cp = require('node:child_process');
+const {fetchPinnedCommit,runGit,withPreparationBudget} = require('./support/pinned-layout-git.cjs');
 const {chromium} = require('playwright');
 
 const hub = path.resolve(__dirname, '..');
@@ -161,23 +162,37 @@ function filesUnder(dir,relative=''){
 }
 async function prepareSources(){
  assert(Array.isArray(manifest.repositories)&&manifest.repositories.length,'CI requires a reviewed repository manifest');
- fs.mkdirSync(reposRoot,{recursive:true});
- const queue=[...manifest.repositories];
- const worker=async()=>{
-  while(queue.length){
-   const item=queue.shift();
+ return withPreparationBudget(async ({signal})=>{
+  fs.mkdirSync(reposRoot,{recursive:true});
+  // The previous synchronous fetch loop ran serially; keep that same load on GitHub.
+  for(const item of manifest.repositories){
    assert(/^asf-[a-z0-9-]+$/.test(item.name),'Unexpected repository name');
    assert(/^[a-f0-9]{40}$/.test(item.sha),'Repository tips must be immutable full SHAs');
    if(item.baseline)assert(/^[a-f0-9]{40}$/.test(item.baseline),'Baseline must be an immutable full SHA');
    const dir=path.join(reposRoot,item.name);
-   if(!fs.existsSync(path.join(dir,'.git'))){fs.mkdirSync(dir,{recursive:true});git(dir,['init','--quiet']);git(dir,['remote','add','origin','https://github.com/acarolmourad-commits/'+item.name+'.git']);}
-   for(const sha of new Set([item.sha,item.baseline].filter(Boolean)))git(dir,['fetch','--quiet','--depth=1','origin',sha]);
-   git(dir,['checkout','--quiet','--detach',item.sha]);
+   if(!fs.existsSync(path.join(dir,'.git'))){
+    fs.mkdirSync(dir,{recursive:true});
+    await runGit(dir,['init','--quiet'],{signal});
+    await runGit(dir,['remote','add','origin','https://github.com/acarolmourad-commits/'+item.name+'.git'],{signal});
+   }
+   for(const sha of new Set([item.sha,item.baseline].filter(Boolean)))await fetchPinnedCommit(dir,item.name,sha,{signal});
+   await runGit(dir,['checkout','--quiet','--detach',item.sha],{signal});
+   assert.equal(await runGit(dir,['rev-parse','--verify','HEAD'],{signal}),item.sha,'Unexpected prepared checkout SHA: '+item.name);
    console.log('Prepared',item.name,item.sha);
   }
- };
- await Promise.all(Array.from({length:4},worker));
- if(manifest.hubBaseline&&git(hub,['cat-file','-e',manifest.hubBaseline+'^{commit}'],true)===null)git(hub,['fetch','--quiet','--depth=1','origin',manifest.hubBaseline]);
+  if(manifest.hubBaseline){
+   assert(/^[a-f0-9]{40}$/.test(manifest.hubBaseline),'Hub baseline must be an immutable full SHA');
+   let type;
+   try{type=await runGit(hub,['cat-file','-t',manifest.hubBaseline],{signal});}
+   catch(error){
+    if(signal.aborted)throw signal.reason;
+    // Only the absence of the requested object allows the original fetch fallback.
+    if(error.code!==128||!/could not get object info/i.test(error.stderr||''))throw error;
+   }
+   if(type===undefined)await fetchPinnedCommit(hub,'asf-app',manifest.hubBaseline,{signal});
+   else assert.equal(type,'commit','Hub baseline must point to a commit');
+  }
+ });
 }
 
 const sourceCache=new Map();

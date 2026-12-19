@@ -19,6 +19,8 @@ on:
       - 'asf-standard.css'
       - 'asf-standard.js'
       - 'tests/standard-layout-browser.cjs'
+      - 'tests/support/pinned-layout-git.cjs'
+      - 'tests/pinned-layout-git.test.cjs'
       - 'tests/standard-layout-manifest.json'
       - 'tests/asf-standard-catalog.json'
       - 'scripts/standardize-hub-layout.py'
@@ -42,6 +44,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify bounded immutable source fetching
+        run: node --test tests/pinned-layout-git.test.cjs
       - name: Install isolated browser test dependencies
         run: |
           npm install --prefix "$RUNNER_TEMP/asf-navigation" playwright@1.62.1 --no-audit --no-fund
