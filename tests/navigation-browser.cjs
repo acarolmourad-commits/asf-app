@@ -37,6 +37,49 @@ async function menuFocusVisible(page) {
     return menu.contains(active) && item.top>=top+3 && item.bottom<=top+menu.clientHeight-3;
   });
 }
+async function verifyVolumeShortcut(browser,origin){
+  const destination='https://volume.asf.surf/';
+  for(const width of [320,390]){
+    for(const lang of ['pt-BR','en']){
+      const en=lang==='en';
+      const context=await browser.newContext({javaScriptEnabled:en,viewport:{width,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
+      const requests=[];
+      try{
+        await context.route('**/*',route=>{
+          const request=route.request(),url=new URL(request.url());
+          if(url.origin===origin)return route.continue();
+          if(!request.isNavigationRequest()||url.href!==destination)return route.abort();
+          requests.push([request.method(),request.postData()]);
+          return route.fulfill({status:200,contentType:'text/html',body:'<h1>Offline ASF Volume destination</h1>'});
+        });
+        const page=await context.newPage();
+        await page.goto(origin+(en?'/?lang=en':'/'));
+        await page.locator('html[lang="'+lang+'"]').waitFor({state:'attached'});
+        const consent=page.getByRole('button',{name:/^(Somente essenciais|Essential only|Essentials only)$/i});
+        if(await consent.isVisible())await consent.click();
+        const grid=page.locator('.asf-journeys-grid');
+        const link=grid.getByRole('link',{name:en?'📐 Estimate board volume (in Portuguese)':'📐 Estime o volume da prancha',exact:true});
+        assert.equal(await link.count(),1);
+        assert.ok(await link.evaluate(a=>a.closest('article')?.parentElement.classList.contains('asf-journeys-grid')));
+        assert.equal(await grid.locator('a[href="'+destination+'"]').count(),1,'no duplicate CTA in the existing grid');
+        assert.equal(await link.getAttribute('href'),destination);
+        assert.equal(await link.getAttribute('hreflang'),'pt-BR');
+        assert.equal(await link.getAttribute('target'),null);
+        assert.equal(await link.locator('span:visible').count(),1);
+        assert.equal(await link.locator('span:visible').getAttribute('lang'),lang);
+        assert.ok(await link.evaluate(a=>a.scrollWidth<=a.clientWidth+1&&a.getBoundingClientRect().width<=innerWidth),'label wraps within the tile');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no homepage horizontal overflow');
+        await link.press('Shift+Tab');
+        await page.keyboard.press('Tab');
+        assert.ok(await link.evaluate(el=>el===document.activeElement&&el.matches(':focus-visible')));
+        await Promise.all([page.waitForURL(destination),page.keyboard.press('Enter')]);
+        await page.getByRole('heading',{name:'Offline ASF Volume destination',exact:true}).waitFor();
+        assert.deepEqual(requests,[['GET',null]]);
+      }finally{await context.close();}
+    }
+  }
+  console.log('320/390px: ASF Volume link stays inside the existing card; keyboard follows PT fallback and transparent EN label');
+}
 (async()=>{
   fs.mkdirSync(output,{recursive:true});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -44,6 +87,7 @@ async function menuFocusVisible(page) {
   const browser=await chromium.launch({headless:true,...(process.env.ASF_CHROMIUM_PATH?{executablePath:process.env.ASF_CHROMIUM_PATH}:{})});
   const summary=[];
   try {
+    await verifyVolumeShortcut(browser,origin);
     const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
     const fallbackPage=await noJS.newPage();
     await fallbackPage.route('**/*', route => {
