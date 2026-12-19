@@ -15,12 +15,12 @@ ALONGAMENTO_EXERCICIOS = [
         "description": "Faça rotações suaves dos ombros para frente e para trás, dentro de uma amplitude confortável.",
         "steps": [
             "Fique em pé com braços relaxados ao lado do corpo",
-            "Gire ombros para frente em círculos grandes (10x)",
-            "Gire ombros para trás em círculos grandes (10x)",
-            "Repita com círculos menores (10x cada)"
+            "Gire os ombros suavemente para frente, em amplitude confortável",
+            "Gire os ombros suavemente para trás",
+            "Se estiver confortável, repita sem forçar"
         ],
         "benefits": ["Movimentos suaves", "Respeito aos limites do corpo", "Respiração natural"],
-        "duration": "2 min",
+        "duration": "Sem meta de tempo",
         "place": "Em local firme e seco, fora da água"
     },
     {
@@ -33,7 +33,7 @@ ALONGAMENTO_EXERCICIOS = [
             "Alterne devagar, respirando naturalmente, sem forçar"
         ],
         "benefits": ["Movimentos suaves", "Respeito aos limites do corpo", "Respiração natural"],
-        "duration": "3 min",
+        "duration": "Sem meta de tempo",
         "place": "Em local firme e seco, fora da água"
     },
     {
@@ -47,7 +47,7 @@ ALONGAMENTO_EXERCICIOS = [
             "Se confortável, mantenha até 30 segundos, respirando naturalmente"
         ],
         "benefits": ["Movimentos suaves", "Respeito aos limites do corpo", "Respiração natural"],
-        "duration": "2 min por lado",
+        "duration": "Até 30 s, se confortável",
         "place": "Em local firme e seco, fora da água"
     },
     {
@@ -58,10 +58,10 @@ ALONGAMENTO_EXERCICIOS = [
             "Dobre a outra com pé próximo à coxa oposta",
             "Incline-se para frente pela perna esticada",
             "Mantenha coluna reta, não arredonde costas",
-            "Segure 30s, troque perna"
+            "Se confortável, mantenha por até 30 s e troque de perna"
         ],
         "benefits": ["Movimentos suaves", "Respeito aos limites do corpo", "Respiração natural"],
-        "duration": "4 min total",
+        "duration": "Até 30 s por perna, se confortável",
         "place": "Em local firme e seco, fora da água"
     },
     {
@@ -74,35 +74,35 @@ ALONGAMENTO_EXERCICIOS = [
             "Repita com o outro tornozelo"
         ],
         "benefits": ["Movimentos suaves", "Respeito aos limites do corpo", "Respiração natural"],
-        "duration": "2 min",
+        "duration": "Sem meta de tempo",
         "place": "Em local firme e seco, fora da água"
     },
     {
         "title": "Alongamento Pós-Surf (Rotina leve)",
         "description": "Após surfar, se estiver confortável, faça movimentos suaves de ombros, costas e pernas, sem forçar. Interrompa se sentir dor.",
         "steps": [
-            "Faça rotação de ombros (1 min)",
-            "Alongamento de gato-vaca (1 min)",
-            "Alongamento de quadril borboleta (1 min)",
-            "Alongamento de isquiotibiais (1 min cada perna)",
-            "Respiração natural, sem prender o ar (até 1 min)"
-        ],
-        "benefits": ["Movimentos suaves", "Respeito aos limites do corpo", "Respiração natural"],
-        "duration": "6-8 min",
-        "place": "Em local firme e seco, fora da água"
-    },
-    {
-        "title": "Rotina Completa Pré-Surf (5 min)",
-        "description": "Sugestão de movimentos leves em terra: ombros, costas, quadril e tornozelos. Adapte a rotina com orientação profissional.",
-        "steps": [
-            "Rotação de ombros: 1 min",
-            "Gato-vaca: 1 min",
-            "Rotação de quadril: 1 min",
-            "Mobilidade tornozelo: 1 min",
+            "Faça rotações suaves dos ombros",
+            "Alterne movimentos suaves de gato-vaca",
+            "Borboleta: mantenha por até 30 s, se confortável",
+            "Isquiotibiais: até 30 s por perna, se confortável",
             "Respire naturalmente, sem prender o ar"
         ],
         "benefits": ["Movimentos suaves", "Respeito aos limites do corpo", "Respiração natural"],
-        "duration": "5 min",
+        "duration": "Adapte ao conforto, sem meta de tempo",
+        "place": "Em local firme e seco, fora da água"
+    },
+    {
+        "title": "Mobilidade leve pré-surf",
+        "description": "Movimentos leves em terra, após aquecer com atividade leve; não substituem o aquecimento. Adapte a rotina com orientação profissional.",
+        "steps": [
+            "Rotação suave dos ombros",
+            "Gato-vaca suave",
+            "Rotação suave do quadril",
+            "Mobilidade suave dos tornozelos",
+            "Respire naturalmente, sem prender o ar"
+        ],
+        "benefits": ["Movimentos suaves", "Respeito aos limites do corpo", "Respiração natural"],
+        "duration": "Adapte ao conforto, sem meta de tempo",
         "place": "Em local firme e seco, fora da água"
     }
 ]
