@@ -44,6 +44,7 @@ async function menuFocusVisible(page) {
   const browser=await chromium.launch({headless:true,...(process.env.ASF_CHROMIUM_PATH?{executablePath:process.env.ASF_CHROMIUM_PATH}:{})});
   const summary=[];
   try {
+    await verifyVolumeShortcut(browser,origin);
     const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
     const fallbackPage=await noJS.newPage();
     await fallbackPage.route('**/*', route => {
