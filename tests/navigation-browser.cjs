@@ -80,6 +80,47 @@ async function verifyVolumeShortcut(browser,origin){
   }
   console.log('320/390px: ASF Volume link stays inside the existing card; keyboard follows PT fallback and transparent EN label');
 }
+async function verifyMaresiasBudgetRoute(browser,origin){
+  for(const width of [390,1365]){
+    for(const en of [false,true]){
+      const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',serviceWorkers:'block'});
+      try{
+        await context.route('**/*',route=>{
+          const req=route.request();
+          return new URL(req.url()).origin===origin&&['GET','HEAD'].includes(req.method())?route.continue():route.abort();
+        });
+        const page=await context.newPage();
+        await page.goto(origin+(en?'/?lang=en':'/'));
+        const lang=en?'en':'pt-BR';
+        await page.locator('html[lang="'+lang+'"]').waitFor({state:'attached'});
+        const consent=page.getByRole('button',{name:/^(Somente essenciais|Essential only|Essentials only)$/i});
+        if(await consent.isVisible())await consent.click();
+        const anchor=en?'maresias-en':'maresias';
+        const homeLink=page.locator('.asf-journeys a[href="apps/#'+anchor+'"]');
+        await Promise.all([page.waitForURL(origin+'/apps/#'+anchor),homeLink.press('Enter')]);
+        const article=page.locator('section[aria-labelledby="maresias"]');
+        if(en){
+          const details=article.locator('details[lang="en"]');
+          if(await details.getAttribute('open')===null)await details.locator('summary').press('Enter');
+        }
+        const link=article.getByRole('link',{name:en?'trip planner':'calculadora de viagem',exact:true});
+        const href='../surf-trip/'+(en?'?lang=en':'')+'#orcamento';
+        assert.equal(await link.getAttribute('href'),href);
+        assert.equal(await link.getAttribute('hreflang'),en?'en':null);
+        await link.press('Shift+Tab');
+        await page.keyboard.press('Tab');
+        assert.ok(await link.evaluate(a=>a===document.activeElement&&a.matches(':focus-visible')));
+        const destination=new URL(href,origin+'/apps/').href;
+        await Promise.all([page.waitForURL(destination),page.keyboard.press('Enter')]);
+        const budget=page.locator('#orcamento:target');
+        await budget.getByRole('heading',{name:en?'Trip budget calculator':'Calculadora de orçamento da viagem',exact:true}).waitFor();
+        assert.equal(await page.locator('html').getAttribute('lang'),lang);
+        assert.ok(await budget.getByLabel(en?'Destination or custom distance':'Destino ou distância personalizada',{exact:true}).isVisible());
+      }finally{await context.close();}
+    }
+  }
+  console.log('390/1365px: Home → Maresias → trip budget by keyboard in PT/EN; no budget values entered');
+}
 (async()=>{
   fs.mkdirSync(output,{recursive:true});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -88,6 +129,7 @@ async function verifyVolumeShortcut(browser,origin){
   const summary=[];
   try {
     await verifyVolumeShortcut(browser,origin);
+    await verifyMaresiasBudgetRoute(browser,origin);
     const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
     const fallbackPage=await noJS.newPage();
     await fallbackPage.route('**/*', route => {
