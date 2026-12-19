@@ -68,6 +68,64 @@ async function assertJournalRoute(page, width, js) {
   }
 }
 
+async function verifyPostSurfGuide(page,width,js){
+  const portuguese='/guias/pos-surf-e-aprendizado/';
+  const english=portuguese+'en/';
+  for(const locale of ['pt-BR','en']){
+    const en=locale==='en';
+    const route=en?english:portuguese;
+    const title=en?'Turn your surf session into something you can learn from':'Depois do surf, transforme experiência em aprendizado';
+    if(!en)await page.goto(origin+portuguese);
+    await page.getByRole('heading',{name:title,exact:true}).waitFor();
+    assert.equal(await page.locator('html').getAttribute('lang'),locale);
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://asf.surf'+route);
+    for(const [language,destination] of [['pt-BR',portuguese],['en',english],['x-default',portuguese]]){
+      assert.equal(await page.locator('link[hreflang="'+language+'"]').getAttribute('href'),'https://asf.surf'+destination);
+    }
+    assert.equal(await page.locator('article h2').count(),7);
+    assert.equal(await page.locator('article .notice').count(),2);
+    assert.match(await page.locator('#rever-sessao .notice').innerText(),en?/stay in this browser.*not automatically linked.*synced across devices/:/ficam neste navegador.*não acompanham automaticamente.*sincronizados entre aparelhos/);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' px: guide has no horizontal overflow');
+    if(en){
+      const monolingual=page.locator('article a[hreflang="pt-BR"]');
+      assert.equal(await monolingual.count(),10);
+      assert.ok((await monolingual.allTextContents()).every(label=>label.endsWith('(in Portuguese)')));
+    }
+    for(const [label,destination] of [
+      [en?'ASF Surf Journal':'ASF Diário','/diario/'+(en?'?lang=en':'')+'#registrar'],
+      [en?'Surf Journal history':'histórico do Diário','/diario/'+(en?'?lang=en':'')+'#historico'],
+      [en?'forecast worksheet':'ficha do boletim','/guias/boletim-das-ondas/'+(en?'en/':'')+'#ficha'],
+      [en?'Surf Trip Planner':'planejador de surf trip','/surf-trip/'+(en?'?lang=en':'')],
+    ]) assert.equal(await page.locator('article').getByRole('link',{name:label,exact:true}).getAttribute('href'),destination);
+    const alternate=en?'pt-BR':'en';
+    await keyboardLink(page,page.locator('.asf-standard-language a[hreflang="'+alternate+'"]'),en?portuguese:english);
+  }
+  if(!js)return;
+  const form='/diario/?lang=en#registrar';
+  await page.goto(origin+english+'#rever-sessao');
+  assert.ok(await page.locator('#rever-sessao:target').isVisible());
+  await keyboardLink(page,page.getByRole('link',{name:'ASF Surf Journal',exact:true}),form);
+  await page.locator('#registrar:target').getByRole('heading',{name:'Log a session',exact:true}).waitFor();
+  await keyboardLink(page,page.getByRole('link',{name:'Use your notes to plan the next lesson',exact:true}),english+'#rever-sessao');
+  await page.locator('#rever-sessao:target').getByRole('heading',{name:'From your last session to your next question',exact:true}).waitFor();
+  for(const [label,dest,id] of [
+    ['Surf Journal history','/diario/?lang=en#historico','historico'],
+    ['forecast worksheet','/guias/boletim-das-ondas/en/#ficha','ficha'],
+    ['Surf Trip Planner','/surf-trip/?lang=en','orcamento'],
+  ]){
+    await keyboardLink(page,page.getByRole('link',{name:label,exact:true}),dest);
+    await page.locator('#'+id).waitFor({state:'visible'});
+    await page.locator('html[lang="en"]').waitFor({state:'attached'});
+    await page.goto(origin+english+'#rever-sessao');
+  }
+  await page.goto(origin+'/diario/');
+  const ptCta=page.getByRole('link',{name:'Usar as notas para planejar a próxima aula',exact:true});
+  assert.equal(await ptCta.getAttribute('href'),'../guias/pos-surf-e-aprendizado/#rever-sessao');
+  await keyboardLink(page,ptCta,portuguese+'#rever-sessao');
+  assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
+  console.log('PASS Post-surf guide EN/PT and same-origin app links:',width,'px, no form, notes or history data inspected');
+}
+
 async function assertPage(page, locale) {
   const route = locale === 'en' ? en : pt;
   assert.equal(await page.locator('html').getAttribute('lang'), locale);
@@ -87,7 +145,7 @@ async function assertPage(page, locale) {
 (async () => {
   for (const sitemap of ['sitemap.xml','sitemap-rede.xml']) {
     const source = fs.readFileSync(path.join(root,sitemap),'utf8');
-    for (const route of [pt,en]) assert.equal(source.split('<loc>https://asf.surf' + route + '</loc>').length,2);
+    for (const route of [pt,en,'/guias/pos-surf-e-aprendizado/','/guias/pos-surf-e-aprendizado/en/']) assert.equal(source.split('<loc>https://asf.surf' + route + '</loc>').length,2);
   }
   const browser = await chromium.launch({headless:true,...(process.env.ASF_CHROMIUM_PATH?{executablePath:process.env.ASF_CHROMIUM_PATH}:{})});
   try {
@@ -127,6 +185,7 @@ async function assertPage(page, locale) {
           }
         }
         await assertJournalRoute(page,width,js);
+        await verifyPostSurfGuide(page,width,js);
         console.log('PASS guide language links, content, partner deep link and narrow layout:',width,'px, JS',js);
       } finally { await ctx.close(); }
     }
