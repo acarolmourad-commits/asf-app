@@ -34,6 +34,31 @@ async function keyboardLink(page, link, expectedPath) {
   await Promise.all([page.waitForURL(origin + expectedPath), page.keyboard.press('Enter')]);
 }
 
+async function assertJournalRoute(page, width, js) {
+  for(const language of js?['pt-BR','en']:['pt-BR']){
+    const en=language==='en';
+    const current=trip+(js?'?lang='+language:'');
+    const target='/diario/'+(en?'?lang=en':'')+'#registrar';
+    await page.goto(origin+current);
+    await page.locator('html[lang="'+language+'"]').waitFor({state:'attached'});
+    const label=en?'📓 Surf Journal: log a session after your trip':'📓 Diário de Surf: registre sua sessão depois da viagem';
+    const link=page.getByRole('link',{name:label,exact:true});
+    assert.equal(await link.getAttribute('id'),'trip-journal-link');
+    assert.equal(await link.getAttribute('href'),'..'+target);
+    assert.equal(await link.getAttribute('target'),null);
+    assert.equal(await link.locator('span:visible').count(),1);
+    assert.ok(await link.evaluate(a=>a.scrollWidth<=a.clientWidth+1),'label wraps at '+width);
+    await link.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    assert.ok(await link.evaluate(a=>a===document.activeElement&&a.matches(':focus-visible')));
+    await Promise.all([page.waitForURL(origin+target),page.keyboard.press('Enter')]);
+    const form=page.locator('#registrar:target');
+    await form.getByRole('heading',{name:en?'Log a session':'Registrar sessão',exact:true}).waitFor();
+    assert.equal(await page.locator('html').getAttribute('lang'),language);
+    for(const notes of await form.locator('textarea').all())assert.equal(await notes.inputValue(),'','no planner data forwarded');
+  }
+}
+
 async function assertPage(page, locale) {
   const route = locale === 'en' ? en : pt;
   assert.equal(await page.locator('html').getAttribute('lang'), locale);
@@ -55,7 +80,7 @@ async function assertPage(page, locale) {
     const source = fs.readFileSync(path.join(root,sitemap),'utf8');
     for (const route of [pt,en]) assert.equal(source.split('<loc>https://asf.surf' + route + '</loc>').length,2);
   }
-  const browser = await chromium.launch({headless:true});
+  const browser = await chromium.launch({headless:true,...(process.env.ASF_CHROMIUM_PATH?{executablePath:process.env.ASF_CHROMIUM_PATH}:{})});
   try {
     for (const [width, js] of [[320,false],[390,true],[1280,true]]) {
       const ctx = await browserContext(browser, width, js);
@@ -80,6 +105,7 @@ async function assertPage(page, locale) {
             await assertPage(page,lang);
           }
         }
+        await assertJournalRoute(page,width,js);
         console.log('PASS guide language links, content, partner deep link and narrow layout:',width,'px, JS',js);
       } finally { await ctx.close(); }
     }
