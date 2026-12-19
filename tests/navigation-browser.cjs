@@ -130,7 +130,7 @@ async function verifyFeaturedPartners(browser,origin){
     ['Conheça nossos parceiros','Meet our partners','parcerias/','parcerias/en/','h1',/Parcerias da ASF|ASF partnerships/],
     ['Emitir carteirinha de associada','Get your membership card','emitir.html','emitir.html?lang=en','h1',null],
     ['Como usar a carteirinha','How to use your membership card','beneficios/#usar-carteirinha','/beneficios/en/#usar-carteirinha','#usar-carteirinha:target',null],
-    ['Sou uma marca','For brands (in Portuguese)','#para-marcas','#para-marcas','#para-marcas:target',null],
+    ['Sou uma marca','For brands','#para-marcas','#para-marcas','#para-marcas:target',null],
   ];
   for(const [width,js] of [[390,false],[390,true],[1365,true]]){
     for(const en of js?[false,true]:[false]){
@@ -189,6 +189,85 @@ async function verifyFeaturedPartners(browser,origin){
   }
 }
 
+async function verifyBrandPartnerships(browser,origin){
+  const routes=[
+    ['Ver parcerias atuais','View current partnerships','parcerias/','parcerias/en/','h1',/Parcerias da ASF|ASF partnerships/],
+    ['Conheça as parcerias ativas da ASF','Explore active ASF partnerships','parcerias/#parceiros','parcerias/en/#parceiros','#parceiros:target',null],
+    ['página do Surfside Maresias','Surfside Maresias page','parcerias/surfside-maresias/','parcerias/surfside-maresias/en/','h1',/Surfside Maresias/],
+    ['emitir sua carteirinha ASF','get your ASF membership card','emitir.html','emitir.html?lang=en','h1',null],
+    ['guia de aplicativos','App Guide','guia-apps.html','guia-apps.html?lang=en','h1',null]
+  ];
+  const keyboard=async(page,element)=>{
+    await element.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    assert.ok(await element.evaluate(node=>node===document.activeElement&&node.matches(':focus-visible')));
+  };
+  for(const [width,js,en] of [[390,false,false],[390,true,false],[390,true,true],[1365,true,false],[1365,true,true]]){
+    const ctx=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:js,reducedMotion:'reduce',serviceWorkers:'block'});
+    try{
+      await ctx.route('**/*',route=>{
+        const req=route.request();
+        return new URL(req.url()).origin===origin&&['GET','HEAD'].includes(req.method())?route.continue():route.abort();
+      });
+      const page=await ctx.newPage();
+      const locale=en?'en':'pt-BR';
+      await page.goto(origin+'/');
+      if(en)await page.locator('#asf-language-control button[data-asf-lang="en"]').press('Enter');
+      await page.locator('html[lang="'+locale+'"]').waitFor({state:'attached'});
+      const entry=page.locator('#parcerias-destaque').getByRole('link',{name:en?'For brands':'Sou uma marca',exact:true});
+      await keyboard(page,entry);
+      await Promise.all([page.waitForURL(origin+'/#para-marcas'),page.keyboard.press('Enter')]);
+      const section=page.locator('#para-marcas:target');
+      const title=en?'Help more women get into surfing.':'Sua marca apoiando quem surfa.';
+      await section.getByRole('heading',{name:title,exact:true}).waitFor();
+      assert.equal(await section.getByRole('link').count(),8);
+      assert.match(await section.innerText(),en?/don’t sell products, charge a monthly membership fee or process payments.*valid, active ASF membership card.*never published without express approval.*written approval from both sides.*does not share its member database or personal documents/s:/Não vendemos produtos, não cobramos mensalidade e não intermediamos pagamentos.*Carteirinha ASF válida\/ativa.*códigos nunca são publicados sem autorização expressa.*aprovação escrita dos dois lados.*não compartilha base de associadas nem documentos pessoais/s);
+      assert.ok(await section.evaluate(node=>node.getBoundingClientRect().right<=innerWidth+1 && node.scrollWidth<=node.clientWidth+1),'brand panel fits the viewport');
+      for(const [label,ptLabel,subject] of [
+        ['Email ASF about a partnership (template in Portuguese)','Quero apoiar a ASF','Parceria ASF — benefício para associadas'],
+        ['Request the partnership kit (template in Portuguese)','Pedir o kit de parceria','Kit de parceria ASF para marcas']
+      ]){
+        const mail=section.getByRole('link',{name:en?label:ptLabel,exact:true});
+        await keyboard(page,mail);
+        const href=new URL(await mail.getAttribute('href'));
+        assert.equal(href.protocol,'mailto:');
+        assert.equal(href.pathname,'asf.surffeminino@gmail.com');
+        assert.equal(href.searchParams.get('subject'),subject);
+        assert.match(href.searchParams.get('body'),/^Aloha, equipe ASF!/);
+      }
+      assert.equal(await section.getByRole('link',{name:'@asf.surffeminino',exact:true}).getAttribute('href'),'https://www.instagram.com/asf.surffeminino');
+      const details=section.locator('details');
+      const summary=details.locator('summary');
+      assert.equal(await summary.innerText(),en?'Common questions from brands':'Perguntas rápidas de marcas');
+      assert.equal(await details.getAttribute('open'),null);
+      await keyboard(page,summary);
+      await page.keyboard.press('Enter');
+      await details.locator('p').first().waitFor({state:'visible'});
+      assert.match(await details.innerText(),en?/Does it have to be a discount\?.*agreed private channel.*separate written agreement/s:/Precisa ser desconto\?.*canal privado combinado.*acordo escrito separado/s);
+      await page.keyboard.press('Enter');
+      assert.equal(await details.getAttribute('open'),null);
+      for(const [ptLabel,enLabel,ptHref,enHref,target,heading] of routes){
+        const link=section.getByRole('link',{name:en?enLabel:ptLabel,exact:true});
+        const href=en?enHref:ptHref;
+        assert.equal(await link.getAttribute('href'),href);
+        await keyboard(page,link);
+        await Promise.all([page.waitForURL(new URL(href,origin+'/').href),page.keyboard.press('Enter')]);
+        await page.locator(target).first().waitFor({state:'visible'});
+        await page.locator('html[lang="'+locale+'"]').waitFor({state:'attached'});
+        if(heading)assert.match(await page.locator(target).first().innerText(),heading);
+        await page.goto(origin+'/#para-marcas');
+        await page.locator('html[lang="'+locale+'"]').waitFor({state:'attached'});
+      }
+      if(en){
+        await page.locator('#asf-language-control button[data-asf-lang="pt-BR"]').press('Enter');
+        await section.getByRole('heading',{name:'Sua marca apoiando quem surfa.',exact:true}).waitFor();
+        assert.equal(await section.getByRole('link',{name:'Ver parcerias atuais',exact:true}).getAttribute('href'),'parcerias/');
+      }
+      console.log('PASS brand partnerships: keyboard entry, FAQ, five destinations, untouched email templates:',width,'px',locale,'JS',js);
+    }finally{await ctx.close();}
+  }
+}
+
 (async()=>{
   fs.mkdirSync(output,{recursive:true});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -199,6 +278,7 @@ async function verifyFeaturedPartners(browser,origin){
     await verifyVolumeShortcut(browser,origin);
     await verifyMaresiasBudgetRoute(browser,origin);
     await verifyFeaturedPartners(browser,origin);
+    await verifyBrandPartnerships(browser,origin);
     const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
     const fallbackPage=await noJS.newPage();
     await fallbackPage.route('**/*', route => {

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   if (window.ASF_I18N) return;
-  // Long-form copy here is scoped to the homepage forecast journey, not shared UI.
+  // Long-form copy is scoped to individual homepage content, not shared UI.
   var FEATURED_PARTNERS_EN = {
     "Clube de vantagens ASF": "ASF member benefits",
     "Parceiros que fortalecem o surf feminino.": "Partners who support women’s surfing.",
@@ -17,7 +17,44 @@
     ", revisadas pela pousada para quem vai reservar pela primeira vez.": ", which the guesthouse reviewed for people booking for the first time.",
     "Conheça nossos parceiros": "Meet our partners",
     "Emitir carteirinha de associada": "Get your membership card",
-    "Sou uma marca": "For brands (in Portuguese)"
+    "Sou uma marca": "For brands"
+  };
+  var BRANDS_EN = {
+    "🤝 PARA MARCAS E NEGÓCIOS": "🤝 FOR BRANDS AND BUSINESSES",
+    "Sua marca apoiando quem surfa.": "Help more women get into surfing.",
+    "A ASF é uma associação sem fins lucrativos que conecta mulheres ao surf — do primeiro banho de mar ao free surf. Marcas parceiras oferecem benefícios voluntários para associadas, e a ASF divulga com responsabilidade. Não vendemos produtos, não cobramos mensalidade e não intermediamos pagamentos: a compra e a reserva são sempre direto com o parceiro.": "ASF is a nonprofit association that connects women with surfing, from their first time in the ocean to free surfing. Partner brands offer benefits to ASF members voluntarily, and ASF shares them responsibly. We don’t sell products, charge a monthly membership fee or process payments. All purchases and bookings are made directly with the partner.",
+    "🌊 Comunidade focada": "🌊 A community of women surfers",
+    "Mulheres surfistas, ecossistema de apps e conteúdos ASF e presença no litoral paulista e online, com o Instagram": "Women who surf, ASF apps and content, and a presence on the São Paulo coast and online, including Instagram",
+    "🪪 Benefício controlado": "🪪 Benefits for eligible members only",
+    "Só para Carteirinha ASF válida/ativa, por canal privado. Condições, valores e validade são do parceiro — e códigos nunca são publicados sem autorização expressa.": "Available only to members with a valid, active ASF membership card, through a private channel. The partner sets the terms, prices and validity period. Codes are never published without express approval.",
+    "✅ Transparência": "✅ Transparency",
+    "Nada é anunciado antes de aprovação escrita dos dois lados. A ASF não compartilha base de associadas nem documentos pessoais.": "Nothing is announced without written approval from both sides. ASF does not share its member database or personal documents.",
+    "Como funciona: 1) conversa por e-mail · 2) proposta e aprovação escrita · 3) página e divulgação · 4) benefício liberado por canal privado": "How it works: 1) talk by email · 2) agree on a proposal in writing · 3) publish the page and share it · 4) make the benefit available through a private channel",
+    "Estamos buscando especialmente: viagens e hospedagens, fotografia de surf, academias e funcional, bem-estar e massagem, lycras com proteção UV e surfwear, lojas e equipamentos e serviços locais como lava-rápido.": "We’re especially interested in travel and accommodation, surf photography, gyms and functional training, wellbeing and massage, UV-protective rash guards and surfwear, shops and gear, and local services such as car washes.",
+    "Quero apoiar a ASF": "Email ASF about a partnership (template in Portuguese)",
+    "Ver parcerias atuais": "View current partnerships",
+    "O que construímos juntos": "What we build together",
+    "Página oficial da parceria": "An official partnership page",
+    "no site da ASF, publicada somente após aprovação escrita dos dois lados;": "on the ASF website, published only after both sides approve it in writing;",
+    "Divulgação nos canais ASF": "Promotion through ASF channels",
+    "(site/app e Instagram @asf.surffeminino), no formato combinado com a marca — sem promessa de alcance garantido;": "(website/app and Instagram @asf.surffeminino), in a format agreed with the brand, with no guarantee of reach;",
+    "Benefício privado para associadas": "A private member benefit",
+    "com Carteirinha válida, pelas condições e canais definidos pelo parceiro;": "for members with a valid card, under the terms and through the channels defined by the partner;",
+    "Conheça as parcerias ativas da ASF": "Explore active ASF partnerships",
+    "Perguntas rápidas de marcas": "Common questions from brands",
+    "Precisa ser desconto?": "Does it have to be a discount?",
+    "Não necessariamente. Pode ser benefício, condição especial, experiência ou conteúdo — sempre definido pela marca e aprovado por escrito.": "Not necessarily. It could be a benefit, a special offer, an experience or content. The brand defines it and it must be approved in writing.",
+    "Como a associada comprova?": "How does a member show they’re eligible?",
+    "Com a Carteirinha ASF válida, pelo canal privado combinado. Não compartilhamos base de associadas nem documentos pessoais.": "With a valid ASF membership card, through the agreed private channel. We don’t share our member database or personal documents.",
+    "Existe formato comercial diferente?": "Is there a different commercial arrangement?",
+    "Somente com acordo escrito separado. Neste programa, a contrapartida central é o benefício às associadas.": "Only under a separate written agreement. In this programme, the main contribution is the benefit offered to members.",
+    "Pedir o kit de parceria": "Request the partnership kit (template in Portuguese)",
+    "Vai planejar uma viagem? Na": "Planning a trip? On the",
+    "página do Surfside Maresias": "Surfside Maresias page",
+    ", encontre o canal oficial da hospedagem para consultar suas datas. Você pode": ", you’ll find the accommodation’s official channel to ask about your dates. You can",
+    "emitir sua carteirinha ASF": "get your ASF membership card",
+    "pelo navegador e explorar os recursos de viagem no": "in your browser and explore trip resources in the",
+    "guia de aplicativos": "App Guide"
   };
   var FORECAST_JOURNEY_EN = {
     "Quer aproveitar as notas que já escreveu?": "Want to make more of the notes you’ve already written?",
@@ -131,6 +168,7 @@
     var record=originals.get(node);
     if (!record || (node.nodeValue!==record.last && node.nodeValue!==record.pt)) record={pt:node.nodeValue,last:node.nodeValue};
     var dictionary = node.parentElement.closest('#parcerias-destaque') ? FEATURED_PARTNERS_EN :
+      node.parentElement.closest('#para-marcas') ? BRANDS_EN :
       node.parentElement.closest('#forecast-journey-home, #forecast-compare-home, #post-surf-guide-home') ? FORECAST_JOURNEY_EN : null;
     var value=lang==='en' ? translated(record.pt, dictionary) : record.pt;
     if (value!==node.nodeValue) node.nodeValue=value;
