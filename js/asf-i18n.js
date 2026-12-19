@@ -3,6 +3,22 @@
   'use strict';
   if (window.ASF_I18N) return;
   // Long-form copy here is scoped to the homepage forecast journey, not shared UI.
+  var FEATURED_PARTNERS_EN = {
+    "Clube de vantagens ASF": "ASF member benefits",
+    "Parceiros que fortalecem o surf feminino.": "Partners who support women’s surfing.",
+    "Quanto fica a hospedagem para cada surfista? Use o": "How much will accommodation cost per surfer? Use the",
+    "exemplo de duas noites no planejador": "two-night example in the planner",
+    "para dividir a cotação da pousada. Conheça o": "to split the guesthouse quote. Discover",
+    "Surfside em Maresias": "Surfside in Maresias",
+    "para uma estadia no litoral paulista ou explore os": "for a stay on the São Paulo coast, or explore",
+    "destinos de surf camp da Lapoint": "Lapoint surf camp destinations",
+    ". Se estiver comparando hospedagens em Maresias, confira também as": ". If you’re comparing places to stay in Maresias, also see",
+    "orientações da Villa Blu": "Villa Blu’s booking guidance",
+    ", revisadas pela pousada para quem vai reservar pela primeira vez.": ", which the guesthouse reviewed for people booking for the first time.",
+    "Conheça nossos parceiros": "Meet our partners",
+    "Emitir carteirinha de associada": "Get your membership card",
+    "Sou uma marca": "For brands (in Portuguese)"
+  };
   var FORECAST_JOURNEY_EN = {
     "Quer aproveitar as notas que já escreveu?": "Want to make more of the notes you’ve already written?",
     "Transforme uma sessão do Diário em uma pergunta para a próxima aula": "Turn a Surf Journal entry into a question for your next lesson",
@@ -114,7 +130,8 @@
     if (excluded(node.parentElement)) return;
     var record=originals.get(node);
     if (!record || (node.nodeValue!==record.last && node.nodeValue!==record.pt)) record={pt:node.nodeValue,last:node.nodeValue};
-    var dictionary = node.parentElement.closest('#forecast-journey-home, #forecast-compare-home, #post-surf-guide-home') ? FORECAST_JOURNEY_EN : null;
+    var dictionary = node.parentElement.closest('#parcerias-destaque') ? FEATURED_PARTNERS_EN :
+      node.parentElement.closest('#forecast-journey-home, #forecast-compare-home, #post-surf-guide-home') ? FORECAST_JOURNEY_EN : null;
     var value=lang==='en' ? translated(record.pt, dictionary) : record.pt;
     if (value!==node.nodeValue) node.nodeValue=value;
     record.last=value; originals.set(node,record);

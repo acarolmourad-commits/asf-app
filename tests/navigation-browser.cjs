@@ -121,6 +121,74 @@ async function verifyMaresiasBudgetRoute(browser,origin){
   }
   console.log('390/1365px: Home → Maresias → trip budget by keyboard in PT/EN; no budget values entered');
 }
+async function verifyFeaturedPartners(browser,origin){
+  const routes=[
+    ['exemplo de duas noites no planejador','two-night example in the planner','surf-trip/#duas-noites','surf-trip/?lang=en#duas-noites','#duas-noites:target',null],
+    ['Surfside em Maresias','Surfside in Maresias','parcerias/surfside-maresias/','parcerias/surfside-maresias/en/','h1',/Surfside Maresias/],
+    ['destinos de surf camp da Lapoint','Lapoint surf camp destinations','parcerias/lapoint/','parcerias/lapoint/en/','h1',/Lapoint/],
+    ['orientações da Villa Blu','Villa Blu’s booking guidance','parcerias/villa-blu/','parcerias/villa-blu/en/','h1',/Villa Blu/],
+    ['Conheça nossos parceiros','Meet our partners','parcerias/','parcerias/en/','h1',/Parcerias da ASF|ASF partnerships/],
+    ['Emitir carteirinha de associada','Get your membership card','emitir.html','emitir.html?lang=en','h1',null],
+    ['Como usar a carteirinha','How to use your membership card','beneficios/#usar-carteirinha','/beneficios/en/#usar-carteirinha','#usar-carteirinha:target',null],
+    ['Sou uma marca','For brands (in Portuguese)','#para-marcas','#para-marcas','#para-marcas:target',null],
+  ];
+  for(const [width,js] of [[390,false],[390,true],[1365,true]]){
+    for(const en of js?[false,true]:[false]){
+      const ctx=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:js,reducedMotion:'reduce',serviceWorkers:'block'});
+      try{
+        await ctx.route('**/*',route=>{
+          const req=route.request();
+          return new URL(req.url()).origin===origin&&['GET','HEAD'].includes(req.method())?route.continue():route.abort();
+        });
+        const page=await ctx.newPage();
+        const locale=en?'en':'pt-BR';
+        await page.goto(origin+'/');
+        const button=page.locator('#asf-language-control button[data-asf-lang="en"]');
+        if(en)await button.click();
+        await page.locator('html[lang="'+locale+'"]').waitFor({state:'attached'});
+        const section=page.locator('#parcerias-destaque');
+        const title=en?'Partners who support women’s surfing.':'Parceiros que fortalecem o surf feminino.';
+        const verify=async()=>{
+          await section.getByRole('heading',{name:title,exact:true}).waitFor();
+          const text=await section.innerText();
+          assert.match(text,en?/How much will accommodation cost per surfer\?.*split the guesthouse quote.*reviewed for people booking for the first time/s:/Quanto fica a hospedagem para cada surfista\?.*dividir a cotação da pousada.*revisadas pela pousada para quem vai reservar pela primeira vez/s);
+          assert.equal(await section.getByRole('link').count(),routes.length);
+          const box=await section.evaluate(a=>{
+            const r=a.getBoundingClientRect();
+            const anchors=[...a.querySelectorAll('a')].slice(4);
+            const links=anchors.map(link=>link.getBoundingClientRect());
+            // The block clips two intentional circular decorations; check the visible links, not the decorations.
+            return {overflow:r.right>innerWidth+1||anchors.some(l=>l.scrollWidth>l.clientWidth+1),
+              inside:links.every(l=>l.left>=r.left&&l.right<=r.right+1),
+              rows:new Set(links.map(l=>Math.round(l.top/10))).size};
+          });
+          assert.ok(!box.overflow&&box.inside,'all featured actions fit without clipping');
+          if(width===390)assert.ok(box.rows>1,'featured links wrap on mobile');
+        };
+        await verify();
+        for(const [ptLabel,enLabel,ptHref,enHref,target,heading] of routes){
+          const href=en?enHref:ptHref;
+          const link=section.getByRole('link',{name:en?enLabel:ptLabel,exact:true});
+          assert.equal(await link.getAttribute('href'),href);
+          assert.equal(await link.getAttribute('target'),null);
+          if(!js)continue;
+          await link.press('Shift+Tab');
+          await page.keyboard.press('Tab');
+          assert.ok(await link.evaluate(a=>a===document.activeElement&&a.matches(':focus-visible')));
+          const destination=new URL(href,origin+'/').href;
+          await Promise.all([page.waitForURL(destination),page.keyboard.press('Enter')]);
+          await page.locator(target).first().waitFor({state:'visible'});
+          await page.locator('html[lang="'+locale+'"]').waitFor({state:'attached'});
+          if(heading)assert.match(await page.locator(target).first().innerText(),heading);
+          await page.goto(origin+'/');
+          await page.locator('html[lang="'+locale+'"]').waitFor({state:'attached'});
+        }
+      }finally{await ctx.close();}
+    }
+    console.log('PASS featured partners: exact destinations, first-booking context, wrap and PT/EN keyboard:',width,'px, JS',js);
+  }
+}
+
 (async()=>{
   fs.mkdirSync(output,{recursive:true});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -130,6 +198,7 @@ async function verifyMaresiasBudgetRoute(browser,origin){
   try {
     await verifyVolumeShortcut(browser,origin);
     await verifyMaresiasBudgetRoute(browser,origin);
+    await verifyFeaturedPartners(browser,origin);
     const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
     const fallbackPage=await noJS.newPage();
     await fallbackPage.route('**/*', route => {
