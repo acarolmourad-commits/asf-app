@@ -150,6 +150,10 @@ async function verifyMaresiasBudgetRoute(browser,origin){
     assert.equal(await fallbackInclusion.getByRole('link',{name:'Acesso à praia e ao surfe adaptado',exact:true}).getAttribute('href'),'apps/#inclusao-no-surfe');
     assert(await fallbackInclusion.locator('#asf-mar-de-acessos-note [lang="pt-BR"]').isVisible());
     assert(await fallbackInclusion.locator('#asf-mar-de-acessos-note [lang="en"]').isHidden());
+    for(const [name,destination] of [['estime o custo por pessoa','surf-trip/#orcamento'],['registre sua sessão no Diário','diario/#registrar']]){
+      const link=fallbackPage.locator('#forecast-journey-home').getByRole('link',{name,exact:true});
+      assert.equal(await link.getAttribute('href'),destination);
+    }
     const fallbackWorksheet=fallbackPage.locator('#forecast-journey-home').getByRole('link',{name:'ficha do boletim',exact:true});
     assert.equal(await fallbackWorksheet.getAttribute('href'),'guias/boletim-das-ondas/#ficha');
     await Promise.all([fallbackPage.waitForURL(origin+'/guias/boletim-das-ondas/#ficha'),fallbackWorksheet.press('Enter')]);
@@ -221,11 +225,36 @@ async function verifyMaresiasBudgetRoute(browser,origin){
           };
           const registry=JSON.parse(fs.readFileSync(path.join(root,'data/apps.json'),'utf8'));
           assert.equal(registry.apps.find(app=>app.slug==='asf-previsao').url,pt);
+          const followAppDestination=async (entry,lang)=>{
+            const en=lang==='en';
+            const diary=entry==='diary';
+            const target=diary?'registrar':'orcamento';
+            const expected=(diary?'diario/':'surf-trip/')+(en?'?lang=en':'')+'#'+target;
+            const names=diary?['registre sua sessão no Diário','log your session in the Surf Journal']:['estime o custo por pessoa','estimate the cost per person'];
+            const heading=diary?['Registrar sessão','Log a session']:['Calculadora de orçamento da viagem','Trip budget calculator'];
+            const link=journey.getByRole('link',{name:names[Number(en)],exact:true});
+            assert.equal(await link.getAttribute('href'),expected);
+            assert.equal(await link.getAttribute('target'),null);
+            assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+            await link.press('Shift+Tab');
+            await page.keyboard.press('Tab');
+            assert.ok(await link.evaluate(a=>a===document.activeElement&&a.matches(':focus-visible')));
+            await Promise.all([page.waitForURL(origin+'/'+expected),page.keyboard.press('Enter')]);
+            await page.locator('#'+target+':target').getByRole('heading',{name:heading[Number(en)],exact:true}).waitFor();
+            assert.equal(await page.locator('html').getAttribute('lang'),lang);
+            await home();
+          };
+          const followPlanningApps=async lang=>{
+            const en=lang==='en';
+            assert.match(await journey.innerText(),en?/entry stays in this browser/:/registro fica neste navegador/);
+            for(const entry of ['budget','diary'])await followAppDestination(entry,lang);
+          };
           const otherJourneyLinks=()=>journey.locator('a:not([data-en-href])').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
-          const otherExpected=['surf-trip/#bate-volta','surf-trip/','surf-trip/#checklist','diario/#registrar'];
+          const otherExpected=['surf-trip/#bate-volta','surf-trip/#checklist'];
           assert.equal(await journeyLink.count(),1);
-          assert.equal(await journey.locator('a[data-en-href]').count(),2,'only the forecast and its worksheet have explicit localized destinations');
+          assert.equal(await journey.locator('a[data-en-href]').count(),4,'forecast, worksheet, budget and journal retain explicit locale routing');
           await followWorksheet('ficha do boletim',worksheetPt,'pt-BR');
+          await followPlanningApps('pt-BR');
           assert.equal(await journeyLink.getAttribute('href'),pt);
           assert.equal(await journeyLink.innerText(),'previsão de ondas');
           assert.match(await journey.innerText(),/não como garantia de segurança/);
@@ -249,6 +278,7 @@ async function verifyMaresiasBudgetRoute(browser,origin){
           await page.reload();
           await waitFor(()=>journeyLink.getAttribute('href').then(x=>x===en),'English contextual forecast preference survives reload');
           await followWorksheet('forecast worksheet',worksheetEn,'en');
+          await followPlanningApps('en');
           await followCompare('How to compare two wave forecasts',forecastCompareEn);
           await journeyLink.press('Enter');
           await page.waitForURL(en);
