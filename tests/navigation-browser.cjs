@@ -268,6 +268,37 @@ async function verifyBrandPartnerships(browser,origin){
   }
 }
 
+async function verifyMembershipCardHome(browser,origin){
+  for(const [width,js,en] of [[390,false,false],[390,true,false],[390,true,true],[1365,true,true]]){
+    const ctx=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:js,reducedMotion:'reduce',serviceWorkers:'block'});
+    try{
+      await ctx.route('**/*',route=>{
+        const req=route.request();
+        return new URL(req.url()).origin===origin&&['GET','HEAD'].includes(req.method())?route.continue():route.abort();
+      });
+      const page=await ctx.newPage();
+      const locale=en?'en':'pt-BR';
+      await page.goto(origin+'/');
+      if(en)await page.locator('#asf-language-control button[data-asf-lang="en"]').press('Enter');
+      await page.locator('html[lang="'+locale+'"]').waitFor({state:'attached'});
+      const card=page.locator('#carteirinha-home-card');
+      assert.match(await card.innerText(),en?/Get a membership card/i:/Emitir carteirinha de associada/);
+      const href=en?'emitir.html?lang=en':'emitir.html';
+      assert.equal(await card.getAttribute('href'),href);
+      await card.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      assert.ok(await card.evaluate(a=>a===document.activeElement&&a.matches(':focus-visible')));
+      await Promise.all([page.waitForURL(origin+'/'+href),page.keyboard.press('Enter')]);
+      await page.locator('html[lang="'+locale+'"]').waitFor({state:'attached'});
+      assert.match(await page.getByRole('heading',{level:1}).innerText(),en?/Your membership card/i:/Sua carteirinha/);
+      const form=page.locator('#cadastro-form');
+      await form.waitFor({state:'visible'});
+      assert.ok(await form.locator('input,select').evaluateAll(fields=>fields.every(field=>field.type==='checkbox'?!field.checked:field.value==='')));
+      console.log('PASS home membership card: keyboard, untouched form and matching language:',width,'px',locale,'JS',js);
+    }finally{await ctx.close();}
+  }
+}
+
 (async()=>{
   fs.mkdirSync(output,{recursive:true});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -279,6 +310,7 @@ async function verifyBrandPartnerships(browser,origin){
     await verifyMaresiasBudgetRoute(browser,origin);
     await verifyFeaturedPartners(browser,origin);
     await verifyBrandPartnerships(browser,origin);
+    await verifyMembershipCardHome(browser,origin);
     const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
     const fallbackPage=await noJS.newPage();
     await fallbackPage.route('**/*', route => {
