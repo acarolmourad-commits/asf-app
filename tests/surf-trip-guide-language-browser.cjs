@@ -11,13 +11,22 @@ const en = pt + 'en/';
 const villa = '/parcerias/villa-blu/en/#secao-1';
 const trip = '/surf-trip/';
 const section = '#primeira-surf-trip-sozinha';
+const englishSatellites = [
+ ['ASF Forecast','https://previsao.asf.surf/?lang=en'],
+ ['ASF Surf Journal','https://diario.asf.surf/?lang=en'],
+];
 const h2 = ['destino','previsao','equipamento','hospedagem','aprendizado','antes-de-reservar'];
 const types = {'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml'};
 
 async function browserContext(browser, width, javaScriptEnabled) {
   const ctx = await browser.newContext({viewport:{width,height:850}, javaScriptEnabled, serviceWorkers:'block', reducedMotion:'reduce'});
   await ctx.route('**/*', async route => {
-    const u = new URL(route.request().url());
+    const request = route.request();
+    const u = new URL(request.url());
+    if(request.isNavigationRequest()&&request.method()==='GET'&&englishSatellites.some(([,url])=>url===u.href)){
+      assert.equal(request.postData(),null);
+      return route.fulfill({status:200,contentType:'text/html',body:'<h1>Isolated satellite navigation fixture</h1>'});
+    }
     if (u.origin !== origin || !['GET','HEAD'].includes(route.request().method())) return route.abort();
     const rel = u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname;
     const file = path.resolve(root, '.' + rel);
@@ -90,6 +99,18 @@ async function assertPage(page, locale) {
         await assertPage(page,'pt-BR');
         await keyboardLink(page,page.locator('.asf-standard-language a[hreflang=en]'),en);
         await assertPage(page,'en');
+        for(const [label,url] of englishSatellites){
+          const link=page.locator('main').getByRole('link',{name:label,exact:true});
+          assert.equal(await link.getAttribute('href'),url);
+          assert.equal(await link.getAttribute('target'),null);
+          await link.press('Shift+Tab');
+          await page.keyboard.press('Tab');
+          assert.ok(await link.evaluate(a=>a===document.activeElement&&a.matches(':focus-visible')));
+          await Promise.all([page.waitForURL(url),page.keyboard.press('Enter')]);
+          await page.getByRole('heading',{name:'Isolated satellite navigation fixture',exact:true}).waitFor();
+          await page.goBack();
+          await assertPage(page,'en');
+        }
         await keyboardLink(page,page.locator('main a[href="' + villa + '"]'),villa);
         assert.match(await page.locator('#secao-1').innerText(),/Villa Blu discount and booking code/);
         await page.goBack();
