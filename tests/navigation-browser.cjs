@@ -154,6 +154,8 @@ async function verifyMaresiasBudgetRoute(browser,origin){
       const link=fallbackPage.locator('#forecast-journey-home').getByRole('link',{name,exact:true});
       assert.equal(await link.getAttribute('href'),destination);
     }
+    const postSurf=fallbackPage.locator('#post-surf-guide-home').getByRole('link',{name:'Transforme uma sessão do Diário em uma pergunta para a próxima aula',exact:true});
+    assert.equal(await postSurf.getAttribute('href'),'guias/pos-surf-e-aprendizado/#rever-sessao');
     const fallbackWorksheet=fallbackPage.locator('#forecast-journey-home').getByRole('link',{name:'ficha do boletim',exact:true});
     assert.equal(await fallbackWorksheet.getAttribute('href'),'guias/boletim-das-ondas/#ficha');
     await Promise.all([fallbackPage.waitForURL(origin+'/guias/boletim-das-ondas/#ficha'),fallbackWorksheet.press('Enter')]);
@@ -244,6 +246,25 @@ async function verifyMaresiasBudgetRoute(browser,origin){
             assert.equal(await page.locator('html').getAttribute('lang'),lang);
             await home();
           };
+          const followPostSurfGuide=async lang=>{
+            const en=lang==='en';
+            const label=en?'Turn a Surf Journal entry into a question for your next lesson':'Transforme uma sessão do Diário em uma pergunta para a próxima aula';
+            const path='guias/pos-surf-e-aprendizado/'+(en?'en/':'')+'#rever-sessao';
+            const cta=page.locator('#post-surf-guide-home');
+            const link=cta.getByRole('link',{name:label,exact:true});
+            assert.equal(await cta.getByRole('link').count(),1);
+            assert.equal(await link.getAttribute('href'),path);
+            assert.equal(await link.getAttribute('target'),null);
+            assert.match(await cta.innerText(),en?/Want to make more of the notes you’ve already written\? .*with a practical example and shortcuts to the Surf Glossary/:/Quer aproveitar as notas que já escreveu\? .*com um exemplo prático e atalhos para o Glossário/);
+            assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+            await link.press('Shift+Tab');
+            await page.keyboard.press('Tab');
+            assert.ok(await link.evaluate(a=>a===document.activeElement&&a.matches(':focus-visible')));
+            await Promise.all([page.waitForURL(origin+'/'+path),page.keyboard.press('Enter')]);
+            await page.locator('#rever-sessao:target').getByRole('heading',{name:en?'From your last session to your next question':'Da última sessão à próxima pergunta',exact:true}).waitFor();
+            assert.equal(await page.locator('html').getAttribute('lang'),lang);
+            await home();
+          };
           const followPlanningApps=async lang=>{
             const en=lang==='en';
             assert.match(await journey.innerText(),en?/entry stays in this browser/:/registro fica neste navegador/);
@@ -255,6 +276,7 @@ async function verifyMaresiasBudgetRoute(browser,origin){
           assert.equal(await journey.locator('a[data-en-href]').count(),4,'forecast, worksheet, budget and journal retain explicit locale routing');
           await followWorksheet('ficha do boletim',worksheetPt,'pt-BR');
           await followPlanningApps('pt-BR');
+          await followPostSurfGuide('pt-BR');
           assert.equal(await journeyLink.getAttribute('href'),pt);
           assert.equal(await journeyLink.innerText(),'previsão de ondas');
           assert.match(await journey.innerText(),/não como garantia de segurança/);
@@ -279,6 +301,7 @@ async function verifyMaresiasBudgetRoute(browser,origin){
           await waitFor(()=>journeyLink.getAttribute('href').then(x=>x===en),'English contextual forecast preference survives reload');
           await followWorksheet('forecast worksheet',worksheetEn,'en');
           await followPlanningApps('en');
+          await followPostSurfGuide('en');
           await followCompare('How to compare two wave forecasts',forecastCompareEn);
           await journeyLink.press('Enter');
           await page.waitForURL(en);

@@ -4,6 +4,9 @@
   if (window.ASF_I18N) return;
   // Long-form copy here is scoped to the homepage forecast journey, not shared UI.
   var FORECAST_JOURNEY_EN = {
+    "Quer aproveitar as notas que já escreveu?": "Want to make more of the notes you’ve already written?",
+    "Transforme uma sessão do Diário em uma pergunta para a próxima aula": "Turn a Surf Journal entry into a question for your next lesson",
+    ", com um exemplo prático e atalhos para o Glossário, a ficha do boletim e o planejador de viagem.": ", with a practical example and shortcuts to the Surf Glossary, the forecast worksheet and the Surf Trip Planner.",
     "Como comparar duas previsões de ondas": "How to compare two wave forecasts",
     "Antes de sair, consulte a": "Before heading out, check the",
     "previsão de ondas": "surf forecast",
@@ -111,7 +114,7 @@
     if (excluded(node.parentElement)) return;
     var record=originals.get(node);
     if (!record || (node.nodeValue!==record.last && node.nodeValue!==record.pt)) record={pt:node.nodeValue,last:node.nodeValue};
-    var dictionary = node.parentElement.closest('#forecast-journey-home, #forecast-compare-home') ? FORECAST_JOURNEY_EN : null;
+    var dictionary = node.parentElement.closest('#forecast-journey-home, #forecast-compare-home, #post-surf-guide-home') ? FORECAST_JOURNEY_EN : null;
     var value=lang==='en' ? translated(record.pt, dictionary) : record.pt;
     if (value!==node.nodeValue) node.nodeValue=value;
     record.last=value; originals.set(node,record);
