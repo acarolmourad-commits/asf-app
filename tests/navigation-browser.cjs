@@ -150,7 +150,7 @@ async function verifyMaresiasBudgetRoute(browser,origin){
     assert.equal(await fallbackInclusion.getByRole('link',{name:'Acesso à praia e ao surfe adaptado',exact:true}).getAttribute('href'),'apps/#inclusao-no-surfe');
     assert(await fallbackInclusion.locator('#asf-mar-de-acessos-note [lang="pt-BR"]').isVisible());
     assert(await fallbackInclusion.locator('#asf-mar-de-acessos-note [lang="en"]').isHidden());
-    for(const [name,destination] of [['estime o custo por pessoa','surf-trip/#orcamento'],['registre sua sessão no Diário','diario/#registrar']]){
+    for(const [name,destination] of [['estime o custo por pessoa','surf-trip/#orcamento'],['registre sua sessão no Diário','diario/#registrar'],['Compare um bate-volta com uma noite na praia','surf-trip/#bate-volta'],['lista da mala','surf-trip/#checklist']]){
       const link=fallbackPage.locator('#forecast-journey-home').getByRole('link',{name,exact:true});
       assert.equal(await link.getAttribute('href'),destination);
     }
@@ -229,11 +229,13 @@ async function verifyMaresiasBudgetRoute(browser,origin){
           assert.equal(registry.apps.find(app=>app.slug==='asf-previsao').url,pt);
           const followAppDestination=async (entry,lang)=>{
             const en=lang==='en';
-            const diary=entry==='diary';
-            const target=diary?'registrar':'orcamento';
-            const expected=(diary?'diario/':'surf-trip/')+(en?'?lang=en':'')+'#'+target;
-            const names=diary?['registre sua sessão no Diário','log your session in the Surf Journal']:['estime o custo por pessoa','estimate the cost per person'];
-            const heading=diary?['Registrar sessão','Log a session']:['Calculadora de orçamento da viagem','Trip budget calculator'];
+            const [basePath,target,names,heading]={
+              budget:['surf-trip/','orcamento',['estime o custo por pessoa','estimate the cost per person'],['Calculadora de orçamento da viagem','Trip budget calculator']],
+              diary:['diario/','registrar',['registre sua sessão no Diário','log your session in the Surf Journal'],['Registrar sessão','Log a session']],
+              dayTrip:['surf-trip/','bate-volta',['Compare um bate-volta com uma noite na praia','Compare a day trip with an overnight stay'],['Bate-volta ou uma noite na praia?','Day trip or one night at the beach?']],
+              packing:['surf-trip/','checklist',['lista da mala','packing list'],['Lista de viagem','Packing list']],
+            }[entry];
+            const expected=basePath+(en?'?lang=en':'')+'#'+target;
             const link=journey.getByRole('link',{name:names[Number(en)],exact:true});
             assert.equal(await link.getAttribute('href'),expected);
             assert.equal(await link.getAttribute('target'),null);
@@ -268,19 +270,28 @@ async function verifyMaresiasBudgetRoute(browser,origin){
           const followPlanningApps=async lang=>{
             const en=lang==='en';
             assert.match(await journey.innerText(),en?/entry stays in this browser/:/registro fica neste navegador/);
-            for(const entry of ['budget','diary'])await followAppDestination(entry,lang);
+            for(const entry of ['budget','diary','dayTrip','packing'])await followAppDestination(entry,lang);
           };
-          const otherJourneyLinks=()=>journey.locator('a:not([data-en-href])').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
-          const otherExpected=['surf-trip/#bate-volta','surf-trip/#checklist'];
+          const verifyJourneyLinks=async lang=>{
+            const english=lang==='en';
+            const query=english?'?lang=en':'';
+            assert.deepEqual(await journey.locator('a').evaluateAll(links=>links.map(link=>link.getAttribute('href'))),[
+              'https://previsao.asf.surf/'+query,
+              'guias/boletim-das-ondas/'+(english?'en/':'')+'#ficha',
+              'surf-trip/'+query+'#bate-volta','surf-trip/'+query+'#orcamento','surf-trip/'+query+'#checklist','diario/'+query+'#registrar'
+            ]);
+            const separate=page.locator('#asf-travel-checklist-home a:visible');
+            assert.equal(await separate.getAttribute('href'),'surf-trip/'+query+'#checklist','separate packing shortcut remains unchanged');
+          };
           assert.equal(await journeyLink.count(),1);
-          assert.equal(await journey.locator('a[data-en-href]').count(),4,'forecast, worksheet, budget and journal retain explicit locale routing');
+          assert.equal(await journey.locator('a[data-en-href]').count(),6,'all six existing links retain explicit locale routing');
           await followWorksheet('ficha do boletim',worksheetPt,'pt-BR');
           await followPlanningApps('pt-BR');
           await followPostSurfGuide('pt-BR');
           assert.equal(await journeyLink.getAttribute('href'),pt);
           assert.equal(await journeyLink.innerText(),'previsão de ondas');
           assert.match(await journey.innerText(),/não como garantia de segurança/);
-          assert.deepEqual(await otherJourneyLinks(),otherExpected);
+          await verifyJourneyLinks('pt-BR');
           await followCompare('Como comparar duas previsões de ondas',forecastComparePt);
           await journeyLink.press('Enter');
           await page.waitForURL(pt);
@@ -295,7 +306,7 @@ async function verifyMaresiasBudgetRoute(browser,origin){
           await waitFor(()=>journeyLink.getAttribute('href').then(x=>x===en),'English contextual forecast URL');
           assert.equal(await journeyLink.innerText(),'surf forecast');
           assert.match(await journey.innerText(),/not a guarantee that it is safe to enter the water/);
-          assert.deepEqual(await otherJourneyLinks(),otherExpected);
+          await verifyJourneyLinks('en');
           assert.equal(await page.evaluate(()=>localStorage.getItem('asf-language')),'en');
           await page.reload();
           await waitFor(()=>journeyLink.getAttribute('href').then(x=>x===en),'English contextual forecast preference survives reload');
@@ -316,7 +327,7 @@ async function verifyMaresiasBudgetRoute(browser,origin){
           assert.equal(await card.locator('b').innerText(),'Previsão de Ondas');
           await waitFor(()=>journeyLink.getAttribute('href').then(x=>x===pt),'Restored Portuguese contextual forecast URL');
           assert.equal(await journeyLink.innerText(),'previsão de ondas');
-          assert.deepEqual(await otherJourneyLinks(),otherExpected);
+          await verifyJourneyLinks('pt-BR');
           assert.equal(await page.evaluate(()=>localStorage.getItem('asf-language')),'pt-BR');
           assert.equal(await compare.getAttribute('href'),forecastComparePt);
           await waitFor(()=>worksheet.getAttribute('href').then(x=>x===worksheetPt),'Restored Portuguese worksheet URL');
