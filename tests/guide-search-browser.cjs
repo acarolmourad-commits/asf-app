@@ -215,7 +215,7 @@ async function checkPackingJourney(page,base,language){
     [english?'ASF Packing (in Portuguese)':'ASF Mala','https://mala.asf.surf/',english?'pt-BR':null],
     [english?'log the session in the ASF Surf Journal':'registre a sessão no Diário',english?'https://diario.asf.surf/?lang=en':'https://diario.asf.surf/',english?'en':null],
     [english?'trip packing list':'Lista de viagem',list,null],
-    [english?'get an ASF membership card (in Portuguese)':'emita a carteirinha ASF','emitir.html',english?'pt-BR':null],
+    [english?'get an ASF membership card':'emita a carteirinha ASF',english?'emitir.html?lang=en':'emitir.html',english?'en':null],
   ];
   const journey=page.locator('#rota-mala');
   assert.equal(await page.locator('.cat #rota-mala').count(),0,'the shortcut is not added as a catalog entry');
@@ -226,6 +226,12 @@ async function checkPackingJourney(page,base,language){
     assert.equal(await link.getAttribute('href'),href);
     assert.equal(await link.getAttribute('hreflang'),hreflang);
   }
+  const membershipPath=english?'emitir.html?lang=en':'emitir.html';
+  const tripCardLink=page.getByRole('link',{name:english?'get your ASF membership card':'emita sua carteirinha ASF',exact:true});
+  assert.equal(await tripCardLink.getAttribute('href'),membershipPath,'the trip introduction preserves the active language');
+  const catalogCard=page.locator('.cat .app').filter({hasText:english?'Club → Membership card':'Clube → Carteirinha'});
+  assert.equal(await catalogCard.count(),1,'the catalogue has one card shortcut');
+  assert.equal(await catalogCard.getAttribute('href'),'https://asf.surf/'+membershipPath,'the catalogue shortcut preserves the active language');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no overflow from the new journey');
   const journalLink=journey.getByRole('link',{name:links[1][0],exact:true});
   await journalLink.press('Shift+Tab');
