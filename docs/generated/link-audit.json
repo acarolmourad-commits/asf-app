@@ -1,12 +1,10 @@
 {
-  "date": "2026-12-20T02:38:17.282719+00:00",
+  "date": "2026-12-20T11:17:56.832419+00:00",
   "total": 165,
-  "ok": 156,
+  "ok": 157,
   "skipped": 8,
-  "broken_count": 1,
-  "broken": [
-    "https://filmes.asf.surf/"
-  ],
+  "broken_count": 0,
+  "broken": [],
   "results": [
     {
       "url": "https://achados.asf.surf/",
@@ -95,8 +93,8 @@
     },
     {
       "url": "https://filmes.asf.surf/",
-      "status": "broken",
-      "http": 503
+      "status": "ok",
+      "http": 200
     },
     {
       "url": "https://fonts.googleapis.com",
