@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guia de Marés ASF — Tábua de Marés do Litoral Paulista</title>
-  <meta name="description" content="Entenda as marés do litoral paulista e como elas afetam o surf: maré cheia, vazante, lua e os melhores horários. Guia educativo gratuito da ASF.">
+  <meta name="description" content="Entenda as marés do litoral paulista, a fase lunar e como consultar previsões por estação. Guia educativo que não avalia a segurança do mar.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://asf.surf/mareas/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Guia de Marés ASF">
-  <meta property="og:description" content="Aprenda a ler as marés e escolher o melhor horário para surfar.">
+  <meta property="og:description" content="Aprenda a consultar as tábuas de marés e a distinguir previsão de condições observadas.">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
@@ -38,37 +38,36 @@
 <body class="asf-standard" data-asf-layout="document" data-asf-theme="20261209" data-asf-app="hub">
 <header>
   <h1>🌙 Guia de Marés ASF</h1>
-  <p>Aprenda a ler as marés e surfe no horário certo — Associação de Surf Feminino</p>
+  <p>Aprenda a consultar a maré e avaliar os limites da previsão — Associação de Surf Feminino</p>
 </header>
 <div class="wrap">
   <div class="card">
-    <h2>Fase da lua agora</h2>
+    <h2>Fase lunar aproximada</h2>
     <div class="moon">
       <div class="icon" id="moonIcon">🌙</div>
       <div class="name" id="moonName"></div>
       <div class="desc" id="moonDesc"></div>
     </div>
-    <div class="tip">💡 Luas <strong>cheia</strong> e <strong>nova</strong> = marés de sizígia (mais amplitude, correntes mais fortes). Luas de <strong>quarto</strong> = marés de quadratura (mais suaves, ótimas para iniciantes).</div>
+    <p>Estimativa educativa calculada pelo ciclo lunar médio; não é uma efeméride oficial nem uma previsão de maré local.</p>
+    <div class="tip">Em geral, luas nova e cheia favorecem maior amplitude de maré (sizígia), e os quartos, menor amplitude (quadratura). A fase lunar não determina sozinha as correntes, as ondas ou a segurança para iniciantes.</div>
   </div>
 
   <div class="card">
     <h2>🌊 Maré e surf: o básico</h2>
     <ul>
-      <li><strong>Maré enchente (subindo):</strong> geralmente melhora bancos de areia rasos e point breaks; ondas ganham força.</li>
-      <li><strong>Maré cheia (alta):</strong> algumas praias "afogam" (ondas quebram fracas); outras ficam perfeitas.</li>
-      <li><strong>Maré vazante (descendo):</strong> expõe bancos; beach breaks podem fechar mais (ondas ocas).</li>
-      <li><strong>Maré seca (baixa):</strong> cuidado com pedras e bancos rasos empicados.</li>
+      <li><strong>Maré enchente:</strong> nível da água subindo.</li>
+      <li><strong>Maré alta (preamar):</strong> máximo local previsto do ciclo.</li>
+      <li><strong>Maré vazante:</strong> nível da água descendo.</li>
+      <li><strong>Maré baixa (baixamar):</strong> mínimo local previsto do ciclo.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h2>🏖️ Dicas por praia (litoral SP)</h2>
-    <ul>
-      <li><strong>Santos/São Vicente:</strong> maré média enchendo costuma formar as melhores esquerdas no canal.</li>
-      <li><strong>Maresias:</strong> funciona em quase todas as marés; na seca fica mais rápida e tubular.</li>
-      <li><strong>Itamambuca (Ubatuba):</strong> maré baixa a média, swell de leste/sudeste.</li>
-      <li><strong>Bertioga:</strong> maré enchente com swell de sudeste deixa as ondas mais cheias e macias — ideal para iniciantes.</li>
-    </ul>
+    <h2>🏖️ Como consultar a maré no litoral paulista</h2>
+    <p>Para Santos/São Vicente, Bertioga, Maresias ou Itamambuca, escolha a estação oficial representativa do local, confirme a data, o horário e o fuso indicados pela publicação. Não transfira automaticamente os horários e alturas de uma estação para outra praia.</p>
+    <p>As tábuas do Centro de Hidrografia da Marinha apresentam previsões astronômicas; vento e pressão atmosférica podem alterar o nível real da água e os horários observados. Não são medições na praia.</p>
+    <div class="tip">Não há uma fase lunar, altura ou horário de maré universalmente seguro para iniciantes. Consulte os avisos, avalie ondas, vento e correntes no local e peça orientação aos guarda-vidas ou à instrutora. Na dúvida, não entre no mar.</div>
+    <p>Fontes: <a href="https://www.marinha.mil.br/chm/dados-do-segnav-publicacoes/tabuas-das-mares">Tábuas das Marés — CHM</a> · <a href="https://www.marinha.mil.br/chm/pagina-basica/informacoes-sobre-mares">Diferenças entre previsão e observação — CHM</a>. Consulta em 19/12/2026.</p>
   </div>
 
   <div class="card">
@@ -90,15 +89,15 @@
   const days = (Date.now() - ref.getTime())/86400000;
   const age = days % 29.53;
   const phases = [
-    [1.84,'🌑','Lua Nova','Marés de sizígia — amplitude máxima, correntes fortes.'],
-    [5.53,'🌒','Lua Crescente','Amplitude diminuindo — condições se acalmando.'],
-    [9.22,'🌓','Quarto Crescente','Marés de quadratura — suaves, boas para iniciantes.'],
-    [12.91,'🌔','Gibosa Crescente','Amplitude aumentando rumo à cheia.'],
-    [16.61,'🌕','Lua Cheia','Marés de sizígia — amplitude máxima, correntes fortes.'],
-    [20.30,'🌖','Gibosa Minguante','Amplitude diminuindo.'],
-    [23.99,'🌗','Quarto Minguante','Marés de quadratura — suaves, boas para iniciantes.'],
-    [27.68,'🌘','Lua Minguante','Amplitude aumentando rumo à nova.'],
-    [29.53,'🌑','Lua Nova','Marés de sizígia — amplitude máxima, correntes fortes.']
+    [1.84,'🌑','Lua Nova','Sizígia: tendência de maior amplitude; consulte a estação oficial.'],
+    [5.53,'🌒','Lua Crescente','Fase intermediária; não descreve as condições do mar.'],
+    [9.22,'🌓','Quarto Crescente','Quadratura: tendência de menor amplitude; não indica segurança.'],
+    [12.91,'🌔','Gibosa Crescente','Fase intermediária; não descreve as condições do mar.'],
+    [16.61,'🌕','Lua Cheia','Sizígia: tendência de maior amplitude; consulte a estação oficial.'],
+    [20.30,'🌖','Gibosa Minguante','Fase intermediária; não descreve as condições do mar.'],
+    [23.99,'🌗','Quarto Minguante','Quadratura: tendência de menor amplitude; não indica segurança.'],
+    [27.68,'🌘','Lua Minguante','Fase intermediária; não descreve as condições do mar.'],
+    [29.53,'🌑','Lua Nova','Sizígia: tendência de maior amplitude; consulte a estação oficial.']
   ];
   for(const [lim,icon,name,desc] of phases){
     if(age < lim){
