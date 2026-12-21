@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-19",
-  "generated_at": "2026-12-19T20:39:45+00:00",
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T13:41:51+00:00",
   "timezone": "America/Sao_Paulo",
   "catalog_version": "2026-11-05",
   "new_tip": {
-    "id": "revisar-equipamento",
-    "category": "Equipamento",
-    "title": "Observe o equipamento antes de sair",
-    "summary": "Desgaste no leash, danos na prancha ou acessórios soltos merecem atenção. Uma checagem visual ajuda a identificar dúvidas, mas não certifica segurança.",
-    "action": "Siga as instruções do fabricante e procure avaliação especializada se houver dano ou dúvida sobre o uso.",
-    "label": "Ver cuidados com o equipamento",
+    "id": "descanso-faz-parte",
+    "category": "Treino",
+    "title": "Descansar também cabe no planejamento",
+    "summary": "Sequências, desafios e pontuações não devem decidir quando você entra no mar. Seu momento e as condições locais vêm antes de uma meta no aplicativo.",
+    "action": "Respeite cansaço e dor. Não force a prática para completar uma meta e busque orientação profissional quando necessário.",
+    "label": "Ler sobre rotina e aprendizado",
     "href": "/guias/pos-surf-e-aprendizado/"
   },
   "new_utility": {
-    "name": "Ver cuidados com o equipamento",
+    "name": "Ler sobre rotina e aprendizado",
     "description": "Conteúdo educativo da ASF",
     "href": "/guias/pos-surf-e-aprendizado/",
     "status": "existing_editorial_content"

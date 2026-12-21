@@ -268,6 +268,31 @@ async function verifyBrandPartnerships(browser,origin){
   }
 }
 
+async function verifyJourneyAppGuideCta(browser,origin){
+  for(const [width,locale,js] of [[390,'pt-BR',false],[390,'pt-BR',true],[390,'en',true],[1365,'pt-BR',true],[1365,'en',true]]){
+    const ctx=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:js,reducedMotion:'reduce',serviceWorkers:'block'});
+    try{
+      await ctx.route('**/*',route=>new URL(route.request().url()).origin===origin&&['GET','HEAD'].includes(route.request().method())?route.continue():route.abort());
+      const page=await ctx.newPage(),en=locale==='en';
+      const destination=en?'guia-apps.html?lang=en':'guia-apps.html';
+      await page.goto(origin+'/' +(js?'?lang='+locale:''));
+      await page.locator('html[lang="'+locale+'"]').waitFor({state:'attached'});
+      const cta=page.locator('section[aria-labelledby="asf-journeys-title-home"] #asf-journeys-guide-cta');
+      const link=cta.getByRole('link',{name:en?'browse all free ASF apps →':'explore todos os aplicativos gratuitos da ASF →',exact:true});
+      assert.equal(await cta.getByRole('link').count(),1);
+      assert.equal(await cta.locator('span:visible').count(),2);
+      assert.equal(await link.getAttribute('href'),destination);
+      await link.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      assert.ok(await link.evaluate(a=>document.activeElement===a&&a.matches(':focus-visible')));
+      await Promise.all([page.waitForURL(origin+'/'+destination),page.keyboard.press('Enter')]);
+      await page.locator('html[lang="'+locale+'"]').waitFor({state:'attached'});
+      assert.match(await page.getByRole('heading',{level:1}).innerText(),en?/ASF app guide/i:/Guia de Apps ASF/i);
+      console.log('PASS lower home guide CTA, explicit locale and keyboard:',width,locale,js);
+    }finally{await ctx.close();}
+  }
+}
+
 async function verifyMembershipCardHome(browser,origin){
   for(const [width,js,en] of [[390,false,false],[390,true,false],[390,true,true],[1365,true,true]]){
     const ctx=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:js,reducedMotion:'reduce',serviceWorkers:'block'});
@@ -310,6 +335,7 @@ async function verifyMembershipCardHome(browser,origin){
     await verifyMaresiasBudgetRoute(browser,origin);
     await verifyFeaturedPartners(browser,origin);
     await verifyBrandPartnerships(browser,origin);
+    await verifyJourneyAppGuideCta(browser,origin);
     await verifyMembershipCardHome(browser,origin);
     const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
     const fallbackPage=await noJS.newPage();
