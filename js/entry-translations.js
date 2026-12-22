@@ -206,7 +206,7 @@ window.ASF_ENTRY_EN = {
   "⏱️ Pop-up": "⏱️ Pop-up",
   "Cronômetro de treino de pop-up com séries": "Timed pop-up drills",
   "🧘‍♀️ Yoga": "🧘‍♀️ Yoga",
-  "Yoga guiado para surfistas com timer": "Timed yoga sessions for surfers",
+  "Yoga guiado para surfistas com timer": "Timed yoga sessions for surfers. App in Portuguese.",
   "🤸 Manobras": "🤸 Manoeuvres",
   "Trilha de progressão de manobras com XP": "Practise surf moves and earn XP",
   "🫁 Apneia": "🫁 Breath-hold",
