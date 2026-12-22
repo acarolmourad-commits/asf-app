@@ -268,6 +268,60 @@ async function verifyBrandPartnerships(browser,origin){
   }
 }
 
+async function verifyStoryLanguage(browser,origin){
+  for(const [width,js] of [[390,false],[390,true],[1365,true]]){
+    const ctx=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:js,reducedMotion:'reduce',serviceWorkers:'block'});
+    try{
+      await ctx.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+      const page=await ctx.newPage();
+      const pt=origin+'/sobre.html', en=origin+'/sobre/en/';
+      const go=async(link,target)=>{
+        await link.focus();
+        assert.ok(await link.evaluate(a=>document.activeElement===a));
+        await Promise.all([page.waitForURL(target),page.keyboard.press('Enter')]);
+      };
+      if(js){
+        await page.goto(origin+'/?lang=pt-BR');
+        const banner=page.locator('#historia-banner');
+        await banner.waitFor({state:'visible'});
+        assert.equal(await banner.getAttribute('href'),'sobre.html');
+        await page.locator('#asf-language-control button[data-asf-lang="en"]').press('Enter');
+        await page.locator('html[lang="en"]').waitFor({state:'attached'});
+        assert.equal(await banner.getAttribute('href'),'/sobre/en/');
+        assert.match(await banner.innerText(),/Our story in photos/);
+        assert.match(await banner.innerText(),/Meet the women behind ASF and explore our history/);
+        await go(banner,en);
+      }else{
+        await page.goto(pt);
+      }
+      if(!js){
+        assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
+        assert.equal(await page.getByRole('heading',{level:1}).innerText(),'A onda que salvou — e virou uma irmandade');
+        await go(page.locator('.story-language').getByRole('link',{name:'English',exact:true}),en);
+      }
+      assert.equal(await page.locator('html').getAttribute('lang'),'en');
+      assert.equal(await page.getByRole('heading',{level:1}).innerText(),'The wave that saved a life and started a sisterhood');
+      assert.equal(await page.locator('.timeline .momento').count(),6);
+      assert.equal(await page.locator('.timeline .credito a').count(),6);
+      assert.ok(await page.getByText('Carol · Natalia · Josiane · Sarah',{exact:true}).isVisible());
+      assert.ok(await page.getByText('four competitions in Guarujá',{exact:true}).isVisible());
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'the story fits narrow and wide screens');
+      await go(page.locator('.story-language').getByRole('link',{name:'Português',exact:true}),pt);
+      assert.equal(await page.locator('html').getAttribute('lang'),'pt-BR');
+      assert.ok(await page.getByRole('heading',{name:'A onda que salvou — e virou uma irmandade',exact:true}).isVisible());
+      if(js){
+        await page.goto(origin+'/?lang=en');
+        await page.locator('#asf-language-control button[data-asf-lang="pt-BR"]').press('Enter');
+        const banner=page.locator('#historia-banner');
+        assert.equal(await banner.getAttribute('href'),'sobre.html');
+        assert.match(await banner.innerText(),/Nossa História — com fotos reais da ASF/);
+        assert.match(await banner.innerText(),/Conheça a trajetória da ASF e reviva a jornada das manas/);
+        await go(banner,pt);
+      }
+      console.log('PASS ASF Our Story: language, keyboard, six chapters:',width,'JS',js);
+    }finally{await ctx.close();}
+  }
+}
 async function verifyJourneyAppGuideCta(browser,origin){
   for(const [width,locale,js] of [[390,'pt-BR',false],[390,'pt-BR',true],[390,'en',true],[1365,'pt-BR',true],[1365,'en',true]]){
     const ctx=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:js,reducedMotion:'reduce',serviceWorkers:'block'});
@@ -336,6 +390,7 @@ async function verifyMembershipCardHome(browser,origin){
     await verifyFeaturedPartners(browser,origin);
     await verifyBrandPartnerships(browser,origin);
     await verifyJourneyAppGuideCta(browser,origin);
+    await verifyStoryLanguage(browser,origin);
     await verifyMembershipCardHome(browser,origin);
     const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
     const fallbackPage=await noJS.newPage();
