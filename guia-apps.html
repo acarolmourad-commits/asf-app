@@ -58,6 +58,8 @@ html[lang="en"] #route-gear-return-pt,html:not([lang="en"]) #route-gear-return-e
 html[lang="en"] .guide-highlights [lang="pt-BR"],html:not([lang="en"]) .guide-highlights [lang="en"]{display:none}
 .guide-trip-routes{margin-top:8px}
 html[lang="en"] .guide-trip-routes [lang="pt-BR"],html:not([lang="en"]) .guide-trip-routes [lang="en"]{display:none}
+html[lang="en"] .guide-checklist-localized [lang="pt-BR"],html:not([lang="en"]) .guide-checklist-localized [lang="en"]{display:none}
+.guide-checklist-localized b span{font:inherit;color:inherit}
 #quickstart-surf-journal b span{font:inherit;color:inherit}
 html[lang="en"] #quickstart-surf-journal [lang="pt-BR"],html:not([lang="en"]) #quickstart-surf-journal [lang="en"]{display:none}
 .guia-nav a:focus-visible,main a:focus-visible{outline:3px solid var(--u);outline-offset:4px;border-radius:4px}
@@ -158,7 +160,7 @@ html[lang="en"] #quickstart-surf-journal [lang="pt-BR"],html:not([lang="en"]) #q
 <a class="app" href="https://seguranca.asf.surf/"><b>🛟 Segurança</b><span>Segurança no mar, etiqueta e primeiros socorros</span></a>
 <a class="app" href="https://sos.asf.surf/"><b>🆘 SOS</b><span>Contatos de emergência e compartilhamento voluntário de localização</span></a>
 <a class="app" href="https://apnea.asf.surf/"><b>🫁 Apneia</b><span>Informação de segurança sobre apneia e apagamento em águas rasas; sem exercícios de retenção de ar</span></a>
-<a class="app" href="https://checklist.asf.surf/"><b>✅ Checklist</b><span>Checklist pré-surf completo</span></a>
+<a id="catalog-surf-checklist" class="app guide-checklist-localized" href="https://checklist.asf.surf/" hreflang="pt-BR" data-i18n-skip><b>✅ Checklist</b><span lang="pt-BR">Checklist pré-surf completo</span><span lang="en">Interactive pre-surf checklist (in Portuguese)</span></a>
 <a class="app" href="https://mala.asf.surf/"><b>🎒 Mala</b><span>Checklist inteligente de praia por tipo de sessão</span></a>
 </div></div>
 <p role="note" style="margin:12px 0;padding:12px 14px;background:#e8f4f4;border-left:4px solid #0b7285;border-radius:8px;color:#234;font-size:12px;line-height:1.55"><strong>Segurança em primeiro lugar:</strong> o ASF SOS não aciona resgate automaticamente; o compartilhamento de localização é voluntário. Em emergência, ligue diretamente para o serviço local adequado. O conteúdo de Apneia é informativo, não um programa de treino de retenção de ar.</p>
@@ -212,7 +214,11 @@ html[lang="en"] #quickstart-surf-journal [lang="pt-BR"],html:not([lang="en"]) #q
 <section class="hero-card" aria-labelledby="rotas-aprender" style="margin-top:20px">
 <h2 id="rotas-aprender" style="font-size:20px;margin-bottom:12px">💜 Um aplicativo para cada etapa da sua sessão</h2>
 <div class="grid">
-<div><h3>Prepare sua próxima sessão</h3><p>Consulte a previsão e organize o equipamento antes de sair. A previsão apoia a decisão, mas não substitui a observação no local, orientação qualificada e respeito aos próprios limites.</p><p><a href="https://previsao.asf.surf/" data-en-href="https://previsao.asf.surf/?lang=en">Consultar a previsão</a> · <a href="https://checklist.asf.surf/">Abrir o checklist</a></p>
+<div><div id="prepare-next-session" class="guide-checklist-localized" data-i18n-skip>
+<h3><span lang="pt-BR">Prepare sua próxima sessão</span><span lang="en">Get ready for your next surf session</span></h3>
+<p><span lang="pt-BR">Consulte a previsão e organize o equipamento antes de sair. A previsão apoia a decisão, mas não substitui a observação no local, orientação qualificada e respeito aos próprios limites.</span><span lang="en">Check the forecast and pack your gear before heading out. Use the forecast as a planning aid. It cannot replace checking conditions at the beach, getting qualified guidance or knowing your own limits.</span></p>
+<p><a href="https://previsao.asf.surf/" data-en-href="https://previsao.asf.surf/?lang=en"><span lang="pt-BR">Consultar a previsão</span><span lang="en">Check the forecast</span></a> · <span lang="pt-BR"><a href="https://checklist.asf.surf/">Abrir o checklist</a></span><span lang="en"><a href="guias/previsao-de-ondas/en/#checklist">Read the five-minute checklist</a></span></p>
+</div>
 <p id="rota-mala" class="guide-trip-routes" data-i18n-skip>
 <span lang="pt-BR"><strong>Da Mala ao próximo passo:</strong> gere sua lista na <a href="https://mala.asf.surf/">ASF Mala</a>. Depois do treino, <a href="https://diario.asf.surf/">registre a sessão no Diário</a>; na surf trip, consulte a <a href="surf-trip/#checklist">Lista de viagem</a>; no campeonato, <a href="emitir.html">emita a carteirinha ASF</a> só se precisar. Ela não substitui documentos nem inscrição da prova.</span>
 <span lang="en"><strong>From packing to your next step:</strong> build your list in <a href="https://mala.asf.surf/" hreflang="pt-BR">ASF Packing (in Portuguese)</a>. After training, <a href="https://diario.asf.surf/?lang=en" hreflang="en">log the session in the ASF Surf Journal</a>; for a surf trip, see the <a href="surf-trip/?lang=en#checklist">trip packing list</a>; for a contest, <a href="emitir.html?lang=en" hreflang="en">get an ASF membership card</a> only if you need one. It does not replace contest documents or registration.</span>
@@ -230,7 +236,7 @@ html[lang="en"] #quickstart-surf-journal [lang="pt-BR"],html:not([lang="en"]) #q
 <p style="font-size:14px;color:var(--g);margin:6px 0 12px">Nunca usou a rede? Sugestão de primeira rota:</p>
 <p style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
 <a class="app" style="border-top-color:var(--rosa)" href="https://previsao.asf.surf/" data-en-href="https://previsao.asf.surf/?lang=en"><b>1️⃣ Previsão</b><span>veja o mar de amanhã</span></a>
-<a class="app" style="border-top-color:var(--rosa)" href="https://checklist.asf.surf/"><b>2️⃣ Checklist</b><span>prepare-se com seu checklist</span></a>
+<a id="quickstart-surf-checklist" class="app guide-checklist-localized" style="border-top-color:var(--rosa)" href="https://checklist.asf.surf/" hreflang="pt-BR" data-i18n-skip><b>2️⃣ Checklist</b><span lang="pt-BR">prepare-se com seu checklist</span><span lang="en">Get ready with the interactive checklist (in Portuguese)</span></a>
 <a id="quickstart-surf-journal" class="app" style="border-top-color:var(--rosa)" href="https://diario.asf.surf/" data-en-href="https://diario.asf.surf/?lang=en" data-i18n-skip><b><span lang="pt-BR">3️⃣ Diário</span><span lang="en">3️⃣ Surf Journal</span></b><span lang="pt-BR">registre a sessão e acompanhe sua evolução</span><span lang="en">record your session and track your progress</span></a>
 <a class="app" style="border-top-color:var(--rosa)" href="https://ranking.asf.surf/"><b>4️⃣ Ranking</b><span>acompanhe seu nível</span></a>
 </p></div>
