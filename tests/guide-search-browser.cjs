@@ -247,7 +247,7 @@ async function checkSurfChecklistFromGuide(page,base,language){
     assert.ok(await checklist.evaluate(a=>a===document.activeElement&&a.matches(':focus-visible')));
     await Promise.all([page.waitForURL(base+'/guias/previsao-de-ondas/en/#checklist'),page.keyboard.press('Enter')]);
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
-    await page.locator('#checklist:target').getByRole('heading',{name:'Five-minute checklist',exact:true}).waitFor();
+    await page.getByRole('heading',{name:'Five-minute checklist',exact:true}).and(page.locator('#checklist:target')).waitFor();
     await page.goto(initial);
     await checklist.waitFor();
   }else{
