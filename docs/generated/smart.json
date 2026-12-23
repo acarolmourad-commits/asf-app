@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T22:34:54+00:00",
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T03:50:32+00:00",
   "timezone": "America/Sao_Paulo",
   "catalog_version": "2026-11-05",
   "new_tip": {
-    "id": "mar-calmo-nao-basta",
-    "category": "Segurança",
-    "title": "Aparência tranquila não garante segurança",
-    "summary": "Uma faixa sem ondas quebrando pode ter corrente de retorno. Não escolha a entrada apenas porque a água parece calma.",
-    "action": "Respeite a sinalização e peça orientação local sobre riscos, entrada e saída. Se não houver condições adequadas, adie a sessão.",
-    "label": "Entender a leitura da previsão",
-    "href": "/guias/previsao-de-ondas/"
+    "id": "pergunta-da-sessao",
+    "category": "Começar",
+    "title": "Escolha uma pergunta para a próxima aula",
+    "summary": "Aprender também é perceber o que ainda precisa de orientação. Uma dificuldade observada na sessão pode virar uma pergunta concreta para sua instrutora.",
+    "action": "Anote uma situação que gostaria de entender melhor, sem comparar seu ritmo com o de outras pessoas.",
+    "label": "Ler o guia de aprendizado",
+    "href": "/guias/pos-surf-e-aprendizado/"
   },
   "new_utility": {
-    "name": "Entender a leitura da previsão",
+    "name": "Ler o guia de aprendizado",
     "description": "Conteúdo educativo da ASF",
-    "href": "/guias/previsao-de-ondas/",
+    "href": "/guias/pos-surf-e-aprendizado/",
     "status": "existing_editorial_content"
   },
   "improvements": [],
