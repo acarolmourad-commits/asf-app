@@ -239,7 +239,7 @@ window.ASF_ENTRY_EN = {
   "💜 Comunidade": "💜 Community",
   "Histórias, mentorias e rede de apoio": "Stories, mentoring and a support network",
   "👯‍♀️ Parceiras": "👯‍♀️ Surf buddies",
-  "Encontre parceiras por nível, praia e horário": "Find people to surf with by level, beach and time",
+  "Demonstração de planejamento de surf em dupla. Não organiza encontros.": "Surf buddy planning demo. It does not arrange meetups.",
   "🚗 Carona": "🚗 Carpool",
   "Carona solidária para praias e eventos": "Share rides to beaches and events",
   "📸 Galeria": "📸 Gallery",
