@@ -1,19 +1,23 @@
 {
-  "date": "2026-12-29T18:37:46.265611+00:00",
+  "date": "2026-12-29T19:39:47.027501+00:00",
   "total": 165,
-  "ok": 104,
+  "ok": 92,
   "skipped": 8,
-  "broken_count": 53,
+  "broken_count": 65,
   "broken": [
     "https://asf.surf/",
     "https://asf.surf/emitir.html",
     "./",
+    "./asf-bottomnav.js",
+    "./asf-mural.css",
+    "./asf-navigation-a11y.js",
     "./carteirinhas.html",
     "./diario/",
     "./index.html",
     "./mural/",
     "./previsao-surf/",
     "/aprender/",
+    "/asf-standard.css",
     "/beneficios/",
     "/beneficios/en/",
     "/calendario/",
@@ -25,6 +29,12 @@
     "aprender/etiqueta-no-mar.html",
     "aprender/index.html",
     "aprender/primeira-prancha-de-surf.html",
+    "asf-journeys-review.css",
+    "asf-navigation-a11y.css",
+    "asf-ux.js",
+    "assets/asf-logo-512.png",
+    "assets/css/home-modernization.css",
+    "assets/js/inline/asf-inline-01.js",
     "beneficios/",
     "contato.html",
     "cookies.html",
@@ -39,6 +49,8 @@
     "guias/pos-surf-e-aprendizado/en/",
     "hospedagens/",
     "indicacoes/",
+    "js/home-compact.js",
+    "js/home-journey.js",
     "manifest.json",
     "mareas/",
     "parcerias/",
@@ -418,14 +430,14 @@
     },
     {
       "url": "./asf-bottomnav.js",
-      "status": "ok",
-      "http": 200,
+      "status": "broken",
+      "http": 526,
       "local": true
     },
     {
       "url": "./asf-mural.css",
-      "status": "ok",
-      "http": 200,
+      "status": "broken",
+      "http": 526,
       "local": true
     },
     {
@@ -436,8 +448,8 @@
     },
     {
       "url": "./asf-navigation-a11y.js",
-      "status": "ok",
-      "http": 200,
+      "status": "broken",
+      "http": 526,
       "local": true
     },
     {
@@ -478,8 +490,8 @@
     },
     {
       "url": "/asf-standard.css",
-      "status": "ok",
-      "http": 200,
+      "status": "broken",
+      "http": 526,
       "local": true
     },
     {
@@ -586,14 +598,14 @@
     },
     {
       "url": "asf-journeys-review.css",
-      "status": "ok",
-      "http": 200,
+      "status": "broken",
+      "http": 526,
       "local": true
     },
     {
       "url": "asf-navigation-a11y.css",
-      "status": "ok",
-      "http": 200,
+      "status": "broken",
+      "http": 526,
       "local": true
     },
     {
@@ -604,14 +616,14 @@
     },
     {
       "url": "asf-ux.js",
-      "status": "ok",
-      "http": 200,
+      "status": "broken",
+      "http": 526,
       "local": true
     },
     {
       "url": "assets/asf-logo-512.png",
-      "status": "ok",
-      "http": 200,
+      "status": "broken",
+      "http": 526,
       "local": true
     },
     {
@@ -628,8 +640,8 @@
     },
     {
       "url": "assets/css/home-modernization.css",
-      "status": "ok",
-      "http": 200,
+      "status": "broken",
+      "http": 526,
       "local": true
     },
     {
@@ -646,8 +658,8 @@
     },
     {
       "url": "assets/js/inline/asf-inline-01.js",
-      "status": "ok",
-      "http": 200,
+      "status": "broken",
+      "http": 526,
       "local": true
     },
     {
@@ -796,8 +808,8 @@
     },
     {
       "url": "js/home-compact.js",
-      "status": "ok",
-      "http": 200,
+      "status": "broken",
+      "http": 526,
       "local": true
     },
     {
@@ -808,8 +820,8 @@
     },
     {
       "url": "js/home-journey.js",
-      "status": "ok",
-      "http": 200,
+      "status": "broken",
+      "http": 526,
       "local": true
     },
     {
