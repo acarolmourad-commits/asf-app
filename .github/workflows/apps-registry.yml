@@ -15,6 +15,17 @@ on:
       - "scripts/sync_apps_registry.py"
       - ".github/workflows/apps-registry.yml"
   pull_request:
+    paths:
+      - "data/apps.json"
+      - "asf-network.js"
+      - "satellites.html"
+      - "guia-apps.html"
+      - "rede.html"
+      - "novidades.html"
+      - "index.html"
+      - "apps/index.html"
+      - "scripts/sync_apps_registry.py"
+      - ".github/workflows/apps-registry.yml"
   workflow_dispatch:
 
 permissions:
@@ -25,5 +36,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/sync_apps_registry.py
+            /data/apps.json
+            /asf-network.js
+            /satellites.html
+            /guia-apps.html
+            /rede.html
+            /novidades.html
+            /index.html
+            /apps/index.html
       - name: Validar registry vs consumidores
         run: python3 scripts/sync_apps_registry.py

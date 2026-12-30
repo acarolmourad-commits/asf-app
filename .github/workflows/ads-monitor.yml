@@ -10,27 +10,39 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout do site
-        uses: actions/checkout@v4
       - name: Verificar ads.txt e páginas monetizadas
         run: |
           python3 - <<'PY'
-          import datetime, sys, time
+          import datetime, hashlib, sys, time
           from urllib.error import HTTPError, URLError
-          from urllib.request import Request, urlopen
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
           from pathlib import Path
 
           PUB = 'ca-pub-1643806355443576'
-          failures = []
-          lines = ['ASF AdSense Health - '+datetime.datetime.now(datetime.timezone.utc).isoformat()]
+          BASE = 'https://asf.surf'
+          ADS = BASE + '/ads.txt'
+          HOME = BASE + '/'
+          ABOUT = BASE + '/sobre.html'
+          HASHES = {
+              ADS: 'a900efd16c0bd6d2984fb73f9b34196d29932df2ad11960edf5c9ec29e12d3d0',
+              HOME: 'f02f7744cfb0e6dfcf0521813f3e9a598b68a345c172d8c3e993dbb643166776',
+              ABOUT: 'ac833874e40037c379d73f1d47070c7eaf2dece19a40d15ead1b412d0a24ed6b',
+          }
+          BANNER = '<aside role="status" class="asf-maintenance"><strong lang="pt-BR">Versão informativa temporária.</strong>'
+          ADS_RECORD = 'google.com, pub-1643806355443576, DIRECT, f08c47fec0942fa0'
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, hdrs, newurl):
+                  return None
 
           def fetch(url):
               for attempt in range(3):
                   try:
-                      req = Request(url, headers={'User-Agent': 'ASF-AdSense-Health/3'})
-                      with urlopen(req, timeout=20) as response:
-                          body = response.read().decode('utf-8', 'replace')
-                          return body, response.geturl(), response.headers.get('Content-Type', '')
+                      req = Request(url, headers={'User-Agent': 'ASF-AdSense-Health/4', 'Accept-Encoding': 'identity'})
+                      with build_opener(NoRedirect()).open(req, timeout=20) as response:
+                          if response.getcode() != 200 or response.geturl() != url:
+                              raise ValueError('HTTP ou destino inesperado')
+                          return response.read(), response.headers
                   except (HTTPError, URLError, TimeoutError) as exc:
                       if isinstance(exc, HTTPError) and exc.code not in (429, 500, 502, 503, 504):
                           raise
@@ -38,48 +50,69 @@ jobs:
                           raise
                       time.sleep(2 ** attempt)
 
-          def check_html(label, url):
-              body, final, kind = fetch(url)
-              if not final.startswith('https://'):
-                  raise ValueError('destino final sem HTTPS: '+final)
-              if 'text/html' not in kind.lower() or '<html' not in body.lower():
-                  raise ValueError('resposta não é HTML')
-              lines.append('OK '+label+' '+final)
-              return body
+          def mime(headers):
+              return headers.get('Content-Type', '').split(';', 1)[0].strip().lower()
 
-          try:
-              ads_txt, ads_final, _ = fetch('https://asf.surf/ads.txt')
-              if not ads_final.startswith('https://') or PUB.replace('ca-', '') not in ads_txt:
-                  raise ValueError('ads.txt sem o publisher ID esperado')
-              lines.append('OK ads.txt: publisher ID encontrado')
-          except Exception as exc:
-              failures.append('ads.txt')
-              lines.append('FALHA ads.txt: '+type(exc).__name__+' '+str(exc))
+          def sha(body):
+              return hashlib.sha256(body).hexdigest()
 
-          try:
-              home = check_html('Home', 'https://asf.surf/')
-              if PUB in home:
-                  lines.append('INFO Home: marcador AdSense presente')
-              else:
-                  lines.append('INFO Home: sem marcador AdSense; não é requisito para a home')
-          except Exception as exc:
-              failures.append('Home')
-              lines.append('FALHA Home: '+type(exc).__name__+' '+str(exc))
+          def maintenance_headers(headers):
+              cache = {part.strip().lower() for part in headers.get('Cache-Control', '').split(',')}
+              csp = [part.strip().lower() for part in headers.get('Content-Security-Policy', '').split(';')]
+              script_directives = [part for part in csp if part.split()[:1] == ['script-src']]
+              return {'no-store', 'no-transform'} <= cache and script_directives == ["script-src 'none'"]
 
-          try:
-              about = check_html('Página institucional', 'https://asf.surf/sobre.html')
-              if PUB not in about:
-                  raise ValueError('marcador AdSense esperado ausente na página institucional')
-              lines.append('OK Página institucional: marcador AdSense presente')
-          except Exception as exc:
-              failures.append('Página institucional')
-              lines.append('FALHA Página institucional: '+type(exc).__name__+' '+str(exc))
+          def inspect(get=fetch):
+              lines = ['ASF AdSense Health - '+datetime.datetime.now(datetime.timezone.utc).isoformat()]
+              failures = []
+              values = {}
+              for label, url in [('ads.txt', ADS), ('Home', HOME), ('Página institucional', ABOUT)]:
+                  try:
+                      raw, headers = get(url)
+                      body = raw.decode('utf-8', 'strict')
+                      if url == ADS:
+                          if mime(headers) != 'text/plain' or ADS_RECORD not in body.splitlines():
+                              raise ValueError('ads.txt sem registro esperado ou tipo inválido')
+                      elif mime(headers) != 'text/html' or '<html' not in body.lower() or '</html>' not in body.lower():
+                          raise ValueError('resposta não é HTML válido')
+                      values[url] = (raw, headers, body)
+                      lines.append('OK disponibilidade '+label+' HTTP 200')
+                  except Exception as exc:
+                      failures.append(label)
+                      # Report status/type, not arbitrary server bodies, redirect targets or exception text.
+                      code = getattr(exc, 'code', None)
+                      lines.append('FALHA '+label+': '+type(exc).__name__+(' HTTP '+str(code) if code is not None else ''))
+              lines.append('Disponibilidade: '+str(3-len(failures))+'/3; '+str(len(failures))+' falhas.')
+              if failures:
+                  lines.append('MONETIZAÇÃO NÃO VERIFICADA - falha de disponibilidade')
+                  return 1, lines
+              is_candidate = any(BANNER in values[u][2] for u in (HOME, ABOUT)) or PUB not in values[ABOUT][2]
+              if is_candidate:
+                  approved = (
+                      sha(values[ADS][0]) == HASHES[ADS]
+                      and all(
+                          sha(values[u][0]) == HASHES[u]
+                          and BANNER in values[u][2]
+                          and PUB not in values[u][2]
+                          and maintenance_headers(values[u][1])
+                          for u in (HOME, ABOUT)
+                      )
+                  )
+                  if approved:
+                      lines.append('MONETIZAÇÃO PAUSADA - origem não provada; contingência V6-INFO exata')
+                      return 2, lines
+                  lines.append('FALHA MONETIZAÇÃO - conteúdo/estado não aprovado ou marcador ausente')
+                  return 1, lines
+              lines.append('INFO Home: marcador '+('presente' if PUB in values[HOME][2] else 'ausente; não obrigatório'))
+              lines.append('OK Página institucional: marcador configurado (exibição/aprovação não verificadas)')
+              return 0, lines
 
-          lines.append('Resumo: '+str(3-len(failures))+'/3 verificações concluídas; '+str(len(failures))+' falhas.')
-          report = chr(10).join(lines) + chr(10)
-          Path('relatorio-ads.txt').write_text(report, encoding='utf-8')
-          print(report)
-          sys.exit(1 if failures else 0)
+          if __name__ == '__main__':
+              result, lines = inspect()
+              report = chr(10).join(lines) + chr(10)
+              Path('relatorio-ads.txt').write_text(report, encoding='utf-8')
+              print(report)
+              sys.exit(result)
           PY
       - name: Guardar relatório
         if: always()
