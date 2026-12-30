@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-30T19:05:45.205736+00:00",
+  "date": "2026-12-30T23:01:38.309204+00:00",
   "total": 165,
-  "ok": 98,
+  "ok": 111,
   "skipped": 8,
-  "broken_count": 59,
+  "broken_count": 46,
   "broken": [
     "https://asf.surf/emitir.html",
     "./asf-bottomnav.js",
@@ -11,9 +11,7 @@
     "./asf-mural.js",
     "./asf-navigation-a11y.js",
     "./carteirinhas.html",
-    "./diario/",
     "./mural/",
-    "./previsao-surf/",
     "/aprender/",
     "/asf-standard.css",
     "/asf-standard.js",
@@ -36,13 +34,7 @@
     "data/app-links.json",
     "data/apps-count.js",
     "data/translations.js",
-    "diario/",
     "emitir.html",
-    "guias/boletim-das-ondas/",
-    "guias/boletim-das-ondas/en/",
-    "hospedagens/",
-    "indicacoes/",
-    "indicacoes/equipamento-na-praia.webp",
     "js/asf-i18n.js",
     "js/home-articles.js",
     "js/home-compact.js",
@@ -52,18 +44,13 @@
     "js/home-quiz-i18n.js",
     "js/surf-tips.js",
     "manifest.json",
-    "mareas/",
     "newsletter/config.js",
-    "prancha-ideal/",
-    "previsao-surf/",
-    "quiz/",
     "recuperar-carteirinha.html",
     "sessoes-interativas.html",
     "surf-calculator.js",
     "surf-culture.js",
     "surf-goals.js",
-    "surf-news.js",
-    "surf-trip/"
+    "surf-news.js"
   ],
   "results": [
     {
@@ -454,8 +441,8 @@
     },
     {
       "url": "./diario/",
-      "status": "broken",
-      "http": 503,
+      "status": "ok",
+      "http": 200,
       "local": true
     },
     {
@@ -472,8 +459,8 @@
     },
     {
       "url": "./previsao-surf/",
-      "status": "broken",
-      "http": 503,
+      "status": "ok",
+      "http": 200,
       "local": true
     },
     {
@@ -730,8 +717,8 @@
     },
     {
       "url": "diario/",
-      "status": "broken",
-      "http": 503,
+      "status": "ok",
+      "http": 200,
       "local": true
     },
     {
@@ -748,14 +735,14 @@
     },
     {
       "url": "guias/boletim-das-ondas/",
-      "status": "broken",
-      "http": 503,
+      "status": "ok",
+      "http": 200,
       "local": true
     },
     {
       "url": "guias/boletim-das-ondas/en/",
-      "status": "broken",
-      "http": 503,
+      "status": "ok",
+      "http": 200,
       "local": true
     },
     {
@@ -772,20 +759,20 @@
     },
     {
       "url": "hospedagens/",
-      "status": "broken",
-      "http": 503,
+      "status": "ok",
+      "http": 200,
       "local": true
     },
     {
       "url": "indicacoes/",
-      "status": "broken",
-      "http": 503,
+      "status": "ok",
+      "http": 200,
       "local": true
     },
     {
       "url": "indicacoes/equipamento-na-praia.webp",
-      "status": "broken",
-      "http": 404,
+      "status": "ok",
+      "http": 200,
       "local": true
     },
     {
@@ -844,8 +831,8 @@
     },
     {
       "url": "mareas/",
-      "status": "broken",
-      "http": 503,
+      "status": "ok",
+      "http": 200,
       "local": true
     },
     {
@@ -904,14 +891,14 @@
     },
     {
       "url": "prancha-ideal/",
-      "status": "broken",
-      "http": 503,
+      "status": "ok",
+      "http": 200,
       "local": true
     },
     {
       "url": "previsao-surf/",
-      "status": "broken",
-      "http": 503,
+      "status": "ok",
+      "http": 200,
       "local": true
     },
     {
@@ -922,8 +909,8 @@
     },
     {
       "url": "quiz/",
-      "status": "broken",
-      "http": 503,
+      "status": "ok",
+      "http": 200,
       "local": true
     },
     {
@@ -976,8 +963,8 @@
     },
     {
       "url": "surf-trip/",
-      "status": "broken",
-      "http": 503,
+      "status": "ok",
+      "http": 200,
       "local": true
     },
     {
