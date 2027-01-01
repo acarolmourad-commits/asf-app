@@ -40,6 +40,7 @@ header p{opacity:.95;margin-top:8px;max-width:640px;margin-left:auto;margin-righ
 .app:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(14,36,57,.12)}
 .app b{font-size:15px;display:block;margin-bottom:3px}
 .app span{font-size:12.5px;color:var(--g)}
+html[lang="en"] .app>span[lang="pt-BR"],html:not([lang="en"]) .app>span[lang="en"]{display:none}
 .hero-card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(14,36,57,.08);margin-bottom:8px}
 .busca{width:100%;padding:14px 18px;font-size:16px;border:2px solid var(--p);border-radius:14px;margin:6px 0 4px}
 #buscar-apps,#busca{scroll-margin-top:90px}
@@ -124,7 +125,7 @@ html[lang="en"] #quickstart-surf-journal [lang="pt-BR"],html:not([lang="en"]) #q
 <a class="app" href="https://mapa.asf.surf/"><b>📍 Mapa</b><span>Picos e pontos de encontro</span></a>
 <a class="app" href="https://goldenhour.asf.surf/"><b>📸 Golden Hour</b><span>Nascer e pôr do sol: horários ilustrativos e contagem de demonstração para fotos</span></a>
 <a class="app" href="https://leitura.asf.surf/"><b>👁️ Leitura de Mar</b><span>Guia educativo para observar possíveis sinais do mar; confirme com os guarda-vidas</span></a>
-<a class="app" href="https://ponto.asf.surf/"><b>📌 Ponto</b><span>Check-in ao vivo: quem está em qual pico</span></a>
+<a class="app" href="https://ponto.asf.surf/"><b>📌 Ponto</b><span lang="pt-BR" data-i18n-skip>Registre seu check-in neste dispositivo e consulte estimativas das condições do mar.</span><span lang="en" data-i18n-skip>Save your check-in on this device and see estimated sea conditions.</span></a>
 </div></div>
 
 <div class="cat" data-cat>
@@ -136,7 +137,7 @@ html[lang="en"] #quickstart-surf-journal [lang="pt-BR"],html:not([lang="en"]) #q
 <a class="app" href="https://yoga.asf.surf/"><b>🧘‍♀️ Yoga</b><span>Yoga guiado para surfistas com timer</span></a>
 <a class="app" href="https://manobras.asf.surf/"><b>🤸 Manobras</b><span>Trilha de progressão de manobras com XP</span></a>
 
-<a class="app" href="https://respira.asf.surf/"><b>🌬️ Respira</b><span>Respiração 4-4-4 e preparo respiratório</span></a>
+<a class="app" href="https://respira.asf.surf/"><b>🌬️ Respira</b><span lang="pt-BR" data-i18n-skip>Respiração guiada 4-4-4 em terra, no seu ritmo.</span><span lang="en" data-i18n-skip>Follow a guided 4-4-4 breathing exercise on land at your own pace.</span></a>
 <a class="app" href="https://volume.asf.surf/"><b>📐 Volume</b><span>Calculadora de volume ideal de prancha</span></a>
 <a class="app" href="https://mentorias.asf.surf/"><b>🎓 Mentorias</b><span>Mentorias entre experientes e iniciantes</span></a>
 </div></div>
@@ -170,7 +171,7 @@ html[lang="en"] #quickstart-surf-journal [lang="pt-BR"],html:not([lang="en"]) #q
 <div class="grid">
 <a class="app" href="https://comunidade.asf.surf/"><b>💜 Comunidade</b><span>Histórias, mentorias e rede de apoio</span></a>
 <a class="app" href="https://parceiras.asf.surf/"><b>👯‍♀️ Parceiras</b><span>Demonstração de planejamento de surf em dupla. Não organiza encontros.</span></a>
-<a class="app" href="https://carona.asf.surf/"><b>🚗 Carona</b><span>Carona solidária para praias e eventos</span></a>
+<a class="app" href="https://carona.asf.surf/"><b>🚗 Carona</b><span lang="pt-BR" data-i18n-skip>Planeje a carona neste navegador. O app não publica trajetos nem reserva vagas.</span><span lang="en" data-i18n-skip>Plan your ride in this browser. The app does not publish routes or reserve seats.</span></a>
 <a class="app" href="https://galeria.asf.surf/"><b>📸 Galeria</b><span>Mural colaborativo de fotos</span></a>
 <a class="app" href="https://asf.surf/emitir.html" data-en-href="https://asf.surf/emitir.html?lang=en"><b>💳 Clube → Carteirinha</b><span>Atalho do antigo Clube para emitir a carteirinha de associada.</span></a>
 <a class="app" href="https://achados.asf.surf/"><b>🔍 Achados</b><span>Achados e perdidos do pico</span></a>
