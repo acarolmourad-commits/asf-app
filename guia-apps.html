@@ -58,8 +58,8 @@ html[lang="en"] #route-gear-return-pt,html:not([lang="en"]) #route-gear-return-e
 html[lang="en"] .guide-highlights [lang="pt-BR"],html:not([lang="en"]) .guide-highlights [lang="en"]{display:none}
 .guide-trip-routes{margin-top:8px}
 html[lang="en"] .guide-trip-routes [lang="pt-BR"],html:not([lang="en"]) .guide-trip-routes [lang="en"]{display:none}
-html[lang="en"] .guide-checklist-localized [lang="pt-BR"],html:not([lang="en"]) .guide-checklist-localized [lang="en"]{display:none}
-.guide-checklist-localized b span{font:inherit;color:inherit}
+html[lang="en"] :is(.guide-checklist-localized,.guide-glossary-localized) [lang="pt-BR"],html:not([lang="en"]) :is(.guide-checklist-localized,.guide-glossary-localized) [lang="en"]{display:none}
+:is(.guide-checklist-localized,.guide-glossary-localized) b span{font:inherit;color:inherit}
 #quickstart-surf-journal b span{font:inherit;color:inherit}
 html[lang="en"] #quickstart-surf-journal [lang="pt-BR"],html:not([lang="en"]) #quickstart-surf-journal [lang="en"]{display:none}
 .guia-nav a:focus-visible,main a:focus-visible{outline:3px solid var(--u);outline-offset:4px;border-radius:4px}
@@ -186,7 +186,7 @@ html[lang="en"] #quickstart-surf-journal [lang="pt-BR"],html:not([lang="en"]) #q
 <a class="app" href="https://desafios.asf.surf/"><b>🎯 Desafios</b><span>Desafios semanais com XP</span></a>
 <a class="app" href="https://memoria.asf.surf/"><b>🃏 Memória</b><span>Jogo da memória com termos do surf</span></a>
 <a class="app" href="https://matematica.asf.surf/"><b>🔢 Matemática</b><span>Ondas, remada e prancha em números</span></a>
-<a class="app" href="https://glossario.asf.surf/"><b>📖 Glossário</b><span>Dicionário de termos do surf</span></a>
+<a class="app guide-glossary-localized" href="https://glossario.asf.surf/" hreflang="pt-BR" data-i18n-skip><b><span lang="pt-BR">📖 Glossário</span><span lang="en">📖 Glossary</span></b><span lang="pt-BR">Dicionário de termos do surf</span><span lang="en">Surf terms and their meanings (in Portuguese)</span></a>
 <a id="catalog-surf-journal" class="app" href="https://diario.asf.surf/" data-en-href="https://diario.asf.surf/?lang=en"><b>📓 Diário</b><span>Registro de sessões e evolução</span></a>
 <a class="app" href="https://kids.asf.surf/"><b>👧 Kids</b><span>Iniciação ao surf para meninas</span></a>
 </div></div>
@@ -225,7 +225,11 @@ html[lang="en"] #quickstart-surf-journal [lang="pt-BR"],html:not([lang="en"]) #q
 </p>
 </div>
 <div><h3>Aprenda uma manobra por vez</h3><p>Escolha um fundamento e explore a trilha no seu ritmo. O conteúdo é apoio educativo; procure orientação qualificada para a prática no mar.</p><p><a href="https://manobras.asf.surf/">Explorar as manobras</a></p></div>
-<div><h3>Entenda a linguagem do surf</h3><p>Encontrou um termo novo? Consulte o glossário e volte à sua trilha com mais contexto. Conhecer o vocabulário ajuda a formular perguntas e compartilhar aprendizados.</p><p><a href="https://glossario.asf.surf/">Abrir o glossário</a></p></div>
+<div id="surf-language-step" class="guide-glossary-localized" data-i18n-skip>
+<h3><span lang="pt-BR">Entenda a linguagem do surf</span><span lang="en">Understand surf terminology</span></h3>
+<p><span lang="pt-BR">Encontrou um termo novo? Consulte o glossário e volte à sua trilha com mais contexto. Conhecer o vocabulário ajuda a formular perguntas e compartilhar aprendizados.</span><span lang="en">Start with six common surf forecast terms in English and Portuguese. For more than forecast terms, browse the full glossary in Portuguese.</span></p>
+<p><span lang="pt-BR"><a href="https://glossario.asf.surf/">Abrir o glossário</a></span><span lang="en"><a href="/guias/surf-forecast/en/" hreflang="en">Read six surf forecast terms in English and Portuguese</a> · <a href="https://glossario.asf.surf/" hreflang="pt-BR">Open the full glossary (in Portuguese)</a></span></p>
+</div>
 </div>
 <p class="route-gear-return" id="route-gear-return-pt" lang="pt-BR" data-i18n-skip>Depois do surfe, <a href="devolucao-equipamento/">confira a devolução do equipamento</a> emprestado ou alugado.</p>
 <p class="route-gear-return" id="route-gear-return-en" lang="en" data-i18n-skip>After surfing, <a href="devolucao-equipamento/#english">check your gear return</a> for borrowed or rented equipment.</p>
