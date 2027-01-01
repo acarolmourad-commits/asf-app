@@ -1,7 +1,7 @@
 {
   "hub": "https://asf.surf/",
   "version": 2,
-  "updated": "2026-12-03",
+  "updated": "2027-01-01",
   "apps": [
     {
       "slug": "asf-previsao",
@@ -75,10 +75,10 @@
       "icon": "📍",
       "title": "ASF Ponto",
       "category": "🌊 Mar & Condições",
-      "desc": "Check-in ao vivo: quem está em qual pico",
+      "desc": "Registre seu check-in neste dispositivo e consulte estimativas das condições do mar.",
       "icon_apps": "📍",
       "name_apps": "ASF Ponto",
-      "desc_apps": "Check-in ao vivo: quem está em qual pico agora",
+      "desc_apps": "Registre seu check-in neste dispositivo e consulte estimativas das condições do mar.",
       "related_group": "mar"
     },
     {
@@ -166,10 +166,10 @@
       "icon": "🌬️",
       "title": "ASF Respira",
       "category": "🏄‍♀️ Performance & Treino",
-      "desc": "Treinador de respiração 4-4-4",
+      "desc": "Respiração guiada 4-4-4 em terra, no seu ritmo.",
       "icon_apps": "😮‍💨",
       "name_apps": "ASF Respira",
-      "desc_apps": "Treinador interativo de respiração 4-4-4 e apneia para surfistas",
+      "desc_apps": "Respiração guiada 4-4-4 em terra, no seu ritmo.",
       "related_group": "bem-estar"
     },
     {
@@ -218,10 +218,10 @@
       "icon": "🤝",
       "title": "ASF Parceiras",
       "category": "💜 Vida & Comunidade",
-      "desc": "Encontre sua dupla de surf",
+      "desc": "Simule uma sessão de surf em dupla com perfis fictícios. O app não organiza encontros.",
       "icon_apps": "👭",
       "name_apps": "ASF Parceiras",
-      "desc_apps": "Encontre parceiras de surf por nível, praia e horário",
+      "desc_apps": "Simule uma sessão de surf em dupla com perfis fictícios. O app não organiza encontros.",
       "related_group": "comunidade"
     },
     {
@@ -244,10 +244,10 @@
       "icon": "🛖",
       "title": "ASF Carona",
       "category": "💜 Vida & Comunidade",
-      "desc": "Carona solidária para praias e eventos",
+      "desc": "Planeje a carona neste navegador. O app não publica trajetos nem reserva vagas.",
       "icon_apps": "🚗",
       "name_apps": "ASF Carona",
-      "desc_apps": "Carona solidária para praias e eventos de surf",
+      "desc_apps": "Planeje a carona neste navegador. O app não publica trajetos nem reserva vagas.",
       "related_group": "comunidade"
     },
     {
